@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Causa e consequência numa viagem pelo Brasil — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Gramática + Exercícios</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1>Causa e consequência <em>numa viagem pelo Brasil</em></h1>
+  <div class="hero-sub">Uma explicação passo a passo de <i>porque</i>, <i>por isso</i>, <i>como</i>, <i>por causa de</i> e outros conectivos, com traduções e exercícios do mais guiado ao mais livre.</div>
+  <div class="hero-tags"><span class="hero-tag">Conectivos</span><span class="hero-tag">Causa</span><span class="hero-tag">Consequência</span><span class="hero-tag">Viagem</span></div>
+  <div class="hero-note">📖 Leia a explicação e depois pratique</div>
+</div>
+
+<div class="main">
+<section>
+  <div class="sec-label">1. A ideia central</div>
+  <p style="font-size:14.5px;">Em muitas frases existem <b>dois fatos</b> ligados entre si. Um é o <b>motivo</b> (a <span class="cz">causa</span>: <i>por quê?</i>). O outro é o <b>resultado</b> (a <span class="cs">consequência</span>: <i>e então, o que aconteceu?</i>).</p>
+  <div class="flow">
+    <div class="fb" style="background:#E3EEF8;"><small style="color:#265B8B;">Causa <span class="gl">(the reason)</span></small>Choveu muito. <span class="gl">(It rained a lot.)</span></div>
+    <div class="fa">→</div>
+    <div class="fb" style="background:#FBE7D6;"><small style="color:#A9561F;">Consequência <span class="gl">(the result)</span></small>O voo atrasou. <span class="gl">(The flight was delayed.)</span></div>
+  </div>
+  <p style="font-size:14.5px;">Os <b>conectivos</b> são as palavras que mostram essa ligação. Os <b>mesmos dois fatos</b> podem ser ditos de três maneiras:</p>
+  <table class="cc">
+    <tr><th>Como dizer</th><th>Frase</th></tr>
+    <tr><td>com <b>porque</b></td><td><span class="cs">O voo atrasou</span> <b>porque</b> <span class="cz">choveu muito.</span><br><span class="gl">(The flight was delayed because it rained a lot.)</span></td></tr>
+    <tr><td>com <b>por isso</b></td><td><span class="cz">Choveu muito;</span> <b>por isso</b>, <span class="cs">o voo atrasou.</span><br><span class="gl">(It rained a lot; that's why the flight was delayed.)</span></td></tr>
+    <tr><td>com <b>como</b></td><td><b>Como</b> <span class="cz">choveu muito,</span> <span class="cs">o voo atrasou.</span><br><span class="gl">(As it rained a lot, the flight was delayed.)</span></td></tr>
+  </table>
+  <div class="grammar-box">
+    <b>A diferença mais importante:</b> <b>porque</b> (e <b>como</b>) vêm <b>antes da causa</b>. <b>Por isso</b> vem <b>antes da consequência</b>.<br>
+    Pense assim: <i>porque</i> = "o motivo é…" · <i>por isso</i> = "o resultado é…".
+  </div>
+  <p class="legend" style="font-size:13px;color:#777;"><span class="cz">azul = causa</span><span class="cs">laranja = consequência</span></p>
+</section>
+<section>
+  <div class="sec-label">2. Mapa dos conectivos</div>
+  <table class="cc">
+    <tr><th>Grupo</th><th>Conectivos</th><th>Exemplo</th></tr>
+    <tr><td><span class="cz">CAUSA</span> + <b>verbo conjugado</b></td>
+      <td><b>porque</b> <span class="gl">(because)</span><br><b>já que</b> <span class="gl">(since, given that)</span><br><b>como</b> <span class="gl">(as, since — only at the start)</span></td>
+      <td>Fomos à praia cedo <b>porque</b> fazia calor.<br><span class="gl">(We went to the beach early because it was hot.)</span><br><b>Como</b> fazia calor, fomos à praia cedo.<br><span class="gl">(As it was hot, we went to the beach early.)</span></td></tr>
+    <tr><td><span class="cz">CAUSA</span> + <b>substantivo</b></td>
+      <td><b>por causa de</b> <span class="gl">(because of)</span><br><b>devido a</b> <span class="gl">(due to)</span><br><b>graças a</b> <span class="gl">(thanks to — a good cause)</span></td>
+      <td>Fomos cedo <b>por causa do</b> calor.<br><span class="gl">(We went early because of the heat.)</span><br><b>Graças ao</b> meu amigo, consegui um desconto.<br><span class="gl">(Thanks to my friend, I got a discount.)</span></td></tr>
+    <tr><td><span class="cs">CONSEQUÊNCIA</span></td>
+      <td><b>por isso</b> <span class="gl">(that's why)</span><br><b>portanto</b> <span class="gl">(therefore)</span><br><b>de modo que</b> <span class="gl">(so that, with the result that)</span><br><b>tão… que</b> <span class="gl">(so… that)</span></td>
+      <td>Fazia calor; <b>por isso</b>, fomos cedo.<br><span class="gl">(It was hot; that's why we went early.)</span><br>O calor era <b>tão</b> forte <b>que</b> ninguém ficou ao sol.<br><span class="gl">(The heat was so strong that nobody stayed in the sun.)</span></td></tr>
+  </table>
+  <div class="grammar-box">
+    <b>Verbo ou substantivo?</b> Depois de <b>porque</b>, <b>já que</b> e <b>como</b> vem uma frase com <b>verbo</b> (<i>porque choveu</i>). Depois de <b>por causa de</b>, <b>devido a</b> e <b>graças a</b> vem um <b>substantivo</b> (<i>por causa da chuva</i>).<br>
+    <span style="font-size:13px;color:#666;">Não dizemos “por causa de choveu” nem “porque a chuva”. <span class="gl">(We don't say “because of it rained” or “because the rain”.)</span></span>
+  </div>
+  <div class="grammar-box">
+    <b>Cuidado com “por que / porque / por quê / porquê”:</b><br>
+    <b>por que</b> (pergunta) → <i>Por que você chegou tarde?</i> <span class="gl">(Why did you arrive late?)</span><br>
+    <b>porque</b> (resposta) → <i>Porque o ônibus atrasou.</i> <span class="gl">(Because the bus was late.)</span><br>
+    <b>por quê</b> (pergunta no fim da frase) → <i>Você chegou tarde. Por quê?</i> <span class="gl">(Why?)</span><br>
+    <b>porquê</b> (substantivo: “o motivo”) → <i>Não sei o porquê.</i> <span class="gl">(I don't know the reason.)</span>
+  </div>
+</section>
+<section>
+  <div class="sec-label">3. Como escolher o conectivo (3 passos)</div>
+  <div class="grammar-box">
+    <b>Passo 1.</b> Encontre os dois fatos. Qual é o <span class="cz">motivo</span>? Qual é o <span class="cs">resultado</span>?<br>
+    <b>Passo 2.</b> Decida a ordem. Quer começar pelo resultado, pelo motivo ou pela frase com <i>como</i>?<br>
+    <b>Passo 3.</b> Escolha o conectivo: depois de um <b>verbo</b> → <i>porque</i> / <i>já que</i> / <i>como</i>. Depois de um <b>substantivo</b> → <i>por causa de</i> / <i>graças a</i> / <i>devido a</i>. Para dar o <b>resultado</b> → <i>por isso</i> / <i>portanto</i> / <i>de modo que</i>.
+  </div>
+  <p style="font-size:14px;"><b>Teste de segurança:</b> pergunte “por quê?” à parte que vem <i>depois</i> do conectivo. Se a resposta for natural, é causa.</p>
+  <p style="font-size:14px;">Exemplo: <i>Fiquei no hotel por causa da chuva.</i> <span class="gl">(I stayed at the hotel because of the rain.)</span> → “Por quê?” → <i>por causa da chuva</i>. A chuva é a causa. ✓</p>
+</section>
+<section>
+  <div class="sec-label">4. Veja tudo em um texto</div>
+  <p style="font-size:13.5px;color:#888;">Leia o diário de viagem. As causas estão em azul e as consequências, em laranja. Observe onde ficam os conectivos (em negrito). <i>[Texto elaborado para fins didáticos]</i></p>
+  <div class="info-box" style="line-height:2.1;font-size:15px;">
+  <p><span class="cz"><b>Como</b> havia muita neblina em São Paulo,</span> <span class="cs">o nosso voo saiu com três horas de atraso.</span><br><span class="gl">(As there was a lot of fog in São Paulo, our flight left three hours late.)</span></p>
+  <p><span class="cs">Chegamos ao hotel só à meia-noite,</span> <span class="cz"><b>porque</b> o trânsito do aeroporto também estava lento.</span><br><span class="gl">(We got to the hotel only at midnight because the airport traffic was also slow.)</span></p>
+  <p><span class="cz">Estávamos exaustos;</span> <span class="cs"><b>por isso</b>, dormimos logo.</span><br><span class="gl">(We were exhausted; that's why we went to sleep right away.)</span></p>
+  <p><span class="cz"><b>Graças à</b> simpatia da recepcionista,</span> <span class="cs">conseguimos um quarto com vista para o mar.</span><br><span class="gl">(Thanks to the receptionist's kindness, we got a room with a sea view.)</span></p>
+  <p><span class="cs">O passeio de sábado foi cancelado</span> <span class="cz"><b>por causa da</b> chuva forte.</span><br><span class="gl">(Saturday's tour was cancelled because of the heavy rain.)</span></p>
+  <p><span class="cz">A chuva foi <b>tão</b> forte</span> <span class="cs"><b>que</b> algumas ruas ficaram alagadas.</span><br><span class="gl">(The rain was so heavy that some streets flooded.)</span></p>
+  </div>
+</section>
+<section><div class="sec-label">Exercício 1 — Qual é a causa?</div><p style="font-size:13.5px;color:#888;">Leia a frase e escolha qual parte é a <b>causa</b> (o motivo). Use a tradução para entender o sentido.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O voo atrasou porque houve neblina. <span class="gl">(The flight was delayed because there was fog.)</span><br>A causa é: <select class="inl" id="cc1-1"><option value="">—</option><option value="o voo atrasou">o voo atrasou</option><option value="houve neblina">houve neblina</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Choveu muito; por isso, o passeio foi cancelado. <span class="gl">(It rained a lot; that's why the tour was cancelled.)</span><br>A causa é: <select class="inl" id="cc1-2"><option value="">—</option><option value="choveu muito">choveu muito</option><option value="o passeio foi cancelado">o passeio foi cancelado</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Como o hotel estava lotado, reservamos outro. <span class="gl">(As the hotel was full, we booked another one.)</span><br>A causa é: <select class="inl" id="cc1-3"><option value="">—</option><option value="o hotel estava lotado">o hotel estava lotado</option><option value="reservamos outro">reservamos outro</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Perdemos o ônibus, de modo que chegamos tarde. <span class="gl">(We missed the bus, so we arrived late.)</span><br>A causa é: <select class="inl" id="cc1-4"><option value="">—</option><option value="perdemos o ônibus">perdemos o ônibus</option><option value="chegamos tarde">chegamos tarde</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Chegamos atrasados por causa do trânsito. <span class="gl">(We arrived late because of the traffic.)</span><br>A causa é: <select class="inl" id="cc1-5"><option value="">—</option><option value="chegamos atrasados">chegamos atrasados</option><option value="o trânsito">o trânsito</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>O mar estava tão agitado que ninguém quis nadar. <span class="gl">(The sea was so rough that nobody wanted to swim.)</span><br>A causa é: <select class="inl" id="cc1-6"><option value="">—</option><option value="o mar estava agitado">o mar estava agitado</option><option value="ninguém quis nadar">ninguém quis nadar</option></select></div></div>
+<button class="check-btn" onclick="checkMC(cc1,'cc1-result')">✓ Conferir respostas</button><div id="cc1-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercício 2 — Escolha o conectivo</div><p style="font-size:13.5px;color:#888;">Complete cada frase com o conectivo adequado. Depois de conferir, leia a explicação de cada resposta.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Fez muito calor; <select class="inl" id="cc2-1"><option value="">—</option><option value="por isso">por isso</option><option value="porque">porque</option><option value="como">como</option><option value="graças a">graças a</option></select>, fomos à praia cedo. <span class="gl">(It was very hot; that's why we went to the beach early.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Fomos à praia cedo <select class="inl" id="cc2-2"><option value="">—</option><option value="porque">porque</option><option value="por isso">por isso</option><option value="portanto">portanto</option><option value="de modo que">de modo que</option></select> fazia muito calor. <span class="gl">(We went to the beach early because it was very hot.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><select class="inl" id="cc2-3"><option value="">—</option><option value="Como">Como</option><option value="Por isso">Por isso</option><option value="Portanto">Portanto</option><option value="Tanto que">Tanto que</option></select> fazia muito calor, fomos à praia cedo. <span class="gl">(As it was very hot, we went to the beach early.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>O ônibus saiu atrasado <select class="inl" id="cc2-4"><option value="">—</option><option value="por causa do">por causa do</option><option value="porque o">porque o</option><option value="por isso o">por isso o</option><option value="como o">como o</option></select> trânsito. <span class="gl">(The bus left late because of the traffic.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><select class="inl" id="cc2-5"><option value="">—</option><option value="Graças">Graças</option><option value="Apesar">Apesar</option><option value="Embora">Embora</option><option value="Porque">Porque</option></select> ao meu amigo, consegui um desconto na pousada. <span class="gl">(Thanks to my friend, I got a discount at the inn.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>A praia estava lotada; <select class="inl" id="cc2-6"><option value="">—</option><option value="portanto">portanto</option><option value="porque">porque</option><option value="como">como</option><option value="graças a">graças a</option></select>, procuramos outra. <span class="gl">(The beach was packed; therefore, we looked for another one.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>Não fomos ao museu <select class="inl" id="cc2-7"><option value="">—</option><option value="porque">porque</option><option value="por isso">por isso</option><option value="portanto">portanto</option><option value="por causa de">por causa de</option></select> estava fechado. <span class="gl">(We didn't go to the museum because it was closed.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span>O hotel fica perto da praia, <select class="inl" id="cc2-8"><option value="">—</option><option value="de modo que">de modo que</option><option value="porque">porque</option><option value="como">como</option><option value="graças a">graças a</option></select> não precisamos de carro. <span class="gl">(The hotel is close to the beach, so we don't need a car.)</span></div></div>
+<button class="check-btn" onclick="checkMC(cc2,'cc2-result')">✓ Conferir respostas</button><div id="cc2-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercício 3 — Verbo ou substantivo?</div><p style="font-size:13.5px;color:#888;">Depois do conectivo vem um <b>verbo</b> ou um <b>substantivo</b>? Escolha <i>porque</i> ou <i>por causa de</i>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Cancelaram o voo <select class="inl" id="cc3-1"><option value="">—</option><option value="porque">porque</option><option value="por causa de">por causa de</option></select> havia muita neblina. <span class="gl">(They cancelled the flight because there was a lot of fog.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Cancelaram o voo <select class="inl" id="cc3-2"><option value="">—</option><option value="porque">porque</option><option value="por causa de">por causa de</option></select> muita neblina. <span class="gl">(They cancelled the flight because of a lot of fog.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Chegamos tarde <select class="inl" id="cc3-3"><option value="">—</option><option value="porque">porque</option><option value="por causa de">por causa de</option></select> um problema no motor. <span class="gl">(We arrived late because of an engine problem.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Chegamos tarde <select class="inl" id="cc3-4"><option value="">—</option><option value="porque">porque</option><option value="por causa de">por causa de</option></select> o motor deu problema. <span class="gl">(We arrived late because the engine had a problem.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Estou feliz <select class="inl" id="cc3-5"><option value="">—</option><option value="porque">porque</option><option value="por causa de">por causa de</option></select> conheci o Rio de Janeiro. <span class="gl">(I'm happy because I got to know Rio de Janeiro.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Estou feliz <select class="inl" id="cc3-6"><option value="">—</option><option value="porque">porque</option><option value="por causa de">por causa de</option></select> esta viagem. <span class="gl">(I'm happy because of this trip.)</span></div></div>
+<button class="check-btn" onclick="checkMC(cc3,'cc3-result')">✓ Conferir respostas</button><div id="cc3-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercício 4 — Reescreva</div><p style="font-size:13.5px;color:#888;">Una as frases com o conectivo pedido. Os itens a e b têm os mesmos fatos, mas com conectivos diferentes.</p>
+<div class="q"><div class="q-text"><span class="q-num">a.</span>Choveu muito. O passeio foi cancelado. <span class="gl">(It rained a lot. The tour was cancelled.)</span><br><span style="font-size:13px;color:#888;">(Comece com <i>O passeio</i> e use <i>porque</i> <span class="gl">(because)</span>.)</span></div><input type="text" id="cc4-1" placeholder="Escreva a frase completa..."></div>
+<div class="q"><div class="q-text"><span class="q-num">b.</span>Choveu muito. O passeio foi cancelado. <span class="gl">(It rained a lot. The tour was cancelled.)</span><br><span style="font-size:13px;color:#888;">(Comece com <i>Choveu muito</i> e use <i>por isso</i> <span class="gl">(that's why)</span>.)</span></div><input type="text" id="cc4-2" placeholder="Escreva a frase completa..."></div>
+<div class="q"><div class="q-text"><span class="q-num">c.</span>O hotel estava lotado. Reservamos outro. <span class="gl">(The hotel was full. We booked another one.)</span><br><span style="font-size:13px;color:#888;">(Comece com <i>Como</i> <span class="gl">(as, since)</span>.)</span></div><input type="text" id="cc4-3" placeholder="Escreva a frase completa..."></div>
+<div class="q"><div class="q-text"><span class="q-num">d.</span>O trânsito estava parado. Chegamos atrasados. <span class="gl">(The traffic was at a standstill. We arrived late.)</span><br><span style="font-size:13px;color:#888;">(Use <i>por causa de</i> <span class="gl">(because of)</span>.)</span></div><input type="text" id="cc4-4" placeholder="Escreva a frase completa..."></div>
+<div class="q"><div class="q-text"><span class="q-num">e.</span>O mar estava agitado. Ninguém quis nadar. <span class="gl">(The sea was rough. Nobody wanted to swim.)</span><br><span style="font-size:13px;color:#888;">(Use <i>tão… que</i> <span class="gl">(so… that)</span>.)</span></div><input type="text" id="cc4-5" placeholder="Escreva a frase completa..."></div>
+<button class="check-btn" onclick="checkReq(cc4,'cc4-result')">✓ Conferir respostas</button><div id="cc4-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercício 5 — Mensagem para uma amiga</div><p style="font-size:13.5px;color:#888;">Complete a mensagem com os conectivos do banco. Cada conectivo é usado <b>uma vez</b>.</p><div class="example-box" style="background:#F3EFE9;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:12px;"><b>Banco:</b> Como · por isso · graças a · porque · por causa de</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><input type="text" id="cc5-1" style="width:130px;display:inline-block;padding:4px 8px;margin:0 3px;"> o voo atrasou, cheguei ao hotel só à meia-noite. <span class="gl">(As the flight was delayed, I got to the hotel only at midnight.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Eu estava exausta; <input type="text" id="cc5-2" style="width:130px;display:inline-block;padding:4px 8px;margin:0 3px;">, dormi logo. <span class="gl">(I was exhausted; that's why I went to sleep right away.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Falei com a recepcionista e, <input type="text" id="cc5-3" style="width:130px;display:inline-block;padding:4px 8px;margin:0 3px;"> ela, consegui um quarto com vista para o mar. <span class="gl">(I talked to the receptionist and, thanks to her, I got a room with a sea view.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Hoje acordei cedo <input type="text" id="cc5-4" style="width:130px;display:inline-block;padding:4px 8px;margin:0 3px;"> quero ver o nascer do sol na praia. <span class="gl">(Today I woke up early because I want to see the sunrise at the beach.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Cheguei atrasada ao café <input type="text" id="cc5-5" style="width:130px;display:inline-block;padding:4px 8px;margin:0 3px;"> um problema no elevador. <span class="gl">(I was late to breakfast because of a problem with the elevator.)</span></div></div>
+<button class="check-btn" onclick="checkFill(cc5,'cc5-result')">✓ Conferir respostas</button><div id="cc5-result" class="result-msg"></div></section>
+<section>
+  <div class="sec-label">Exercício 6 — Produção escrita</div>
+  <p style="font-size:14.5px;">Você chegou ao Brasil para uma viagem, mas <b>alguma coisa deu errado</b> (um atraso, a chuva, um hotel lotado…). Escreva uma mensagem de WhatsApp para um amigo contando o que aconteceu. Use de <b>80 a 120 palavras</b>.</p>
+  <p style="font-size:14.5px;">Use pelo menos <b>dois conectivos de causa</b> <span class="gl">(e.g. porque, como, por causa de, graças a)</span> e <b>dois de consequência</b> <span class="gl">(e.g. por isso, portanto, de modo que, tão… que)</span>.</p>
+  <div class="q"><textarea id="cc-write" style="min-height:220px;" placeholder="Oi! Você não vai acreditar no que aconteceu..." oninput="wc('cc-write','cc-wc',80,120);ccCheck()"></textarea><div id="cc-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="cc-chk" class="expr-list"></div></div>
+  <button class="check-btn" onclick="toggleBox('cc-model',this,'💡 Ver exemplo de resposta','🙈 Esconder exemplo')">💡 Ver exemplo de resposta</button>
+  <div id="cc-model" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Resposta pessoal — exemplo:</div><p>Oi, Pedro! Você não vai acreditar no que aconteceu! Cheguei a Salvador ontem, mas a minha mala não chegou. Como houve um problema no aeroporto, todas as malas do meu voo ficaram em São Paulo. Fiquei muito chateada, mas a atendente foi muito gentil e, graças a ela, a empresa vai entregar a mala no hotel amanhã. Eu estava cansada; por isso, fui direto para o quarto. Hoje não vou conseguir passear, porque ainda estou sem roupas limpas. Vou comprar algumas peças aqui perto. A fila da loja deve ser tão grande que vou demorar uma hora! Depois te conto como foi. Beijos, Ana.</p></div>
+</section>
+
+
+  <div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Textos e exemplos elaborados para fins didáticos (BPHUB).</p>
+
+</div>
+
+<script>
+function norm(s) {
+  return (s || '').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e')
+          .replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u')
+          .replace(/ç/g,'c').replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+}
+function checkFill(answers, resultId) {
+  var html = '';
+  var correct = 0;
+  answers.forEach(function(a, i) {
+    var el = document.getElementById(a.id);
+    var filled = el.value.trim().length > 0;
+    var keys = Array.isArray(a.key) ? a.key : [a.key];
+    var ok = filled && keys.some(function(k){ return norm(el.value) === norm(k); });
+    el.classList.toggle('correct', ok);
+    el.classList.toggle('wrong', filled && !ok);
+    if (ok) correct++;
+    html += '<div style="margin-bottom:8px;">'
+          + '<strong>' + (i + 1) + '.</strong> '
+          + (ok ? '<span style="color:var(--floresta);font-weight:700;">✓</span>' : '<span style="color:var(--telha);font-weight:700;">✗</span>')
+          + ' ' + keys.join(' / ') + '</div>';
+  });
+  var res = document.getElementById(resultId);
+  var allOk = correct === answers.length;
+  res.className = 'result-msg ' + (allOk ? 'good' : 'try-again');
+  res.innerHTML = '<div style="font-weight:700;margin-bottom:10px;">'
+    + (allOk ? '✓ Todas as ' + answers.length + ' corretas!' : correct + ' de ' + answers.length + ' corretas — modelo:')
+    + '</div>' + html;
+  res.style.display = 'block';
+}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function checkReq(items,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(a.id),v=norm(el.value);
+    var good=v.length>0 && a.req.every(function(r){return v.indexOf(r)>-1;});
+    el.classList.toggle('correct',good);el.classList.toggle('wrong',v.length>0&&!good);
+    if(good)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+'abcde'[i]+')</strong> '+(good?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  var res=document.getElementById(rid);var all=ok_n===items.length;
+  res.className='result-msg '+(all?'good':'try-again');
+  res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+items.length+' conferem com o modelo!':ok_n+' de '+items.length+' conferem — modelo (outras formulações equivalentes também podem estar certas):')+'</div>'+html;
+  res.style.display='block';
+}
+function checkMC(items, rid) {
+  var html='', ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(a.id); var v=el.value;
+    var keys=Array.isArray(a.key)?a.key:[a.key];
+    var ok=v.trim().length>0 && keys.some(function(k){return norm(v)===norm(k);});
+    el.classList.toggle('correct',ok); el.classList.toggle('wrong',v.trim().length>0 && !ok);
+    if(ok) ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+(a.note?'<br><span style="color:#777;font-size:12.5px;">'+a.note+'</span>':'')+'</div>';
+  });
+  var res=document.getElementById(rid); var all=ok_n===items.length;
+  res.className='result-msg '+(all?'good':'try-again');
+  res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+items.length+' corretas!':ok_n+' de '+items.length+' corretas — modelo:')+'</div>'+html;
+  res.style.display='block';
+}
+function wc(tid,cid,lo,hi){ var t=document.getElementById(tid).value.trim(); var n=t?t.split(/\s+/).length:0; var el=document.getElementById(cid); el.textContent=n+' palavras'+(lo?' (meta: '+lo+'–'+hi+')':''); el.style.color=(lo&&n>=lo&&n<=hi)?'#2E7D52':'#999'; }
+var cc1 = [
+ {
+  "id": "cc1-1",
+  "key": "houve neblina",
+  "show": "O voo atrasou porque houve neblina. → causa: houve neblina",
+  "note": "Depois de “porque” vem a causa."
+ },
+ {
+  "id": "cc1-2",
+  "key": "choveu muito",
+  "show": "Choveu muito; por isso, o passeio foi cancelado. → causa: choveu muito",
+  "note": "“Por isso” vem antes da consequência. A causa está antes."
+ },
+ {
+  "id": "cc1-3",
+  "key": "o hotel estava lotado",
+  "show": "Como o hotel estava lotado, reservamos outro. → causa: o hotel estava lotado",
+  "note": "“Como” no início da frase introduz a causa."
+ },
+ {
+  "id": "cc1-4",
+  "key": "perdemos o ônibus",
+  "show": "Perdemos o ônibus, de modo que chegamos tarde. → causa: perdemos o ônibus",
+  "note": "“De modo que” introduz a consequência. A causa está antes."
+ },
+ {
+  "id": "cc1-5",
+  "key": "o trânsito",
+  "show": "Chegamos atrasados por causa do trânsito. → causa: o trânsito",
+  "note": "Depois de “por causa de” vem a causa."
+ },
+ {
+  "id": "cc1-6",
+  "key": "o mar estava agitado",
+  "show": "O mar estava tão agitado que ninguém quis nadar. → causa: o mar estava agitado",
+  "note": "Em “tão… que”, a intensidade (tão agitado) é a causa; depois de “que” vem a consequência."
+ }
+];
+var cc2 = [
+ {
+  "id": "cc2-1",
+  "key": "por isso",
+  "show": "Fez muito calor; <b>por isso</b>, fomos à praia cedo.",
+  "note": "A causa (fez calor) já foi dita. Agora damos o resultado: “por isso”."
+ },
+ {
+  "id": "cc2-2",
+  "key": "porque",
+  "show": "Fomos à praia cedo <b>porque</b> fazia muito calor.",
+  "note": "O motivo vem depois do conectivo: “porque” + verbo."
+ },
+ {
+  "id": "cc2-3",
+  "key": "Como",
+  "show": "<b>Como</b> fazia muito calor, fomos à praia cedo.",
+  "note": "No começo da frase, a causa é introduzida por “como”."
+ },
+ {
+  "id": "cc2-4",
+  "key": "por causa do",
+  "show": "O ônibus saiu atrasado <b>por causa do</b> trânsito.",
+  "note": "Depois de “por causa de” vem um substantivo (o trânsito)."
+ },
+ {
+  "id": "cc2-5",
+  "key": "Graças",
+  "show": "<b>Graças</b> ao meu amigo, consegui um desconto na pousada.",
+  "note": "“Graças a” indica uma causa positiva."
+ },
+ {
+  "id": "cc2-6",
+  "key": "portanto",
+  "show": "A praia estava lotada; <b>portanto</b>, procuramos outra.",
+  "note": "A causa (praia lotada) já foi dita; “portanto” introduz o resultado."
+ },
+ {
+  "id": "cc2-7",
+  "key": "porque",
+  "show": "Não fomos ao museu <b>porque</b> estava fechado.",
+  "note": "“Estava fechado” tem verbo: usamos “porque”, não “por causa de”."
+ },
+ {
+  "id": "cc2-8",
+  "key": "de modo que",
+  "show": "O hotel fica perto da praia, <b>de modo que</b> não precisamos de carro.",
+  "note": "“De modo que” introduz o resultado (não precisamos de carro)."
+ }
+];
+var cc3 = [
+ {
+  "id": "cc3-1",
+  "key": "porque",
+  "show": "Cancelaram o voo <b>porque</b> havia muita neblina.",
+  "note": "“Havia” é um verbo: usamos “porque”."
+ },
+ {
+  "id": "cc3-2",
+  "key": "por causa de",
+  "show": "Cancelaram o voo <b>por causa de</b> muita neblina.",
+  "note": "“Muita neblina” é um substantivo: usamos “por causa de”."
+ },
+ {
+  "id": "cc3-3",
+  "key": "por causa de",
+  "show": "Chegamos tarde <b>por causa de</b> um problema no motor.",
+  "note": "“Um problema” é um substantivo."
+ },
+ {
+  "id": "cc3-4",
+  "key": "porque",
+  "show": "Chegamos tarde <b>porque</b> o motor deu problema.",
+  "note": "“Deu” é um verbo: “porque”."
+ },
+ {
+  "id": "cc3-5",
+  "key": "porque",
+  "show": "Estou feliz <b>porque</b> conheci o Rio de Janeiro.",
+  "note": "“Conheci” é um verbo: “porque”."
+ },
+ {
+  "id": "cc3-6",
+  "key": "por causa de",
+  "show": "Estou feliz <b>por causa de</b> esta viagem.",
+  "note": "“Esta viagem” é um substantivo: “por causa de”."
+ }
+];
+var cc4 = [
+ {
+  "id": "cc4-1",
+  "req": [
+   "passeio",
+   "cancelado",
+   "porque",
+   "choveu"
+  ],
+  "show": "O passeio foi cancelado porque choveu muito."
+ },
+ {
+  "id": "cc4-2",
+  "req": [
+   "choveu",
+   "por isso",
+   "passeio",
+   "cancelado"
+  ],
+  "show": "Choveu muito; por isso, o passeio foi cancelado."
+ },
+ {
+  "id": "cc4-3",
+  "req": [
+   "como",
+   "lotado",
+   "reservamos"
+  ],
+  "show": "Como o hotel estava lotado, reservamos outro."
+ },
+ {
+  "id": "cc4-4",
+  "req": [
+   "por causa",
+   "transito",
+   "chegamos",
+   "atrasados"
+  ],
+  "show": "Chegamos atrasados por causa do trânsito."
+ },
+ {
+  "id": "cc4-5",
+  "req": [
+   "tao",
+   "agitado",
+   "que",
+   "ninguem"
+  ],
+  "show": "O mar estava tão agitado que ninguém quis nadar."
+ }
+];
+var cc5 = [
+ {
+  "id": "cc5-1",
+  "key": "Como"
+ },
+ {
+  "id": "cc5-2",
+  "key": "por isso"
+ },
+ {
+  "id": "cc5-3",
+  "key": "graças a"
+ },
+ {
+  "id": "cc5-4",
+  "key": "porque"
+ },
+ {
+  "id": "cc5-5",
+  "key": "por causa de"
+ }
+];
+var CC=['porque','ja que','visto que','uma vez que','como','devido a','por causa de','gracas a','em razao de'];
+var CS=['por isso','portanto','logo','entao','de modo que','de forma que','tanto que','tao','tanto'];
+function ccCheck(){
+  var t=' '+norm(document.getElementById('cc-write').value)+' ';
+  function cnt(L){var n=0;L.forEach(function(x){var r=t.split(' '+x+' ').length-1;if(r>0)n+=r;});return n;}
+  var c=cnt(CC),r=cnt(CS);
+  document.getElementById('cc-chk').innerHTML='<span class="'+(c>=2?'on':'')+'">'+(c>=2?'✓ ':'○ ')+'conectivos de causa: '+c+' / 2</span><br><span class="'+(r>=2?'on':'')+'">'+(r>=2?'✓ ':'○ ')+'conectivos de consequência: '+r+' / 2</span>';
+}
+ccCheck();
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['cc1-1', 'cc1-2', 'cc1-3', 'cc1-4', 'cc1-5', 'cc1-6', 'cc2-1', 'cc2-2', 'cc2-3', 'cc2-4', 'cc2-5', 'cc2-6', 'cc2-7', 'cc2-8', 'cc3-1', 'cc3-2', 'cc3-3', 'cc3-4', 'cc3-5', 'cc3-6', 'cc4-1', 'cc4-2', 'cc4-3', 'cc4-4', 'cc4-5', 'cc5-1', 'cc5-2', 'cc5-3', 'cc5-4', 'cc5-5', 'cc-write'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+</script>
+</body>
+</html>
