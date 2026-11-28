@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poderia, deveria, precisaria — B1 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #967E63; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:14px 16px 16px; }
+    .pcard .pc-f { font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--level); margin-bottom:6px; }
+    .pcard .pc-s { font-family:'Trirong',serif; font-size:17px; line-height:1.45; color:var(--nanquim); }
+    .pcard .pc-s2 { font-size:14px; color:#555; margin-top:6px; }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:8px; }
+    .mail { background:white; border:1px solid #d9d4cc; border-radius:10px; overflow:hidden; margin:14px 0; font-size:14.5px; }
+    .mail .mh { background:#f1efe9; padding:10px 16px; font-size:13px; color:#555; line-height:1.7; border-bottom:1px solid #e3dfd6; }
+    .mail .mb { padding:16px 18px; line-height:1.85; }
+    .wa { background:#e5ddd5; padding:14px; border-radius:12px; max-width:440px; font-family:'Helvetica Neue',sans-serif; font-size:14px; margin:14px 0; }
+    .wa .b1 { background:#fff; border-radius:0 8px 8px 8px; padding:8px 12px; margin-bottom:8px; max-width:88%; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+    .wa .b2 { background:#dcf8c6; border-radius:8px 0 8px 8px; padding:8px 12px; margin:0 0 8px auto; max-width:88%; box-shadow:0 1px 2px rgba(0,0,0,.15); }
+    .wa .n { font-size:11px; font-weight:700; color:#2a7a6f; margin-bottom:2px; }
+    .tg { background:#FFF2CC; border-bottom:2px solid #FFB94A; padding:1px 3px; border-radius:3px; font-weight:600; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B1</span>
+    <span class="badge badge-type">Grammar + Exercises</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1>Poderia, deveria, precisaria <em>availability, opinion, need</em></h1>
+  <div class="hero-sub">How to talk politely about what you can do, what you think and what you need, with the conditional and its everyday twin, the imperfeito.</div>
+  <div class="hero-tags"><span class="hero-tag">Condicional</span><span class="hero-tag">Imperfeito</span><span class="hero-tag">poder · dever · precisar</span><span class="hero-tag">Work</span></div>
+  <div class="hero-note">📖 Read, observe and practice</div>
+</div>
+
+<div class="main">
+<section>
+  <div class="sec-label">1. Three jobs for three verbs</div>
+  <p style="font-size:14.5px;">In Portuguese, we use <b>poderia</b>, <b>deveria</b> and <b>precisaria</b> (conditional) + <b>infinitive</b> to sound polite and careful, especially at work. Each verb has its own job:</p>
+  <div class="pcards"><div class="pcard"><img src="https://images.unsplash.com/photo-1758876201566-990fd4e0f3c5?auto=format&fit=crop&w=800&q=70" alt="Woman working on a laptop" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-f">Availability · poder</div><div class="pc-s">Eu <b>poderia</b> te ligar amanhã às 10h.</div><div class="pc-s2">= Eu <b>podia</b> te ligar amanhã às 10h.</div><div class="pc-s2"><span class="gl">(I could call you tomorrow at 10.)</span></div><div class="pc-cr">Photo: Vitaly Gariev, Unsplash</div></div></div><div class="pcard"><img src="https://images.unsplash.com/photo-1758518730037-a16581a040e8?auto=format&fit=crop&w=800&q=70" alt="Colleagues in a meeting" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-f">Opinion · dever</div><div class="pc-s">Acho que a gente <b>deveria</b> começar mais cedo.</div><div class="pc-s2">= Acho que a gente <b>devia</b> começar mais cedo.</div><div class="pc-s2"><span class="gl">(I think we should start earlier.)</span></div><div class="pc-cr">Photo: Vitaly Gariev, Unsplash</div></div></div><div class="pcard"><img src="https://images.unsplash.com/photo-1758874572670-63042c5448c6?auto=format&fit=crop&w=800&q=70" alt="Man looking worried at his laptop" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-f">Need · precisar</div><div class="pc-s">Eu <b>precisaria</b> falar com a chefe sobre o prazo.</div><div class="pc-s2">= Eu <b>precisava</b> falar com a chefe sobre o prazo.</div><div class="pc-s2"><span class="gl">(I would need to talk to the boss about the deadline.)</span></div><div class="pc-cr">Photo: Vitaly Gariev, Unsplash</div></div></div><div class="pcard"><img src="https://images.unsplash.com/photo-1778694277039-5cbf0b9a1fcf?auto=format&fit=crop&w=800&q=70" alt="Friends at a restaurant table" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-f">Polite request · poder</div><div class="pc-s">Vocês <b>poderiam</b> trazer o cardápio?</div><div class="pc-s2">= Vocês <b>podiam</b> trazer o cardápio?</div><div class="pc-s2"><span class="gl">(Could you bring the menu?)</span></div><div class="pc-cr">Photo: Romain Gal, Unsplash</div></div></div></div>
+  <div class="grammar-box">
+    <b>Pattern:</b> <span class="tg">poderia / deveria / precisaria</span> + <span class="tg">verb in the infinitive</span> (<i>chegar, falar, enviar…</i>). The second verb never changes: <i>Eu poderia <b>chegar</b></i>, not “poderia chego”.
+  </div>
+</section>
+<section>
+  <div class="sec-label">2. Conditional or imperfeito? Same meaning!</div>
+  <p style="font-size:14.5px;">In everyday Brazilian Portuguese, we often use the <b>imperfeito</b> instead of the conditional, with the <b>same meaning</b>. The conditional sounds a little more formal; the imperfeito is very common in speech and in messages.</p>
+  <table class="cc">
+    <tr><th>Subject</th><th>poder</th><th>dever</th><th>precisar</th></tr>
+    <tr><td>eu, você, ele/ela</td><td><b>poderia</b> / <b>podia</b></td><td><b>deveria</b> / <b>devia</b></td><td><b>precisaria</b> / <b>precisava</b></td></tr>
+    <tr><td>nós, a gente</td><td><b>poderíamos</b> / <b>podíamos</b></td><td><b>deveríamos</b> / <b>devíamos</b></td><td><b>precisaríamos</b> / <b>precisávamos</b></td></tr>
+    <tr><td>vocês, eles/elas</td><td><b>poderiam</b> / <b>podiam</b></td><td><b>deveriam</b> / <b>deviam</b></td><td><b>precisariam</b> / <b>precisavam</b></td></tr>
+  </table>
+  <p style="font-size:13px;color:#777;">With <i>a gente</i>, use the same form as <i>ele/ela</i>: <i>A gente poderia / podia ir.</i> <span class="gl">(We could go.)</span></p>
+  <div class="grammar-box">
+    <b>Same meaning, two forms:</b><br>
+    <i>Você <b>poderia</b> me ajudar?</i> = <i>Você <b>podia</b> me ajudar?</i> <span class="gl">(Could you help me?)</span><br>
+    <i>Eu <b>deveria</b> estudar mais.</i> = <i>Eu <b>devia</b> estudar mais.</i> <span class="gl">(I should study more.)</span><br>
+    <i>Eu <b>precisaria</b> de uma hora.</i> = <i>Eu <b>precisava</b> de uma hora.</i> <span class="gl">(I would need an hour.)</span>
+  </div>
+  <div class="grammar-box">
+    <b>Careful with “precisar”:</b> before a <b>noun</b>, use <b>de</b> (<i>precisaria <b>de</b> ajuda</i>); before a <b>verb</b>, use no preposition (<i>precisaria <b>falar</b> com você</i>).
+  </div>
+</section>
+<section>
+  <div class="sec-label">3. See it in real messages</div>
+  <p style="font-size:13.5px;color:#888;">Read the e-mail and the WhatsApp conversation. The highlighted phrases are what you will analyze in Exercise 1. <i>[Texts written for teaching purposes]</i></p>
+  <div class="mail">
+    <div class="mh"><b>De:</b> Camila Souza &nbsp;·&nbsp; <b>Para:</b> Equipe de Projetos<br><b>Assunto:</b> Reunião de planejamento — semana que vem</div>
+    <div class="mb">
+      Olá, pessoal!<br>
+      Preciso organizar a reunião de planejamento. <span class="tg">(1) Eu poderia reservar a sala na terça, às 10h.</span> <span class="gl">(I could book the room on Tuesday at 10.)</span><br>
+      <span class="tg">(2) Acho que a gente deveria incluir o time de vendas.</span> <span class="gl">(I think we should include the sales team.)</span><br>
+      <span class="tg">(3) Precisaríamos confirmar o orçamento antes da reunião.</span> <span class="gl">(We would need to confirm the budget before the meeting.)</span><br>
+      <span class="tg">(4) Vocês poderiam me enviar os dados até segunda?</span> <span class="gl">(Could you send me the data by Monday?)</span><br>
+      Obrigada!<br>Camila
+    </div>
+  </div>
+  <div class="wa">
+    <div class="b1"><div class="n">Rafael</div><span class="tg">(5) Eu podia chegar mais cedo na terça.</span> <span class="gl">(I could arrive earlier on Tuesday.)</span></div>
+    <div class="b1"><div class="n">Rafael</div><span class="tg">(6) Mas eu devia terminar o relatório antes.</span> <span class="gl">(But I should finish the report first.)</span></div>
+    <div class="b2"><span class="tg">(7) Sem problema! Eu precisava falar com o Marcos mesmo.</span> <span class="gl">(No problem! I needed to talk to Marcos anyway.)</span></div>
+    <div class="b1"><div class="n">Rafael</div><span class="tg">(8) A gente podia almoçar juntos depois?</span> <span class="gl">(Could we have lunch together afterwards?)</span></div>
+  </div>
+</section>
+<section><div class="sec-label">Exercise 1 — Find the use</div><p style="font-size:13.5px;color:#888;">For each highlighted phrase from the texts, choose the <b>function</b> and the <b>form</b>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>(1) <i>Eu poderia reservar a sala na terça, às 10h.</i><br>Function: <select class="inl" id="cc1-1-f"><option value="">—</option><option value="availability / request">availability / request</option><option value="opinion">opinion</option><option value="need">need</option></select> &nbsp; Form: <select class="inl" id="cc1-1-t"><option value="">—</option><option value="conditional">conditional</option><option value="imperfeito">imperfeito</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>(2) <i>Acho que a gente deveria incluir o time de vendas.</i><br>Function: <select class="inl" id="cc1-2-f"><option value="">—</option><option value="availability / request">availability / request</option><option value="opinion">opinion</option><option value="need">need</option></select> &nbsp; Form: <select class="inl" id="cc1-2-t"><option value="">—</option><option value="conditional">conditional</option><option value="imperfeito">imperfeito</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>(3) <i>Precisaríamos confirmar o orçamento antes da reunião.</i><br>Function: <select class="inl" id="cc1-3-f"><option value="">—</option><option value="availability / request">availability / request</option><option value="opinion">opinion</option><option value="need">need</option></select> &nbsp; Form: <select class="inl" id="cc1-3-t"><option value="">—</option><option value="conditional">conditional</option><option value="imperfeito">imperfeito</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>(4) <i>Vocês poderiam me enviar os dados até segunda?</i><br>Function: <select class="inl" id="cc1-4-f"><option value="">—</option><option value="availability / request">availability / request</option><option value="opinion">opinion</option><option value="need">need</option></select> &nbsp; Form: <select class="inl" id="cc1-4-t"><option value="">—</option><option value="conditional">conditional</option><option value="imperfeito">imperfeito</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>(5) <i>Eu podia chegar mais cedo na terça.</i><br>Function: <select class="inl" id="cc1-5-f"><option value="">—</option><option value="availability / request">availability / request</option><option value="opinion">opinion</option><option value="need">need</option></select> &nbsp; Form: <select class="inl" id="cc1-5-t"><option value="">—</option><option value="conditional">conditional</option><option value="imperfeito">imperfeito</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>(6) <i>Mas eu devia terminar o relatório antes.</i><br>Function: <select class="inl" id="cc1-6-f"><option value="">—</option><option value="availability / request">availability / request</option><option value="opinion">opinion</option><option value="need">need</option></select> &nbsp; Form: <select class="inl" id="cc1-6-t"><option value="">—</option><option value="conditional">conditional</option><option value="imperfeito">imperfeito</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>(7) <i>Eu precisava falar com o Marcos mesmo.</i><br>Function: <select class="inl" id="cc1-7-f"><option value="">—</option><option value="availability / request">availability / request</option><option value="opinion">opinion</option><option value="need">need</option></select> &nbsp; Form: <select class="inl" id="cc1-7-t"><option value="">—</option><option value="conditional">conditional</option><option value="imperfeito">imperfeito</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span>(8) <i>A gente podia almoçar juntos depois?</i><br>Function: <select class="inl" id="cc1-8-f"><option value="">—</option><option value="availability / request">availability / request</option><option value="opinion">opinion</option><option value="need">need</option></select> &nbsp; Form: <select class="inl" id="cc1-8-t"><option value="">—</option><option value="conditional">conditional</option><option value="imperfeito">imperfeito</option></select></div></div>
+<button class="check-btn" onclick="checkPair(cc1,'cc1-result')">✓ Check answers</button><div id="cc1-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercise 2 — What would you say?</div><p style="font-size:13.5px;color:#888;">Look at each photo, read the situation and choose the best sentence.</p><div class="pcards">
+<div class="pcard"><img src="https://images.unsplash.com/photo-1758876201566-990fd4e0f3c5?auto=format&fit=crop&w=800&q=70" alt="Woman working on a laptop" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-s2"><b>1.</b> You are free tomorrow morning and you offer to call the client.</div><div style="margin-top:10px;"><select class="inl" id="cc2-1"><option value="">—</option><option value="Eu poderia ligar para o cliente amanhã de manhã.">Eu poderia ligar para o cliente amanhã de manhã.</option><option value="Eu deveria ligar para o cliente amanhã de manhã.">Eu deveria ligar para o cliente amanhã de manhã.</option><option value="Eu precisaria ligar para o cliente amanhã de manhã.">Eu precisaria ligar para o cliente amanhã de manhã.</option></select></div><div class="pc-cr">Photo: Vitaly Gariev, Unsplash</div></div></div>
+<div class="pcard"><img src="https://images.unsplash.com/photo-1758518730037-a16581a040e8?auto=format&fit=crop&w=800&q=70" alt="Colleagues in a meeting" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-s2"><b>2.</b> You think the team should invite the sales department.</div><div style="margin-top:10px;"><select class="inl" id="cc2-2"><option value="">—</option><option value="Nós poderíamos convidar o time de vendas.">Nós poderíamos convidar o time de vendas.</option><option value="Nós deveríamos convidar o time de vendas.">Nós deveríamos convidar o time de vendas.</option><option value="Nós precisaríamos convidar o time de vendas.">Nós precisaríamos convidar o time de vendas.</option></select></div><div class="pc-cr">Photo: Vitaly Gariev, Unsplash</div></div></div>
+<div class="pcard"><img src="https://images.unsplash.com/photo-1758874572670-63042c5448c6?auto=format&fit=crop&w=800&q=70" alt="Man looking worried at his laptop" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-s2"><b>3.</b> You have too much work and you need to talk to your boss about the deadline.</div><div style="margin-top:10px;"><select class="inl" id="cc2-3"><option value="">—</option><option value="Eu poderia falar com a chefe sobre o prazo.">Eu poderia falar com a chefe sobre o prazo.</option><option value="Eu deveria falar com a chefe sobre o prazo.">Eu deveria falar com a chefe sobre o prazo.</option><option value="Eu precisava falar com a chefe sobre o prazo.">Eu precisava falar com a chefe sobre o prazo.</option></select></div><div class="pc-cr">Photo: Vitaly Gariev, Unsplash</div></div></div>
+<div class="pcard"><img src="https://images.unsplash.com/photo-1778694277039-5cbf0b9a1fcf?auto=format&fit=crop&w=800&q=70" alt="Friends at a restaurant table" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-s2"><b>4.</b> You politely ask the waiter to bring the menu.</div><div style="margin-top:10px;"><select class="inl" id="cc2-4"><option value="">—</option><option value="O senhor devia trazer o cardápio?">O senhor devia trazer o cardápio?</option><option value="O senhor precisaria trazer o cardápio?">O senhor precisaria trazer o cardápio?</option><option value="O senhor podia trazer o cardápio?">O senhor podia trazer o cardápio?</option></select></div><div class="pc-cr">Photo: Romain Gal, Unsplash</div></div></div>
+</div><button class="check-btn" onclick="checkMC(cc2,'cc2-result')">✓ Check answers</button><div id="cc2-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercise 3 — Complete</div><p style="font-size:13.5px;color:#888;">Write the verb in parentheses. You can use the <b>conditional or the imperfeito</b>: both are correct.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Eu <input type="text" id="cc3-1" style="width:140px;display:inline-block;padding:4px 8px;margin:0 3px;"> (poder) te ajudar amanhã. <span class="gl">(I could help you tomorrow.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Você <input type="text" id="cc3-2" style="width:140px;display:inline-block;padding:4px 8px;margin:0 3px;"> (dever) falar com o RH. <span class="gl">(You should talk to HR.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Nós <input type="text" id="cc3-3" style="width:140px;display:inline-block;padding:4px 8px;margin:0 3px;"> (precisar) conversar com o cliente. <span class="gl">(We would need to talk to the client.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Vocês <input type="text" id="cc3-4" style="width:140px;display:inline-block;padding:4px 8px;margin:0 3px;"> (poder) enviar o arquivo hoje? <span class="gl">(Could you send the file today?)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Acho que a gente <input type="text" id="cc3-5" style="width:140px;display:inline-block;padding:4px 8px;margin:0 3px;"> (dever) chegar mais cedo. <span class="gl">(I think we should arrive earlier.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Ela <input type="text" id="cc3-6" style="width:140px;display:inline-block;padding:4px 8px;margin:0 3px;"> (precisar) terminar o relatório antes da reunião. <span class="gl">(She would need to finish the report before the meeting.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>Nós <input type="text" id="cc3-7" style="width:140px;display:inline-block;padding:4px 8px;margin:0 3px;"> (poder) almoçar juntos na sexta. <span class="gl">(We could have lunch together on Friday.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span>Eles <input type="text" id="cc3-8" style="width:140px;display:inline-block;padding:4px 8px;margin:0 3px;"> (dever) avisar o cliente. <span class="gl">(They should let the client know.)</span></div></div>
+<button class="check-btn" onclick="checkFill(cc3,'cc3-result')">✓ Check answers</button><div id="cc3-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercise 4 — Say it the other way</div><p style="font-size:13.5px;color:#888;">Rewrite each sentence with the form in parentheses. The meaning stays the same.</p>
+<div class="q"><div class="q-text"><span class="q-num">a.</span><i>Você poderia me ajudar com este e-mail?</i><br><span style="font-size:13px;color:#888;">(Use the imperfeito.)</span></div><input type="text" id="cc4-1" placeholder="Write the full sentence..."></div>
+<div class="q"><div class="q-text"><span class="q-num">b.</span><i>Eu deveria ligar para o cliente hoje.</i><br><span style="font-size:13px;color:#888;">(Use the imperfeito.)</span></div><input type="text" id="cc4-2" placeholder="Write the full sentence..."></div>
+<div class="q"><div class="q-text"><span class="q-num">c.</span><i>Precisaríamos revisar o contrato.</i><br><span style="font-size:13px;color:#888;">(Use the imperfeito.)</span></div><input type="text" id="cc4-3" placeholder="Write the full sentence..."></div>
+<div class="q"><div class="q-text"><span class="q-num">d.</span><i>Eles poderiam chegar mais cedo.</i><br><span style="font-size:13px;color:#888;">(Use the imperfeito.)</span></div><input type="text" id="cc4-4" placeholder="Write the full sentence..."></div>
+<div class="q"><div class="q-text"><span class="q-num">e.</span><i>Eu precisava falar com você.</i><br><span style="font-size:13px;color:#888;">(Use the conditional.)</span></div><input type="text" id="cc4-5" placeholder="Write the full sentence..."></div>
+<button class="check-btn" onclick="checkReq(cc4,'cc4-result')">✓ Check answers</button><div id="cc4-result" class="result-msg"></div></section>
+<section>
+  <div class="sec-label">Exercise 5 — Reply to Camila</div>
+  <p style="font-size:14.5px;">Camila’s e-mail asks for your availability for the planning meeting. Write a short reply (<b>50 to 80 words</b>) in Portuguese. Include <b>one sentence with poderia/podia</b> (your availability), <b>one with deveria/devia</b> (your opinion) and <b>one with precisaria/precisava</b> (something you need), each followed by an infinitive.</p>
+  <div class="q"><textarea id="cc-write" style="min-height:200px;" placeholder="Oi, Camila! Obrigado(a) pelo e-mail..." oninput="wc('cc-write','cc-wc',50,80);ccCheck()"></textarea><div id="cc-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="cc-chk" class="expr-list"></div></div>
+  <button class="check-btn" onclick="toggleBox('cc-model',this,'💡 See a sample answer','🙈 Hide sample')">💡 See a sample answer</button>
+  <div id="cc-model" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Personal answer — sample:</div><p>Oi, Camila! Obrigado pelo e-mail. Eu poderia participar da reunião na terça, às 10h, sem problema. Acho que a gente deveria convidar também o time de suporte, porque eles conhecem bem os clientes. Eu precisaria receber a pauta antes da reunião para me preparar. Posso enviar os dados na segunda de manhã. Um abraço, Rafael.</p></div>
+</section>
+
+  <div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Texts and examples written for teaching purposes (BPHUB). Photos: Vitaly Gariev and Romain Gal, via Unsplash (Unsplash License).</p>
+
+</div>
+
+<script>
+function norm(s) {
+  return (s || '').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e')
+          .replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u')
+          .replace(/ç/g,'c').replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+}
+function checkFill(answers, resultId) {
+  var html = '';
+  var correct = 0;
+  answers.forEach(function(a, i) {
+    var el = document.getElementById(a.id);
+    var filled = el.value.trim().length > 0;
+    var keys = Array.isArray(a.key) ? a.key : [a.key];
+    var ok = filled && keys.some(function(k){ return norm(el.value) === norm(k); });
+    el.classList.toggle('correct', ok);
+    el.classList.toggle('wrong', filled && !ok);
+    if (ok) correct++;
+    html += '<div style="margin-bottom:8px;">'
+          + '<strong>' + (i + 1) + '.</strong> '
+          + (ok ? '<span style="color:var(--floresta);font-weight:700;">✓</span>' : '<span style="color:var(--telha);font-weight:700;">✗</span>')
+          + ' ' + keys.join(' / ') + '</div>';
+  });
+  var res = document.getElementById(resultId);
+  var allOk = correct === answers.length;
+  res.className = 'result-msg ' + (allOk ? 'good' : 'try-again');
+  res.innerHTML = '<div style="font-weight:700;margin-bottom:10px;">'
+    + (allOk ? '✓ All ' + answers.length + ' correct!' : correct + ' of ' + answers.length + ' correct — model:')
+    + '</div>' + html;
+  res.style.display = 'block';
+}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function checkReq(items,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(a.id),v=norm(el.value);
+    var good=v.length>0 && a.req.every(function(r){return v.indexOf(r)>-1;});
+    el.classList.toggle('correct',good);el.classList.toggle('wrong',v.length>0&&!good);
+    if(good)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+'abcde'[i]+')</strong> '+(good?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  var res=document.getElementById(rid);var all=ok_n===items.length;
+  res.className='result-msg '+(all?'good':'try-again');
+  res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+items.length+' match the model!':ok_n+' of '+items.length+' match — model (other equivalent wordings may also be correct):')+'</div>'+html;
+  res.style.display='block';
+}
+function checkMC(items, rid) {
+  var html='', ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(a.id); var v=el.value;
+    var keys=Array.isArray(a.key)?a.key:[a.key];
+    var ok=v.trim().length>0 && keys.some(function(k){return norm(v)===norm(k);});
+    el.classList.toggle('correct',ok); el.classList.toggle('wrong',v.trim().length>0 && !ok);
+    if(ok) ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+(a.note?'<br><span style="color:#777;font-size:12.5px;">'+a.note+'</span>':'')+'</div>';
+  });
+  var res=document.getElementById(rid); var all=ok_n===items.length;
+  res.className='result-msg '+(all?'good':'try-again');
+  res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+items.length+' correct!':ok_n+' of '+items.length+' correct — model:')+'</div>'+html;
+  res.style.display='block';
+}
+function wc(tid,cid,lo,hi){ var t=document.getElementById(tid).value.trim(); var n=t?t.split(/\s+/).length:0; var el=document.getElementById(cid); el.textContent=n+' words'+(lo?' (goal: '+lo+'–'+hi+')':''); el.style.color=(lo&&n>=lo&&n<=hi)?'#2E7D52':'#999'; }
+function checkPair(items,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var f=document.getElementById(a.id+'-f'),t=document.getElementById(a.id+'-t');
+    var okf=f.value===a.f,okt=t.value===a.t,ok=okf&&okt;
+    f.classList.toggle('correct',okf);f.classList.toggle('wrong',f.value!==''&&!okf);
+    t.classList.toggle('correct',okt);t.classList.toggle('wrong',t.value!==''&&!okt);
+    if(ok)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' <i>'+a.show+'</i> → '+a.f+' · '+a.t+'</div>';
+  });
+  var res=document.getElementById(rid),all=ok_n===items.length;
+  res.className='result-msg '+(all?'good':'try-again');
+  res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+items.length+' correct!':ok_n+' of '+items.length+' correct — model:')+'</div>'+html;
+  res.style.display='block';
+}
+var cc1 = [
+ {
+  "id": "cc1-1",
+  "f": "availability / request",
+  "t": "conditional",
+  "show": "Eu poderia reservar a sala na terça, às 10h."
+ },
+ {
+  "id": "cc1-2",
+  "f": "opinion",
+  "t": "conditional",
+  "show": "Acho que a gente deveria incluir o time de vendas."
+ },
+ {
+  "id": "cc1-3",
+  "f": "need",
+  "t": "conditional",
+  "show": "Precisaríamos confirmar o orçamento antes da reunião."
+ },
+ {
+  "id": "cc1-4",
+  "f": "availability / request",
+  "t": "conditional",
+  "show": "Vocês poderiam me enviar os dados até segunda?"
+ },
+ {
+  "id": "cc1-5",
+  "f": "availability / request",
+  "t": "imperfeito",
+  "show": "Eu podia chegar mais cedo na terça."
+ },
+ {
+  "id": "cc1-6",
+  "f": "opinion",
+  "t": "imperfeito",
+  "show": "Mas eu devia terminar o relatório antes."
+ },
+ {
+  "id": "cc1-7",
+  "f": "need",
+  "t": "imperfeito",
+  "show": "Eu precisava falar com o Marcos mesmo."
+ },
+ {
+  "id": "cc1-8",
+  "f": "availability / request",
+  "t": "imperfeito",
+  "show": "A gente podia almoçar juntos depois?"
+ }
+];
+var cc2 = [
+ {
+  "id": "cc2-1",
+  "key": "Eu poderia ligar para o cliente amanhã de manhã.",
+  "show": "Eu poderia ligar para o cliente amanhã de manhã.",
+  "note": "You are offering your availability: poder."
+ },
+ {
+  "id": "cc2-2",
+  "key": "Nós deveríamos convidar o time de vendas.",
+  "show": "Nós deveríamos convidar o time de vendas.",
+  "note": "You are giving your opinion: dever."
+ },
+ {
+  "id": "cc2-3",
+  "key": "Eu precisava falar com a chefe sobre o prazo.",
+  "show": "Eu precisava falar com a chefe sobre o prazo.",
+  "note": "You are expressing a need: precisar (here in the imperfeito, same meaning as precisaria)."
+ },
+ {
+  "id": "cc2-4",
+  "key": "O senhor podia trazer o cardápio?",
+  "show": "O senhor podia trazer o cardápio?",
+  "note": "A polite request uses poder (podia / poderia)."
+ }
+];
+var cc3 = [
+ {
+  "id": "cc3-1",
+  "key": [
+   "poderia",
+   "podia"
+  ]
+ },
+ {
+  "id": "cc3-2",
+  "key": [
+   "deveria",
+   "devia"
+  ]
+ },
+ {
+  "id": "cc3-3",
+  "key": [
+   "precisaríamos",
+   "precisávamos"
+  ]
+ },
+ {
+  "id": "cc3-4",
+  "key": [
+   "poderiam",
+   "podiam"
+  ]
+ },
+ {
+  "id": "cc3-5",
+  "key": [
+   "deveria",
+   "devia"
+  ]
+ },
+ {
+  "id": "cc3-6",
+  "key": [
+   "precisaria",
+   "precisava"
+  ]
+ },
+ {
+  "id": "cc3-7",
+  "key": [
+   "poderíamos",
+   "podíamos"
+  ]
+ },
+ {
+  "id": "cc3-8",
+  "key": [
+   "deveriam",
+   "deviam"
+  ]
+ }
+];
+var cc4 = [
+ {
+  "id": "cc4-1",
+  "req": [
+   "podia",
+   "ajudar"
+  ],
+  "show": "Você podia me ajudar com este e-mail?"
+ },
+ {
+  "id": "cc4-2",
+  "req": [
+   "devia",
+   "ligar",
+   "cliente"
+  ],
+  "show": "Eu devia ligar para o cliente hoje."
+ },
+ {
+  "id": "cc4-3",
+  "req": [
+   "precisavamos",
+   "revisar",
+   "contrato"
+  ],
+  "show": "Precisávamos revisar o contrato."
+ },
+ {
+  "id": "cc4-4",
+  "req": [
+   "podiam",
+   "chegar",
+   "cedo"
+  ],
+  "show": "Eles podiam chegar mais cedo."
+ },
+ {
+  "id": "cc4-5",
+  "req": [
+   "precisaria",
+   "falar"
+  ],
+  "show": "Eu precisaria falar com você."
+ }
+];
+var MP=['poderia','podia','poderiamos','podiamos','poderiam','podiam'];
+var MD=['deveria','devia','deveriamos','deviamos','deveriam','deviam'];
+var MN=['precisaria','precisava','precisariamos','precisavamos','precisariam','precisavam'];
+function ccCheck(){
+  var t=' '+norm(document.getElementById('cc-write').value)+' ';
+  function cnt(L){var n=0;L.forEach(function(x){n+=t.split(' '+x+' ').length-1;});return n;}
+  var a=cnt(MP),b=cnt(MD),c=cnt(MN);
+  function l(n,s){return '<span class="'+(n>=1?'on':'')+'">'+(n>=1?'✓ ':'○ ')+s+': '+n+' / 1</span><br>';}
+  document.getElementById('cc-chk').innerHTML=l(a,'poderia / podia')+l(b,'deveria / devia')+l(c,'precisaria / precisava');
+}
+ccCheck();
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['cc1-1-f', 'cc1-1-t', 'cc1-2-f', 'cc1-2-t', 'cc1-3-f', 'cc1-3-t', 'cc1-4-f', 'cc1-4-t', 'cc1-5-f', 'cc1-5-t', 'cc1-6-f', 'cc1-6-t', 'cc1-7-f', 'cc1-7-t', 'cc1-8-f', 'cc1-8-t', 'cc2-1', 'cc2-2', 'cc2-3', 'cc2-4', 'cc3-1', 'cc3-2', 'cc3-3', 'cc3-4', 'cc3-5', 'cc3-6', 'cc3-7', 'cc3-8', 'cc4-1', 'cc4-2', 'cc4-3', 'cc4-4', 'cc4-5', 'cc-write'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
