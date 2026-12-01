@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natal no Brasil e nos Estados Unidos — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1>Natal no Brasil e nos Estados Unidos <em>o que muda, o que se parece</em></h1>
+  <div class="hero-sub">Calor ou neve? Ceia ou almoço? Peru, panetone, amigo secreto e o Natal Luz de Gramado. Um texto, fotos, um filme do Boticário e exercícios sobre contraste e comparação.</div>
+  <div class="hero-tags"><span class="hero-tag">Natal</span><span class="hero-tag">Brasil × EUA</span><span class="hero-tag">Contraste e comparação</span><span class="hero-tag">Gramado</span></div>
+  <div class="hero-note">📖 Leia, assista e compare</div>
+</div>
+
+<div class="main">
+<section>
+  <div class="sec-label">Antes de ler</div>
+  <div class="grammar-box">Converse com a professora: <b>1)</b> Como é o Natal no seu país? Que comidas, músicas e decorações aparecem? <b>2)</b> Que tipo de roupa o Papai Noel usa nos filmes? Será que essa roupa combina com o Natal no Brasil? <span class="gl">(Does that outfit fit Christmas in Brazil?)</span></div>
+</section>
+<section>
+  <div class="sec-label">Texto — Um Natal de verão (e de muitas misturas)</div>
+  <p style="font-size:12.5px;color:#999;">Texto elaborado para fins didáticos (BPHUB), com base em: Paula Araripe, “8 coisas espetaculares que você só vai ver no Natal do Brasil”, TudoGostoso (2023), e em informações públicas sobre o Natal Luz de Gramado.</p>
+  <div class="txt">
+  <p><b>O clima e o Papai Noel.</b> No Brasil, o Natal cai no meio do verão. Enquanto os americanos celebram com neve e casacos, muitos brasileiros passam a festa de short e chinelo, e nas cidades do litoral é comum ir à praia na manhã do dia 25. Por isso, o Papai Noel de roupa vermelha pesada parece uma imagem importada dos filmes do hemisfério norte. Apesar disso, ele continua presente nos shoppings e nas decorações, e a neve artificial ainda aparece em muitas vitrines.</p>
+  </div>
+  <div class="pcards"><div class="pcard"><img src="https://images.unsplash.com/photo-1480888084913-14438a760f24?auto=format&fit=crop&w=800&q=70" alt="Papai Noel na praia" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Até o Papai Noel vai à praia (Huntington Beach, Califórnia)</div><div class="pc-cr">Foto: Jeremy Bishop, Unsplash</div></div></div></div>
+  <div class="txt">
+  <p><b>A noite principal e o peru.</b> A noite principal também é diferente. Nos Estados Unidos, a tradição é dormir cedo no dia 24, abrir os presentes na manhã do dia 25 e depois fazer um almoço em família. No Brasil, a ceia acontece na noite do dia 24, perto da meia-noite, e os presentes costumam ser abertos nesse momento. Quanto ao prato principal, o peru, que os americanos servem no Dia de Ação de Graças, no fim de novembro, aparece na ceia brasileira de dezembro, ao lado do chester, do tender e do pernil.</p>
+  </div>
+  <div class="pcards"><div class="pcard"><img src="https://images.unsplash.com/photo-1669130183473-3a4c8524082f?auto=format&fit=crop&w=800&q=70" alt="Mesa de jantar com peru" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Peru: prato de Ação de Graças nos EUA e de ceia de Natal no Brasil</div><div class="pc-cr">Foto: Noah Samuel Franz, Unsplash</div></div></div></div>
+  <div class="txt">
+  <p><b>A mesa de muitas origens.</b> A mesa brasileira recebe influências de vários países. O bacalhau vem de Portugal, o panetone chegou com os imigrantes italianos e a rabanada é parente do <i>french toast</i> francês. Há também adaptações brasileiras: no lugar das frutas cristalizadas, muita gente prefere o chocotone, com gotas de chocolate. O pavê, uma sobremesa de camadas com nome de origem francesa, virou clássico, tanto que toda ceia tem um tio que pergunta: “É pavê ou pra comê?”. Já o arroz com passas divide opiniões: uns adoram, outros não suportam.</p>
+  </div>
+  <div class="pcards"><div class="pcard"><img src="https://images.unsplash.com/photo-1762304887621-3c7b0589360e?auto=format&fit=crop&w=800&q=70" alt="Panetones com gotas de chocolate" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Panetone: tradição italiana que o Brasil adotou (e adaptou: o chocotone)</div><div class="pc-cr">Foto: Lee Milo, Unsplash</div></div></div></div>
+  <div class="txt">
+  <p><b>Árvore, biscoitos e música.</b> Nas casas brasileiras, a árvore costuma ser artificial e fica guardada para o ano seguinte, ao contrário de muitas famílias americanas, que compram um pinheiro natural todo ano. Os americanos também têm o costume de assar biscoitos de gengibre e deixá-los para o Papai Noel; no Brasil, essa não é uma tradição, e os doces de Natal são outros, como a rabanada e o panetone. A música também muda: nos Estados Unidos, é comum cantar <i>carols</i> em escolas e igrejas, enquanto no Brasil a tradição escolar é menos forte. Canções como “Noite Feliz” são conhecidas por todos, mas se cantam mais em igrejas e em cantatas de Natal.</p>
+  </div>
+  <div class="pcards"><div class="pcard"><img src="https://images.unsplash.com/photo-1576513610711-9cc56b16586e?auto=format&fit=crop&w=800&q=70" alt="Árvore de Natal em um shopping de Fortaleza" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Árvore de Natal em um shopping de Fortaleza (CE)</div><div class="pc-cr">Foto: Igor Rodrigues, Unsplash</div></div></div><div class="pcard"><img src="https://images.unsplash.com/photo-1698672362963-ace2504043b7?auto=format&fit=crop&w=800&q=70" alt="Biscoitos de gengibre e uma xícara de café" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Biscoitos de gengibre: tradição americana, não brasileira</div><div class="pc-cr">Foto: Jennie Razumnaya, Unsplash</div></div></div></div>
+  <div class="txt">
+  <p><b>O que é igual.</b> Entre amigos e colegas de trabalho, porém, brasileiros e americanos se parecem: o amigo secreto, em que cada pessoa tira o nome de alguém e compra um presente, existe nos dois países; nos Estados Unidos, chama-se <i>Secret Santa</i>. Assim como nos EUA, a família se reúne, a casa se enche de luzes e as crianças esperam o Papai Noel.</p>
+  </div>
+  <div class="pcards"><div class="pcard"><img src="https://images.unsplash.com/photo-1480632563560-30f503c09195?auto=format&fit=crop&w=800&q=70" alt="Presente embrulhado em papel pardo" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Amigo secreto: um presente para a pessoa que você tirou</div><div class="pc-cr">Foto: Nathan Lemon, Unsplash</div></div></div></div>
+  <div class="txt">
+  <p><b>Um Natal “de cinema” em Gramado.</b> Quem quer ver um Natal de cartão-postal no Brasil pode visitar Gramado, na Serra Gaúcha, no Rio Grande do Sul. O Natal Luz de Gramado está em 2026 na 41ª edição e vai de 22 de outubro de 2026 a 17 de janeiro de 2027, com espetáculos, desfiles e centenas de atrações gratuitas. A cidade, de arquitetura com influência alemã, é cheia de luzes e lembra os cartões de Natal do hemisfério norte.</p>
+  </div>
+  <div class="pcards"><div class="pcard"><img src="https://images.unsplash.com/photo-1668717341931-d90e50913f04?auto=format&fit=crop&w=800&q=70" alt="Árvore de Natal iluminada em Gramado" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Árvore de Natal em Gramado (RS)</div><div class="pc-cr">Foto: Edson Junior, Unsplash</div></div></div></div>
+</section>
+<section>
+  <div class="sec-label">Quadro comparativo</div>
+  <table class="cc">
+    <tr><th>Tema</th><th>No Brasil</th><th>Nos Estados Unidos</th></tr>
+    <tr><td>Estação</td><td>verão, calor</td><td>inverno, frio em grande parte do país</td></tr>
+    <tr><td>Festa principal</td><td>ceia na noite do dia 24</td><td>manhã e almoço do dia 25</td></tr>
+    <tr><td>Presentes</td><td>costumam ser abertos perto da meia-noite</td><td>abertos na manhã do dia 25</td></tr>
+    <tr><td>Peru</td><td>prato de Natal</td><td>prato do Dia de Ação de Graças</td></tr>
+    <tr><td>Doces típicos</td><td>panetone, chocotone, rabanada, pavê</td><td>biscoitos de gengibre</td></tr>
+    <tr><td>Árvore</td><td>em geral, artificial</td><td>muitas famílias compram um pinheiro natural</td></tr>
+    <tr><td>Música</td><td>“Noite Feliz” em igrejas e cantatas</td><td><i>carols</i> também nas escolas</td></tr>
+    <tr><td>Troca de presentes entre amigos</td><td>amigo secreto</td><td><i>Secret Santa</i></td></tr>
+  </table>
+  <div class="two">
+    <div class="grammar-box"><b>Parece da América do Norte, mas não é do Brasil</b><br>• O Papai Noel de roupa pesada: no Brasil, é verão.<br>• A neve artificial: quase nunca neva no Brasil no fim do ano.<br>• O peru: costume ligado à influência americana, do Dia de Ação de Graças.</div>
+    <div class="grammar-box"><b>Parece importado, mas é bem brasileiro</b><br>• O chocotone, o panetone com gotas de chocolate.<br>• O pavê e a piada do tio.<br>• A farofa de Natal e o arroz com passas.</div>
+  </div>
+</section>
+<section>
+  <div class="sec-label">Nota gramatical — contraste e comparação</div>
+  <table class="cc">
+    <tr><th>Função</th><th>Conectivos</th><th>Exemplo</th></tr>
+    <tr><td><b>Contraste</b> <span class="gl">(A is one way, B is another)</span></td><td><b>enquanto</b> <span class="gl">(while, whereas)</span><br><b>ao passo que</b> <span class="gl">(whereas)</span><br><b>ao contrário de</b> · <b>diferentemente de</b> <span class="gl">(unlike)</span><br><b>por outro lado</b> <span class="gl">(on the other hand)</span><br><b>mas</b> · <b>porém</b> · <b>no entanto</b> <span class="gl">(but, however)</span></td><td>Nos EUA, os presentes são abertos no dia 25, <b>enquanto</b> no Brasil muita gente os abre à meia-noite.<br><span class="gl">(In the US, presents are opened on the 25th, while in Brazil many people open them at midnight.)</span><br><b>Ao contrário dos</b> americanos, muitos brasileiros usam árvore artificial.<br><span class="gl">(Unlike Americans, many Brazilians use an artificial tree.)</span></td></tr>
+    <tr><td><b>Concessão</b> <span class="gl">(despite a difficulty)</span></td><td><b>embora</b> + subjuntivo <span class="gl">(although)</span><br><b>apesar de</b> + substantivo/infinitivo <span class="gl">(despite)</span></td><td><b>Embora faça</b> calor, as lojas decoram as vitrines com neve artificial.<br><span class="gl">(Although it is hot, stores decorate their windows with artificial snow.)</span><br><b>Apesar do</b> calor, a ceia tem pratos quentes.<br><span class="gl">(Despite the heat, the dinner has hot dishes.)</span></td></tr>
+    <tr><td><b>Substituição</b></td><td><b>em vez de</b> · <b>ao invés de</b> <span class="gl">(instead of)</span></td><td>Muitas famílias usam árvore artificial <b>em vez de</b> pinheiro natural.<br><span class="gl">(Many families use an artificial tree instead of a natural pine.)</span></td></tr>
+    <tr><td><b>Semelhança</b> <span class="gl">(A and B are alike)</span></td><td><b>assim como</b> · <b>da mesma forma que</b> <span class="gl">(just like)</span><br><b>tanto… quanto</b> <span class="gl">(both… and)</span><br><b>igual a</b> · <b>parecido com</b> · <b>semelhante a</b> <span class="gl">(the same as, similar to)</span></td><td><b>Tanto</b> os brasileiros <b>quanto</b> os americanos trocam presentes.<br><span class="gl">(Both Brazilians and Americans exchange gifts.)</span><br><b>Assim como</b> nos EUA, a família se reúne.<br><span class="gl">(Just like in the US, the family gets together.)</span></td></tr>
+    <tr><td><b>Aparência × realidade</b></td><td><b>parecer… mas ser…</b> <span class="gl">(to seem… but to be…)</span></td><td>O pavê <b>parece</b> francês, <b>mas é</b> brasileiro.<br><span class="gl">(Pavê seems French, but it is Brazilian.)</span></td></tr>
+  </table>
+  <div class="grammar-box">
+    <b>Atenção:</b> <b>embora</b> pede o <b>subjuntivo</b> (<i>embora faça calor</i>), mas <b>enquanto</b> e <b>ao passo que</b> usam o <b>indicativo</b> (<i>enquanto faz calor</i>). <span class="gl">(“Embora” takes the subjunctive; “enquanto” and “ao passo que” take the indicative.)</span>
+  </div>
+</section>
+<section>
+  <div class="sec-label">Vídeo — o Natal em um filme do Boticário</div>
+  <p style="font-size:13.5px;color:#888;">Assista ao filme de Natal do Boticário. Depois, faça as atividades do Exercício 6.</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/yzRN0pWzvu0" title="Natal | Álbum de Fotos | O Boticário" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Natal | Álbum de Fotos”, canal oficial do Boticário, YouTube.</p>
+</section>
+<section><div class="sec-label">Exercício 1 — Compreensão</div><p style="font-size:13.5px;color:#888;">Leia novamente o texto e escolha <b>Verdadeiro</b> ou <b>Falso</b>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>No Brasil, o Natal acontece no verão. <select class="inl" id="nt1-1"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Nos Estados Unidos, a tradição é abrir os presentes na manhã do dia 25. <select class="inl" id="nt1-2"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>O peru é um prato de origem brasileira, com tradição antiga na ceia do país. <select class="inl" id="nt1-3"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>O panetone chegou ao Brasil com os imigrantes italianos. <select class="inl" id="nt1-4"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>No Brasil, é tradição assar biscoitos de gengibre para o Papai Noel. <select class="inl" id="nt1-5"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>O amigo secreto existe só no Brasil. <select class="inl" id="nt1-6"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>O Natal Luz de Gramado, em 2026, vai de 22 de outubro a 17 de janeiro de 2027. <select class="inl" id="nt1-7"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<button class="check-btn" onclick="checkMC(nt1,'nt1-result')">✓ Conferir respostas</button><div id="nt1-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercício 2 — Que relação é essa?</div><p style="font-size:13.5px;color:#888;">Leia a frase e escolha a relação que o conectivo destacado cria.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>Enquanto</b> os americanos celebram com neve, muitos brasileiros vão à praia. <span class="gl">(While Americans celebrate with snow, many Brazilians go to the beach.)</span><br>Relação: <select class="inl" id="nt2-1"><option value="">—</option><option value="contraste">contraste</option><option value="concessão">concessão</option><option value="semelhança">semelhança</option><option value="substituição">substituição</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>Embora</b> faça calor, as lojas decoram as vitrines com neve artificial. <span class="gl">(Although it is hot, stores decorate their windows with artificial snow.)</span><br>Relação: <select class="inl" id="nt2-2"><option value="">—</option><option value="contraste">contraste</option><option value="concessão">concessão</option><option value="semelhança">semelhança</option><option value="substituição">substituição</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>Assim como</b> nos EUA, a família se reúne para a ceia. <span class="gl">(Just like in the US, the family gets together for dinner.)</span><br>Relação: <select class="inl" id="nt2-3"><option value="">—</option><option value="contraste">contraste</option><option value="concessão">concessão</option><option value="semelhança">semelhança</option><option value="substituição">substituição</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Muitas famílias usam árvore artificial <b>em vez de</b> pinheiro natural. <span class="gl">(Many families use an artificial tree instead of a natural pine.)</span><br>Relação: <select class="inl" id="nt2-4"><option value="">—</option><option value="contraste">contraste</option><option value="concessão">concessão</option><option value="semelhança">semelhança</option><option value="substituição">substituição</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>O peru é o prato de Ação de Graças nos EUA, <b>ao passo que</b>, no Brasil, aparece na ceia de Natal. <span class="gl">(Turkey is the Thanksgiving dish in the US, whereas in Brazil it appears at Christmas dinner.)</span><br>Relação: <select class="inl" id="nt2-5"><option value="">—</option><option value="contraste">contraste</option><option value="concessão">concessão</option><option value="semelhança">semelhança</option><option value="substituição">substituição</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>Tanto</b> brasileiros <b>quanto</b> americanos trocam presentes entre amigos. <span class="gl">(Both Brazilians and Americans exchange gifts among friends.)</span><br>Relação: <select class="inl" id="nt2-6"><option value="">—</option><option value="contraste">contraste</option><option value="concessão">concessão</option><option value="semelhança">semelhança</option><option value="substituição">substituição</option></select></div></div>
+<button class="check-btn" onclick="checkMC(nt2,'nt2-result')">✓ Conferir respostas</button><div id="nt2-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercício 3 — Escolha o conectivo</div><p style="font-size:13.5px;color:#888;">Complete cada frase com o conectivo adequado. A tradução em inglês mostra o sentido completo.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Nos EUA, a ceia é no dia 25; <select class="inl" id="nt3-1"><option value="">—</option><option value="enquanto">enquanto</option><option value="porque">porque</option><option value="embora">embora</option><option value="assim como">assim como</option></select> no Brasil, ela é na noite do dia 24. <span class="gl">(In the US, the dinner is on the 25th; whereas in Brazil, it is on the night of the 24th.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><select class="inl" id="nt3-2"><option value="">—</option><option value="Embora">Embora</option><option value="Enquanto">Enquanto</option><option value="Porque">Porque</option><option value="Assim como">Assim como</option></select> faça calor, muitos brasileiros decoram a casa com enfeites de inverno. <span class="gl">(Although it is hot, many Brazilians decorate their homes with winter ornaments.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>O peru, <select class="inl" id="nt3-3"><option value="">—</option><option value="assim como">assim como</option><option value="ao contrário de">ao contrário de</option><option value="embora">embora</option><option value="enquanto">enquanto</option></select> o panetone, não é de origem brasileira. <span class="gl">(Turkey, like panettone, is not of Brazilian origin.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><select class="inl" id="nt3-4"><option value="">—</option><option value="Ao contrário das">Ao contrário das</option><option value="Assim como as">Assim como as</option><option value="Tanto quanto as">Tanto quanto as</option><option value="Porque as">Porque as</option></select> as escolas americanas, as brasileiras não têm tradição de <i>carols</i>. <span class="gl">(Unlike American schools, Brazilian ones have no carol tradition.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Muitas famílias servem arroz com passas <select class="inl" id="nt3-5"><option value="">—</option><option value="em vez de">em vez de</option><option value="assim como">assim como</option><option value="embora">embora</option><option value="tanto quanto">tanto quanto</option></select> arroz branco simples. <span class="gl">(Many families serve rice with raisins instead of plain white rice.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><select class="inl" id="nt3-6"><option value="">—</option><option value="Tanto">Tanto</option><option value="Embora">Embora</option><option value="Enquanto">Enquanto</option><option value="Em vez de">Em vez de</option></select> brasileiros quanto americanos se reúnem em família no Natal. <span class="gl">(Both Brazilians and Americans get together with family at Christmas.)</span></div></div>
+<button class="check-btn" onclick="checkMC(nt3,'nt3-result')">✓ Conferir respostas</button><div id="nt3-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercício 4 — Parece brasileiro, mas vem de onde?</div><p style="font-size:13.5px;color:#888;">Escolha a origem de cada tradição ou prato da ceia, segundo o texto e a matéria.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O panetone vem da <select class="inl" id="nt4-1"><option value="">—</option><option value="Itália">Itália</option><option value="Portugal">Portugal</option><option value="França">França</option><option value="Estados Unidos">Estados Unidos</option><option value="Roma Antiga">Roma Antiga</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>O costume do bacalhau na ceia vem de <select class="inl" id="nt4-2"><option value="">—</option><option value="Itália">Itália</option><option value="Portugal">Portugal</option><option value="França">França</option><option value="Estados Unidos">Estados Unidos</option><option value="Roma Antiga">Roma Antiga</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>O costume de servir peru no Natal vem da influência dos <select class="inl" id="nt4-3"><option value="">—</option><option value="Itália">Itália</option><option value="Portugal">Portugal</option><option value="França">França</option><option value="Estados Unidos">Estados Unidos</option><option value="Roma Antiga">Roma Antiga</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>A uva-passa, símbolo de prosperidade, vem da <select class="inl" id="nt4-4"><option value="">—</option><option value="Itália">Itália</option><option value="Portugal">Portugal</option><option value="França">França</option><option value="Estados Unidos">Estados Unidos</option><option value="Roma Antiga">Roma Antiga</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>O salpicão tem origem distante na <select class="inl" id="nt4-5"><option value="">—</option><option value="Itália">Itália</option><option value="Portugal">Portugal</option><option value="França">França</option><option value="Estados Unidos">Estados Unidos</option><option value="Roma Antiga">Roma Antiga</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>O nome do pavê vem de uma palavra da língua <select class="inl" id="nt4-6"><option value="">—</option><option value="Itália">Itália</option><option value="Portugal">Portugal</option><option value="França">França</option><option value="Estados Unidos">Estados Unidos</option><option value="Roma Antiga">Roma Antiga</option></select>.</div></div>
+<button class="check-btn" onclick="checkMC(nt4,'nt4-result')">✓ Conferir respostas</button><div id="nt4-result" class="result-msg"></div></section>
+<section><div class="sec-label">Exercício 5 — Reescreva</div><p style="font-size:13.5px;color:#888;">Una as frases com o conectivo indicado e faça as adaptações necessárias.</p>
+<div class="q"><div class="q-text"><span class="q-num">a.</span>No Brasil, a ceia é na noite do dia 24. Nos EUA, os presentes são abertos na manhã do dia 25.<br><span style="font-size:13px;color:#888;">(Use <i>enquanto</i> <span class="gl">(while)</span>.)</span></div><input type="text" id="nt5-1" placeholder="Escreva a frase completa..."></div>
+<div class="q"><div class="q-text"><span class="q-num">b.</span>O peru é um prato americano de Ação de Graças. No Brasil, ele aparece na ceia de Natal.<br><span style="font-size:13px;color:#888;">(Use <i>ao passo que</i> <span class="gl">(whereas)</span>.)</span></div><input type="text" id="nt5-2" placeholder="Escreva a frase completa..."></div>
+<div class="q"><div class="q-text"><span class="q-num">c.</span>Faz calor no Natal brasileiro. Muitas lojas decoram as vitrines com neve artificial.<br><span style="font-size:13px;color:#888;">(Use <i>embora</i> + subjuntivo <span class="gl">(although)</span>.)</span></div><input type="text" id="nt5-3" placeholder="Escreva a frase completa..."></div>
+<div class="q"><div class="q-text"><span class="q-num">d.</span>Os americanos compram pinheiro natural. Muitos brasileiros usam árvore artificial.<br><span style="font-size:13px;color:#888;">(Use <i>em vez de</i> <span class="gl">(instead of)</span>.)</span></div><input type="text" id="nt5-4" placeholder="Escreva a frase completa..."></div>
+<div class="q"><div class="q-text"><span class="q-num">e.</span>Os brasileiros se reúnem em família no Natal. Os americanos também.<br><span style="font-size:13px;color:#888;">(Use <i>tanto… quanto</i> <span class="gl">(both… and)</span>.)</span></div><input type="text" id="nt5-5" placeholder="Escreva a frase completa..."></div>
+<button class="check-btn" onclick="checkReq(nt5,'nt5-result')">✓ Conferir respostas</button><div id="nt5-result" class="result-msg"></div></section>
+<section>
+  <div class="sec-label">Exercício 6 — Vídeo e reflexão</div>
+  <p style="font-size:13.5px;color:#888;">Respostas abertas. A professora vai ler e comentar.</p>
+  <p style="font-size:14.5px;"><b>Antes de assistir:</b> o título do filme é “Natal | Álbum de Fotos”. O que você espera ver? Escreva 2 ou 3 expectativas.</p>
+  <div class="q"><textarea id="nt6-1" placeholder="Eu espero ver..."></textarea></div>
+  <p style="font-size:14.5px;"><b>Depois de assistir:</b> que imagem de Natal em família o filme mostra? Que elementos você reconhece da nossa conversa (ceia, presentes, árvore, reencontros)? O que é diferente do Natal do seu país?</p>
+  <div class="q"><textarea id="nt6-2" placeholder="No filme, aparecem..."></textarea></div>
+  <p style="font-size:14.5px;"><b>Reflexão:</b> em 3 ou 4 frases, compare a mensagem do filme com a sua experiência de Natal. Use pelo menos dois conectivos de contraste ou comparação <span class="gl">(e.g. enquanto, assim como, ao contrário de)</span>.</p>
+  <div class="q"><textarea id="nt6-3" placeholder="Assim como no filme, na minha família..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Exercício 7 — Produção escrita</div>
+  <p style="font-size:14.5px;">Compare o Natal do seu país (ou da sua família) com o Natal no Brasil. Escreva de <b>120 a 160 palavras</b> falando de pelo menos <b>três</b> aspectos (clima, comida, ceia, presentes, decoração, música…). Use pelo menos <b>quatro conectivos</b> de contraste ou comparação <span class="gl">(e.g. enquanto, ao passo que, ao contrário de, embora, em vez de, assim como, tanto… quanto)</span>.</p>
+  <div class="q"><textarea id="nt-write" style="min-height:260px;" placeholder="No meu país, o Natal..." oninput="wc('nt-write','nt-wc',120,160);ntCheck()"></textarea><div id="nt-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="nt-chk" class="expr-list"></div></div>
+  <button class="check-btn" onclick="toggleBox('nt-model',this,'💡 Ver exemplo de resposta','🙈 Esconder exemplo')">💡 Ver exemplo de resposta</button>
+  <div id="nt-model" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Resposta pessoal — exemplo:</div><p>Nos Estados Unidos, o Natal acontece no inverno, enquanto no Brasil ele cai no verão. Por isso, no meu país muita gente fica em casa, perto da lareira, ao passo que os brasileiros vão à praia no dia 25. A comida também muda: nós servimos presunto ou peru e fazemos biscoitos de gengibre, mas os brasileiros preferem o peru, o bacalhau e o panetone. Ao contrário da minha família, que abre os presentes de manhã, os brasileiros costumam abri-los à meia-noite. Embora haja diferenças, os dois países se parecem em muita coisa: tanto os americanos quanto os brasileiros montam uma árvore, trocam presentes e se reúnem em família. Eu gostaria de passar um Natal em Gramado, porque a cidade tem muitas luzes.</p></div>
+</section>
+
+
+  <div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Texto elaborado para fins didáticos (BPHUB) com base em Paula Araripe, “8 coisas espetaculares que você só vai ver no Natal do Brasil”, TudoGostoso (2023), e em informações públicas sobre o Natal Luz de Gramado. Fotos: Unsplash (Jeremy Bishop, Noah Samuel Franz, Lee Milo, Igor Rodrigues, Jennie Razumnaya, Nathan Lemon, Edson Junior). Vídeo: canal do Boticário (YouTube).</p>
+
+</div>
+
+<script>
+function norm(s) {
+  return (s || '').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e')
+          .replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u')
+          .replace(/ç/g,'c').replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function checkReq(items,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(a.id),v=norm(el.value);
+    var good=v.length>0 && a.req.every(function(r){return v.indexOf(r)>-1;});
+    el.classList.toggle('correct',good);el.classList.toggle('wrong',v.length>0&&!good);
+    if(good)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+'abcde'[i]+')</strong> '+(good?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  var res=document.getElementById(rid);var all=ok_n===items.length;
+  res.className='result-msg '+(all?'good':'try-again');
+  res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+items.length+' conferem com o modelo!':ok_n+' de '+items.length+' conferem — modelo (outras formulações equivalentes também podem estar certas):')+'</div>'+html;
+  res.style.display='block';
+}
+function checkMC(items, rid) {
+  var html='', ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(a.id); var v=el.value;
+    var keys=Array.isArray(a.key)?a.key:[a.key];
+    var ok=v.trim().length>0 && keys.some(function(k){return norm(v)===norm(k);});
+    el.classList.toggle('correct',ok); el.classList.toggle('wrong',v.trim().length>0 && !ok);
+    if(ok) ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+(a.note?'<br><span style="color:#777;font-size:12.5px;">'+a.note+'</span>':'')+'</div>';
+  });
+  var res=document.getElementById(rid); var all=ok_n===items.length;
+  res.className='result-msg '+(all?'good':'try-again');
+  res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+items.length+' corretas!':ok_n+' de '+items.length+' corretas — modelo:')+'</div>'+html;
+  res.style.display='block';
+}
+function wc(tid,cid,lo,hi){ var t=document.getElementById(tid).value.trim(); var n=t?t.split(/\s+/).length:0; var el=document.getElementById(cid); el.textContent=n+' palavras'+(lo?' (meta: '+lo+'–'+hi+')':''); el.style.color=(lo&&n>=lo&&n<=hi)?'#2E7D52':'#999'; }
+var nt1 = [
+ {
+  "id": "nt1-1",
+  "key": "Verdadeiro",
+  "show": "No Brasil, o Natal acontece no verão. → Verdadeiro",
+  "note": "No hemisfério sul, dezembro é verão."
+ },
+ {
+  "id": "nt1-2",
+  "key": "Verdadeiro",
+  "show": "Nos Estados Unidos, a tradição é abrir os presentes na manhã do dia 25. → Verdadeiro",
+  "note": "No Brasil, é mais comum abrir à meia-noite."
+ },
+ {
+  "id": "nt1-3",
+  "key": "Falso",
+  "show": "O peru é um prato de origem brasileira, com tradição antiga na ceia do país. → Falso",
+  "note": "O costume de servir peru está ligado à influência americana (Ação de Graças)."
+ },
+ {
+  "id": "nt1-4",
+  "key": "Verdadeiro",
+  "show": "O panetone chegou ao Brasil com os imigrantes italianos. → Verdadeiro",
+  "note": ""
+ },
+ {
+  "id": "nt1-5",
+  "key": "Falso",
+  "show": "No Brasil, é tradição assar biscoitos de gengibre para o Papai Noel. → Falso",
+  "note": "Essa é uma tradição americana."
+ },
+ {
+  "id": "nt1-6",
+  "key": "Falso",
+  "show": "O amigo secreto existe só no Brasil. → Falso",
+  "note": "Nos EUA, ele se chama Secret Santa."
+ },
+ {
+  "id": "nt1-7",
+  "key": "Verdadeiro",
+  "show": "O Natal Luz de Gramado, em 2026, vai de 22 de outubro a 17 de janeiro de 2027. → Verdadeiro",
+  "note": "É a 41ª edição."
+ }
+];
+var nt2 = [
+ {
+  "id": "nt2-1",
+  "key": "contraste",
+  "show": "Enquanto os americanos celebram com neve, muitos brasileiros vão à praia. → contraste",
+  "note": ""
+ },
+ {
+  "id": "nt2-2",
+  "key": "concessão",
+  "show": "Embora faça calor, as lojas decoram as vitrines com neve artificial. → concessão",
+  "note": ""
+ },
+ {
+  "id": "nt2-3",
+  "key": "semelhança",
+  "show": "Assim como nos EUA, a família se reúne para a ceia. → semelhança",
+  "note": ""
+ },
+ {
+  "id": "nt2-4",
+  "key": "substituição",
+  "show": "Muitas famílias usam árvore artificial em vez de pinheiro natural. → substituição",
+  "note": ""
+ },
+ {
+  "id": "nt2-5",
+  "key": "contraste",
+  "show": "O peru é o prato de Ação de Graças nos EUA, ao passo que, no Brasil, aparece na ceia de Natal. → contraste",
+  "note": ""
+ },
+ {
+  "id": "nt2-6",
+  "key": "semelhança",
+  "show": "Tanto brasileiros quanto americanos trocam presentes entre amigos. → semelhança",
+  "note": ""
+ }
+];
+var nt3 = [
+ {
+  "id": "nt3-1",
+  "key": "enquanto",
+  "show": "Nos EUA, a ceia é no dia 25; <b>enquanto</b> no Brasil, ela é na noite do dia 24.",
+  "note": "“Enquanto” compara duas situações diferentes (contraste)."
+ },
+ {
+  "id": "nt3-2",
+  "key": "Embora",
+  "show": "<b>Embora</b> faça calor, muitos brasileiros decoram a casa com enfeites de inverno.",
+  "note": "“Embora” + subjuntivo (faça) = concessão."
+ },
+ {
+  "id": "nt3-3",
+  "key": "assim como",
+  "show": "O peru, <b>assim como</b> o panetone, não é de origem brasileira.",
+  "note": "“Assim como” indica semelhança: os dois vêm de fora."
+ },
+ {
+  "id": "nt3-4",
+  "key": "Ao contrário das",
+  "show": "<b>Ao contrário das</b> as escolas americanas, as brasileiras não têm tradição de <i>carols</i>.",
+  "note": "“Ao contrário de” indica contraste entre dois grupos."
+ },
+ {
+  "id": "nt3-5",
+  "key": "em vez de",
+  "show": "Muitas famílias servem arroz com passas <b>em vez de</b> arroz branco simples.",
+  "note": "“Em vez de” indica substituição."
+ },
+ {
+  "id": "nt3-6",
+  "key": "Tanto",
+  "show": "<b>Tanto</b> brasileiros quanto americanos se reúnem em família no Natal.",
+  "note": "“Tanto… quanto” indica semelhança."
+ }
+];
+var nt4 = [
+ {
+  "id": "nt4-1",
+  "key": "Itália",
+  "show": "O panetone vem da <b>Itália</b>.",
+  "note": "Chegou ao Brasil com os imigrantes italianos."
+ },
+ {
+  "id": "nt4-2",
+  "key": "Portugal",
+  "show": "O costume do bacalhau na ceia vem de <b>Portugal</b>.",
+  "note": "O Brasil segue a tradição portuguesa."
+ },
+ {
+  "id": "nt4-3",
+  "key": "Estados Unidos",
+  "show": "O costume de servir peru no Natal vem da influência dos <b>Estados Unidos</b>.",
+  "note": "Está ligado ao Dia de Ação de Graças americano."
+ },
+ {
+  "id": "nt4-4",
+  "key": "Roma Antiga",
+  "show": "A uva-passa, símbolo de prosperidade, vem da <b>Roma Antiga</b>.",
+  "note": "Era usada em celebrações de colheitas."
+ },
+ {
+  "id": "nt4-5",
+  "key": "França",
+  "show": "O salpicão tem origem distante na <b>França</b>.",
+  "note": ""
+ },
+ {
+  "id": "nt4-6",
+  "key": "França",
+  "show": "O nome do pavê vem de uma palavra da língua <b>França</b>.",
+  "note": "Do francês “pavage”, mas a sobremesa é brasileira."
+ }
+];
+var nt5 = [
+ {
+  "id": "nt5-1",
+  "req": [
+   "enquanto",
+   "ceia",
+   "presentes"
+  ],
+  "show": "No Brasil, a ceia é na noite do dia 24, enquanto nos EUA os presentes são abertos na manhã do dia 25. <span class=\"gl\">(In Brazil, the dinner is on the night of the 24th, while in the US presents are opened on the morning of the 25th.)</span>"
+ },
+ {
+  "id": "nt5-2",
+  "req": [
+   "ao passo que",
+   "peru",
+   "natal"
+  ],
+  "show": "O peru é um prato americano de Ação de Graças, ao passo que no Brasil ele aparece na ceia de Natal. <span class=\"gl\">(Turkey is an American Thanksgiving dish, whereas in Brazil it appears at Christmas dinner.)</span>"
+ },
+ {
+  "id": "nt5-3",
+  "req": [
+   "embora",
+   "faca",
+   "calor",
+   "neve"
+  ],
+  "show": "Embora faça calor no Natal brasileiro, muitas lojas decoram as vitrines com neve artificial. <span class=\"gl\">(Although it is hot at Brazilian Christmas, many stores decorate their windows with artificial snow.)</span>"
+ },
+ {
+  "id": "nt5-4",
+  "req": [
+   "em vez de",
+   "arvore artificial",
+   "pinheiro natural"
+  ],
+  "show": "Muitos brasileiros usam árvore artificial em vez de pinheiro natural. <span class=\"gl\">(Many Brazilians use an artificial tree instead of a natural pine.)</span>"
+ },
+ {
+  "id": "nt5-5",
+  "req": [
+   "tanto",
+   "quanto",
+   "brasileiros",
+   "americanos",
+   "familia"
+  ],
+  "show": "Tanto os brasileiros quanto os americanos se reúnem em família no Natal. <span class=\"gl\">(Both Brazilians and Americans get together with family at Christmas.)</span>"
+ }
+];
+var NL=['enquanto','ao passo que','ao contrario de','ao contrario dos','ao contrario das','ao contrario do','ao contrario da','diferentemente de','em vez de','ao inves de','mas','porem','no entanto','embora','apesar de','por outro lado','assim como','tanto','da mesma forma','igual','parecido','semelhante'];
+function ntCheck(){
+  var t=' '+norm(document.getElementById('nt-write').value)+' ';
+  var n=0;NL.forEach(function(x){n+=t.split(' '+x+' ').length-1;});
+  document.getElementById('nt-chk').innerHTML='<span class="'+(n>=4?'on':'')+'">'+(n>=4?'✓ ':'○ ')+'conectivos de contraste ou comparação: '+n+' / 4</span>';
+}
+ntCheck();
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['nt1-1', 'nt1-2', 'nt1-3', 'nt1-4', 'nt1-5', 'nt1-6', 'nt1-7', 'nt2-1', 'nt2-2', 'nt2-3', 'nt2-4', 'nt2-5', 'nt2-6', 'nt3-1', 'nt3-2', 'nt3-3', 'nt3-4', 'nt3-5', 'nt3-6', 'nt4-1', 'nt4-2', 'nt4-3', 'nt4-4', 'nt4-5', 'nt4-6', 'nt5-1', 'nt5-2', 'nt5-3', 'nt5-4', 'nt5-5', 'nt6-1', 'nt6-2', 'nt6-3', 'nt-write'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
