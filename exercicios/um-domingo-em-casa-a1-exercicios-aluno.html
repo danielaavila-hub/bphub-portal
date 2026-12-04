@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Um domingo em casa — A1 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --musgo: #3C3C21;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .topbar img { height: 40px; width: auto; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: #4E551D; color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: #4E551D; padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { display: block; font-style: italic; color: var(--ouro); font-size: 0.72em; margin-top: 4px; }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+
+    .main { max-width: 920px; margin: 0 auto; padding: 52px 48px 100px; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+
+    .ex-card { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 28px 32px; margin-bottom: 36px; }
+    .ex-card h2 { font-size: 24px; color: var(--nanquim); margin-bottom: 6px; }
+    .ex-instr { font-size: 14px; color: #6b6b57; margin-bottom: 20px; }
+    .ex-item { margin-bottom: 14px; }
+
+    .gram-box { background: var(--cobalto-light); border-radius: 14px; padding: 22px 28px; margin-bottom: 36px; font-size: 15px; }
+    .gram-box strong { color: var(--cobalto); }
+    .gram-warn { margin-top: 14px; background: rgba(255,185,74,0.18); border-left: 3px solid var(--ouro); border-radius: 0 8px 8px 0; padding: 12px 16px; font-size: 14px; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 14px 0; background: white; border-radius: 10px; overflow: hidden; }
+    .ref-table th { background: var(--cobalto); color: white; text-align: left; padding: 8px 14px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .ref-table td { padding: 8px 14px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    .ref-table tr:last-child td { border-bottom: none; }
+
+    .text-block { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 28px 32px; margin-bottom: 36px; }
+    .text-block h3 { font-size: 22px; color: var(--nanquim); margin-bottom: 4px; }
+    .text-source { font-size: 12.5px; color: #999; font-style: italic; margin-bottom: 16px; }
+    .text-body p { margin-bottom: 12px; font-size: 15.5px; line-height: 1.8; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom: 36px; }
+    .vocab-item { background: var(--off-white); border-radius: 10px; padding: 8px 14px; font-size: 13.5px; }
+    .vocab-pt { font-weight: 700; color: var(--nanquim); }
+    .vocab-en { color: #86865f; font-style: italic; }
+
+    input[type="text"] { font-family: 'Manrope', sans-serif; font-size: 15px; padding: 8px 12px; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; outline: none; background: var(--baunilha); color: var(--texto); }
+    input[type="text"]:focus { border-color: var(--cobalto); }
+    .inp-gap { width: 130px; text-align: center; }
+    .inp-line { width: 100%; max-width: 520px; }
+    select { font-family: 'Manrope', sans-serif; font-size: 14px; padding: 7px 10px; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; background: var(--baunilha); color: var(--texto); outline: none; }
+    textarea { font-family: 'Manrope', sans-serif; font-size: 15px; line-height: 1.7; padding: 12px 14px; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 10px; outline: none; background: var(--baunilha); color: var(--texto); width: 100%; resize: vertical; }
+    textarea:focus { border-color: var(--cobalto); }
+    input.correct, select.correct, textarea.correct { border-color: #2E7D52; background: #EAF5EE; }
+    input.wrong, select.wrong, textarea.wrong { border-color: var(--pitomba); background: #FBEEE3; }
+
+    .check-btn { background: var(--nanquim); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 16px; }
+    .check-btn:hover { background: #3a3835; }
+    .result-msg { display: none; margin-top: 16px; border-radius: 10px; padding: 16px 20px; font-size: 14px; max-height: 260px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FBEEE3; color: var(--texto); }
+
+    .hint-box { background: var(--off-white); border-radius: 10px; padding: 14px 18px; font-size: 14px; margin-bottom: 16px; line-height: 1.8; }
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .ex-card, .text-block { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a href="../index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">A1</span>
+    <span class="badge badge-type">Exercícios Interativos</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1>Um domingo em casa <em>ler · ouvir · ver</em></h1>
+  <div class="hero-sub">Talk about your Sunday at home: what you read, listen to and watch in the morning, afternoon and evening.</div>
+  <div class="hero-tags">
+    <span class="hero-tag">presente do indicativo</span>
+    <span class="hero-tag">verbos irregulares</span>
+    <span class="hero-tag">lazer</span>
+    <span class="hero-tag">50 min</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="ex-card">
+    <div class="sec-label">Warm-up</div>
+    <h2>Seu tempo livre</h2>
+    <p class="ex-instr">You already know how to say what you do at home! Now, please, tell three things you do in your free time.</p>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vocab-pt">fazer yoga</span></div>
+      <div class="vocab-item"><span class="vocab-pt">beber chá</span></div>
+      <div class="vocab-item"><span class="vocab-pt">cozinhar</span></div>
+      <div class="vocab-item"><span class="vocab-pt">assistir séries</span></div>
+      <div class="vocab-item"><span class="vocab-pt">cuidar das plantas</span></div>
+      <div class="vocab-item"><span class="vocab-pt">tocar violão</span></div>
+    </div>
+    <textarea id="q0-1" data-label="Warm-up — tempo livre" rows="3" placeholder="Eu… Eu… Eu…"></textarea>
+    <p class="ex-instr" style="margin-top:16px;">Now think about one special day: Sunday. <strong>E no domingo? Como é o seu domingo em casa? De manhã? À tarde? À noite?</strong></p>
+  </div>
+
+  <div class="sec-label">Texto</div>
+  <p class="ex-instr">Now read about Bruno's Sunday at home:</p>
+  <div class="text-block">
+    <h3>O domingo de Bruno</h3>
+    <div class="text-body">
+      <p>Oi! Eu sou o Bruno. No domingo, eu não trabalho.</p>
+      <p>De manhã, eu leio o jornal na cama e bebo café. Minha irmã Clara não lê o jornal: ela ouve um podcast e faz yoga.</p>
+      <p>À tarde, nós cozinhamos juntos e ouvimos música. Clara também cuida das plantas.</p>
+      <p>À noite, eu vejo um filme no sofá. Clara ama filmes de terror, mas eu detesto! Então nós vemos uma comédia. Meus pais não veem filme: eles leem ou ouvem rádio.</p>
+    </div>
+  </div>
+  <div class="ex-card">
+    <div class="sec-label">Part 1 · Reading Comprehension</div>
+    <h2>Perguntas sobre o texto</h2>
+    <p class="ex-instr">Answer the questions about the text, in Portuguese.</p>
+    <div class="ex-item">1. Bruno trabalha no domingo?<br><input type="text" id="q1-1" class="inp-line" placeholder="Escreva sua resposta aqui..."></div>
+    <div class="ex-item">2. O que Bruno lê de manhã?<br><input type="text" id="q1-2" class="inp-line" placeholder="Escreva sua resposta aqui..."></div>
+    <div class="ex-item">3. Clara ouve um podcast. Quando?<br><input type="text" id="q1-3" class="inp-line" placeholder="Escreva sua resposta aqui..."></div>
+    <div class="ex-item">4. Quem ama filmes de terror?<br><input type="text" id="q1-4" class="inp-line" placeholder="Escreva sua resposta aqui..."></div>
+    <div class="ex-item">5. O que os pais de Bruno fazem à noite?<br><input type="text" id="q1-5" class="inp-line" placeholder="Escreva sua resposta aqui..."></div>
+
+    <button class="check-btn" onclick="checkP1()">✓ Check answers</button>
+    <div id="p1-result" class="result-msg"></div>
+  </div>
+  <div class="ex-card">
+    <div class="sec-label">Part 2 · Você notou?</div>
+    <h2>Look at the verbs</h2>
+    <p class="ex-instr">Look at the text again and complete with the verbs Bruno uses.</p>
+    <div class="ex-item"><strong>LER</strong> — eu <input type="text" id="q2-1" class="inp-gap" style="width:100px;"> / Clara não <input type="text" id="q2-2" class="inp-gap" style="width:100px;"> / meus pais <input type="text" id="q2-3" class="inp-gap" style="width:100px;"></div>
+    <div class="ex-item"><strong>OUVIR</strong> — Clara <input type="text" id="q2-4" class="inp-gap" style="width:100px;"> um podcast / nós <input type="text" id="q2-5" class="inp-gap" style="width:100px;"> música</div>
+    <div class="ex-item"><strong>VER</strong> — eu <input type="text" id="q2-6" class="inp-gap" style="width:100px;"> um filme / nós <input type="text" id="q2-7" class="inp-gap" style="width:100px;"> uma comédia / meus pais não <input type="text" id="q2-8" class="inp-gap" style="width:100px;"> filme</div>
+
+    <button class="check-btn" onclick="checkNote()">✓ Check answers</button>
+    <div id="note-result" class="result-msg"></div>
+  </div>
+  <div class="sec-label">De olho na forma</div>
+  <div class="gram-box">
+    <div style="margin-bottom:6px;"><strong>Presente do indicativo: verbos irregulares</strong></div>
+    <table class="ref-table">
+      <tr><th>Pessoa</th><th>LER <span style="text-transform:none;font-weight:400;">(to read)</span></th><th>OUVIR <span style="text-transform:none;font-weight:400;">(to listen)</span></th><th>VER <span style="text-transform:none;font-weight:400;">(to see, to watch)</span></th></tr>
+      <tr><td>eu</td><td><strong>leio</strong></td><td><strong>ouço</strong></td><td><strong>vejo</strong></td></tr>
+      <tr><td>você, ele, ela</td><td><strong>lê</strong></td><td><strong>ouve</strong></td><td><strong>vê</strong></td></tr>
+      <tr><td>nós</td><td><strong>lemos</strong></td><td><strong>ouvimos</strong></td><td><strong>vemos</strong></td></tr>
+      <tr><td>vocês, eles, elas</td><td><strong>leem</strong></td><td><strong>ouvem</strong></td><td><strong>veem</strong></td></tr>
+    </table>
+    <div class="gram-warn">💡 You know <strong>ASSISTIR</strong>. We use <strong>VER</strong> too: <em>Eu assisto uma série. = Eu vejo uma série.</em></div>
+  </div>
+
+  <div class="sec-label">Aliás… em casa, no domingo</div>
+  <p class="ex-instr">Bruno lê o jornal. And how about you?</p>
+  <div class="gram-box">
+    <table class="ref-table">
+      <tr><th>Verbo</th><th>O quê?</th></tr>
+      <tr><td><strong>LER</strong></td><td>o jornal · um livro · uma revista <span class="vocab-en">(a magazine)</span> · as notícias <span class="vocab-en">(the news)</span></td></tr>
+      <tr><td><strong>OUVIR</strong></td><td>música · um podcast · o rádio</td></tr>
+      <tr><td><strong>VER</strong></td><td>um filme · uma série · um vídeo · televisão</td></tr>
+    </table>
+    <div style="font-size:13.5px;color:#555;">Would you like to add anything to the list? Write it in the box at the end.</div>
+  </div>
+
+  <div class="ex-card">
+    <div class="sec-label">Part 3 · Vamos praticar mais um pouco!</div>
+    <h2>LER, OUVIR or VER?</h2>
+    <p class="ex-instr">Choose the verb for each expression. Then say the complete expression out loud (<em>eu leio um livro…</em>).</p>
+    <div class="ex-item">1. <select id="q3-1"><option value="">?</option><option value="ler">ler</option><option value="ouvir">ouvir</option><option value="ver">ver</option></select> <strong>um livro</strong></div>
+    <div class="ex-item">2. <select id="q3-2"><option value="">?</option><option value="ler">ler</option><option value="ouvir">ouvir</option><option value="ver">ver</option></select> <strong>música</strong></div>
+    <div class="ex-item">3. <select id="q3-3"><option value="">?</option><option value="ler">ler</option><option value="ouvir">ouvir</option><option value="ver">ver</option></select> <strong>um filme</strong></div>
+    <div class="ex-item">4. <select id="q3-4"><option value="">?</option><option value="ler">ler</option><option value="ouvir">ouvir</option><option value="ver">ver</option></select> <strong>o rádio</strong></div>
+    <div class="ex-item">5. <select id="q3-5"><option value="">?</option><option value="ler">ler</option><option value="ouvir">ouvir</option><option value="ver">ver</option></select> <strong>uma revista</strong></div>
+    <div class="ex-item">6. <select id="q3-6"><option value="">?</option><option value="ler">ler</option><option value="ouvir">ouvir</option><option value="ver">ver</option></select> <strong>uma série</strong></div>
+    <div class="ex-item">7. <select id="q3-7"><option value="">?</option><option value="ler">ler</option><option value="ouvir">ouvir</option><option value="ver">ver</option></select> <strong>um podcast</strong></div>
+    <div class="ex-item">8. <select id="q3-8"><option value="">?</option><option value="ler">ler</option><option value="ouvir">ouvir</option><option value="ver">ver</option></select> <strong>as notícias</strong></div>
+    <div class="ex-item">9. <select id="q3-9"><option value="">?</option><option value="ler">ler</option><option value="ouvir">ouvir</option><option value="ver">ver</option></select> <strong>um vídeo</strong></div>
+
+    <button class="check-btn" onclick="checkEx1()">✓ Check answers</button>
+    <div id="ex1-result" class="result-msg"></div>
+  </div>
+  <div class="ex-card">
+    <div class="sec-label">Part 4 · Agora com frases</div>
+    <h2>Complete the sentences</h2>
+    <p class="ex-instr">Complete with the correct form of <strong>LER</strong>, <strong>OUVIR</strong> or <strong>VER</strong>.</p>
+    <div class="ex-item">1. Eu <input type="text" id="q4-1" class="inp-gap" style="width:110px;"> um vídeo no computador.</div>
+    <div class="ex-item">2. Você <input type="text" id="q4-2" class="inp-gap" style="width:110px;"> revistas?</div>
+    <div class="ex-item">3. Nós <input type="text" id="q4-3" class="inp-gap" style="width:110px;"> o rádio na cozinha.</div>
+    <div class="ex-item">4. Meus amigos <input type="text" id="q4-4" class="inp-gap" style="width:110px;"> séries à noite.</div>
+    <div class="ex-item">5. A gente <input type="text" id="q4-5" class="inp-gap" style="width:110px;"> as notícias de manhã.</div>
+    <div class="ex-item">6. Eu não <input type="text" id="q4-6" class="inp-gap" style="width:110px;"> podcast de manhã.</div>
+    <div class="ex-item">7. Vocês <input type="text" id="q4-7" class="inp-gap" style="width:110px;"> livros no final de semana?</div>
+    <div class="ex-item">8. Ela <input type="text" id="q4-8" class="inp-gap" style="width:110px;"> um filme com a família.</div>
+
+    <button class="check-btn" onclick="checkEx2()">✓ Check answers</button>
+    <div id="ex2-result" class="result-msg"></div>
+  </div>
+  <div class="ex-card">
+    <div class="sec-label">Part 5 · E mais</div>
+    <h2>A special form: EU</h2>
+    <p class="ex-instr">Now a special form: <strong>EU</strong>. Change the sentences.</p>
+    <div class="ex-item">1. Ana lê uma revista. → Eu <input type="text" id="q5-1" class="inp-gap" style="width:110px;"> uma revista.</div>
+    <div class="ex-item">2. Pedro ouve o rádio. → Eu <input type="text" id="q5-2" class="inp-gap" style="width:110px;"> o rádio.</div>
+    <div class="ex-item">3. Marcos vê um vídeo. → Eu <input type="text" id="q5-3" class="inp-gap" style="width:110px;"> um vídeo.</div>
+    <div class="ex-item">4. Júlia lê as notícias. → Eu <input type="text" id="q5-4" class="inp-gap" style="width:110px;"> as notícias.</div>
+    <div class="ex-item">5. Tiago ouve música à noite. → Eu <input type="text" id="q5-5" class="inp-gap" style="width:110px;"> música à noite.</div>
+    <div class="ex-item">6. Bia vê televisão. → Eu <input type="text" id="q5-6" class="inp-gap" style="width:110px;"> televisão.</div>
+
+    <button class="check-btn" onclick="checkEx3()">✓ Check answers</button>
+    <div id="ex3-result" class="result-msg"></div>
+  </div>
+  <div class="ex-card">
+    <div class="sec-label">Part 6 · E a Maria?</div>
+    <h2>Maria's Sunday</h2>
+    <p class="ex-instr">Make one sentence for each moment. Six sentences in total. Write about Maria (<em>a Maria lê… / ela ouve…</em>).</p>
+    <div class="hint-box"><strong>DE MANHÃ</strong> — ler as notícias • tomar banho<br><strong>À TARDE</strong> — ouvir música • cuidar das plantas<br><strong>À NOITE</strong> — ver uma série • beber chá</div>
+    <div class="ex-item">1. <strong>DE MANHÃ</strong> — ler as notícias<br><input type="text" id="q6-1" class="inp-line" placeholder="A Maria… / Ela…"></div>
+    <div class="ex-item">2. <strong>DE MANHÃ</strong> — tomar banho<br><input type="text" id="q6-2" class="inp-line" placeholder="A Maria… / Ela…"></div>
+    <div class="ex-item">3. <strong>À TARDE</strong> — ouvir música<br><input type="text" id="q6-3" class="inp-line" placeholder="A Maria… / Ela…"></div>
+    <div class="ex-item">4. <strong>À TARDE</strong> — cuidar das plantas<br><input type="text" id="q6-4" class="inp-line" placeholder="A Maria… / Ela…"></div>
+    <div class="ex-item">5. <strong>À NOITE</strong> — ver uma série<br><input type="text" id="q6-5" class="inp-line" placeholder="A Maria… / Ela…"></div>
+    <div class="ex-item">6. <strong>À NOITE</strong> — beber chá<br><input type="text" id="q6-6" class="inp-line" placeholder="A Maria… / Ela…"></div>
+
+    <button class="check-btn" onclick="checkEx4()">✓ Check answers</button>
+    <div id="ex4-result" class="result-msg"></div>
+  </div>
+  <div class="ex-card">
+    <div class="sec-label">Part 7 · Sua vez!</div>
+    <h2>E você? Como é o seu domingo em casa?</h2>
+    <p class="ex-instr">Your turn! Tell your three sentences, one for each moment.</p>
+    <div class="ex-item">De manhã, eu <input type="text" id="q7-1" class="inp-line" style="max-width:420px;"></div>
+    <div class="ex-item">À tarde, eu <input type="text" id="q7-2" class="inp-line" style="max-width:420px;"></div>
+    <div class="ex-item">À noite, eu <input type="text" id="q7-3" class="inp-line" style="max-width:420px;"></div>
+  </div>
+
+  <div class="ex-card">
+    <div class="sec-label">Part 8 · E a sua família?</div>
+    <h2>Bruno fala da Clara e dos pais</h2>
+    <p class="ex-instr">And your family? Talk about <strong>two people</strong>: what do they read, listen to, and watch on Sunday? Two sentences for each person.</p>
+    <textarea id="q8-1" data-label="E a sua família?" rows="6" placeholder="Minha mãe… Meu irmão…"></textarea>
+  </div>
+
+  <!-- SEND BOX -->
+  <div class="send-box">
+    📩 When you're done, send your exercises to your teacher. She will read carefully and give you personalized feedback — pointing out what you did well and helping you improve your Portuguese even further. This exchange is one of the most important parts of the learning process!
+  </div>
+
+  <!-- SUBMIT FORM -->
+  <div id="bphub-form-area" style="margin-top:40px;padding:24px 28px;background:#F2F0E3;border-radius:14px;border:1.5px solid #EDEDE2;">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+</div><!-- /main -->
+
+
+
+<script>
+function norm(s) {
+  return s.toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e')
+          .replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u')
+          .replace(/ç/g,'c').replace(/[.,!?;:]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+}
+function renderResult(id, correct, total, html) {
+  var res = document.getElementById(id);
+  var allOk = correct === total;
+  res.className = 'result-msg ' + (allOk ? 'good' : 'try-again');
+  res.innerHTML = '<div style="font-weight:700;margin-bottom:10px;">'
+    + (allOk ? '✓ All ' + total + ' correct!' : correct + ' of ' + total + ' correct — model answers:')
+    + '</div>' + html;
+  res.style.display = 'block';
+}
+function runSet(prefix, answers, mode, resultId) {
+  var html = '', correct = 0;
+  answers.forEach(function(a, i) {
+    var el = document.getElementById(prefix + (i + 1));
+    var filled = el.value.trim().length > 0;
+    var v = mode === 'sel' ? el.value : norm(el.value);
+    var ok = false;
+    if (filled) {
+      if (mode === 'kw') ok = a.keys.every(function(k){ return v.indexOf(k) !== -1; });
+      else ok = a.keys.some(function(k){ return v === k; });
+    }
+    el.classList.toggle('correct', ok);
+    el.classList.toggle('wrong', filled && !ok);
+    if (ok) correct++;
+    html += '<div style="margin-bottom:8px;font-weight:400;"><strong>' + (i + 1) + '.</strong> '
+      + (ok ? '<span style="color:var(--floresta);font-weight:700;">✓</span>'
+            : '<span style="color:var(--pitomba);font-weight:700;">✗</span>')
+      + ' ' + a.display + '</div>';
+  });
+  renderResult(resultId, correct, answers.length, html);
+}
+var p1=[
+ {keys:['nao','trabalha'],display:'Não, ele não trabalha.'},
+ {keys:['jornal'],display:'O jornal.'},
+ {keys:['manha'],display:'De manhã.'},
+ {keys:['clara'],display:'Clara.'},
+ {keys:['leem','ouvem'],display:'Eles leem ou ouvem rádio.'}];
+function checkP1(){ runSet('q1-',p1,'kw','p1-result'); }
+var note=[
+ {keys:['leio'],display:'LER — eu <strong>leio</strong>'},
+ {keys:['le'],display:'LER — Clara não <strong>lê</strong>'},
+ {keys:['leem'],display:'LER — meus pais <strong>leem</strong>'},
+ {keys:['ouve'],display:'OUVIR — Clara <strong>ouve</strong> um podcast'},
+ {keys:['ouvimos'],display:'OUVIR — nós <strong>ouvimos</strong> música'},
+ {keys:['vejo'],display:'VER — eu <strong>vejo</strong> um filme'},
+ {keys:['vemos'],display:'VER — nós <strong>vemos</strong> uma comédia'},
+ {keys:['veem'],display:'VER — meus pais não <strong>veem</strong> filme'}];
+function checkNote(){ runSet('q2-',note,'txt','note-result'); }
+var e1=[
+ {keys:['ler'],display:'um livro → <strong>ler</strong>'},{keys:['ouvir'],display:'música → <strong>ouvir</strong>'},{keys:['ver'],display:'um filme → <strong>ver</strong>'},
+ {keys:['ouvir'],display:'o rádio → <strong>ouvir</strong>'},{keys:['ler'],display:'uma revista → <strong>ler</strong>'},{keys:['ver'],display:'uma série → <strong>ver</strong>'},
+ {keys:['ouvir'],display:'um podcast → <strong>ouvir</strong>'},{keys:['ler'],display:'as notícias → <strong>ler</strong>'},{keys:['ver'],display:'um vídeo → <strong>ver</strong>'}];
+function checkEx1(){ runSet('q3-',e1,'sel','ex1-result'); }
+var e2=[
+ {keys:['vejo'],display:'Eu <strong>vejo</strong> um vídeo no computador.'},
+ {keys:['le'],display:'Você <strong>lê</strong> revistas?'},
+ {keys:['ouvimos'],display:'Nós <strong>ouvimos</strong> o rádio na cozinha.'},
+ {keys:['veem'],display:'Meus amigos <strong>veem</strong> séries à noite.'},
+ {keys:['le','ouve','ve'],display:'A gente <strong>lê</strong> as notícias de manhã. (<em>ouve</em> e <em>vê</em> também são possíveis.)'},
+ {keys:['ouco'],display:'Eu não <strong>ouço</strong> podcast de manhã.'},
+ {keys:['leem'],display:'Vocês <strong>leem</strong> livros no final de semana?'},
+ {keys:['ve'],display:'Ela <strong>vê</strong> um filme com a família.'}];
+function checkEx2(){ runSet('q4-',e2,'txt','ex2-result'); }
+var e3=[
+ {keys:['leio'],display:'Eu <strong>leio</strong> uma revista.'},{keys:['ouco'],display:'Eu <strong>ouço</strong> o rádio.'},{keys:['vejo'],display:'Eu <strong>vejo</strong> um vídeo.'},
+ {keys:['leio'],display:'Eu <strong>leio</strong> as notícias.'},{keys:['ouco'],display:'Eu <strong>ouço</strong> música à noite.'},{keys:['vejo'],display:'Eu <strong>vejo</strong> televisão.'}];
+function checkEx3(){ runSet('q5-',e3,'txt','ex3-result'); }
+var e4=[
+ {keys:['le as noticias'],display:'A Maria <strong>lê as notícias</strong>.'},
+ {keys:['toma banho'],display:'A Maria <strong>toma banho</strong>.'},
+ {keys:['ouve musica'],display:'A Maria <strong>ouve música</strong>.'},
+ {keys:['cuida das plantas'],display:'A Maria <strong>cuida das plantas</strong>.'},
+ {keys:['ve uma serie','assiste uma serie','assiste a uma serie'],display:'A Maria <strong>vê uma série</strong>.'},
+ {keys:['bebe cha'],display:'A Maria <strong>bebe chá</strong>.'}];
+function checkEx4(){
+  var html='',c=0;
+  e4.forEach(function(a,i){
+    var el=document.getElementById('q6-'+(i+1)), v=norm(el.value), f=v.length>0;
+    var ok=f&&a.keys.some(function(k){return v.indexOf(k)!==-1;});
+    el.classList.toggle('correct',ok); el.classList.toggle('wrong',f&&!ok);
+    if(ok)c++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--pitomba);font-weight:700;">✗</span>')+' '+a.display+'</div>';
+  });
+  renderResult('ex4-result',c,e4.length,html);
+}
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+
+  var answers = {};
+  var summaryLines = [];
+
+  [['q1-',5,'Reading'],['q2-',8,'Você notou?'],['q3-',9,'Ex. 1'],['q4-',8,'Ex. 2'],['q5-',6,'Ex. 3'],['q6-',6,'E a Maria?'],['q7-',3,'Sua vez']].forEach(function(ex) {
+    for (var i = 1; i <= ex[1]; i++) {
+      var el = document.getElementById(ex[0] + i);
+      if (!el) continue;
+      answers[ex[2] + ' — item ' + i] = (el.value || '').trim() || '(sem resposta)';
+    }
+  });
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = ta.getAttribute('data-label') || 'Produção';
+    var val = ta.value.trim() || '(sem resposta)';
+    answers['R' + (idx+1) + ' — ' + label] = val;
+    summaryLines.push('<strong>' + label + ':</strong> ' + (ta.value.trim() ? ta.value.trim().replace(/</g,'&lt;').replace(/>/g,'&gt;') : '<em style="color:#999">sem resposta</em>'));
+  });
+
+  var answersHtml = '';
+  Object.keys(answers).forEach(function(k) {
+    answersHtml += '<p><strong>' + k + ':</strong> ' + String(answers[k]).replace(/</g,'&lt;') + '</p>';
+  });
+
+  btn.disabled = true;
+  btn.textContent = 'A enviar…';
+
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>') || 'Respostas enviadas.';
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    var slug = location.pathname.split('/').pop().replace('.html','');
+    localStorage.setItem('bphub_done_' + slug, '1');
+    document.getElementById('bphub-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    document.getElementById('bphub-error').style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  });
+}
+</script>
+</body>
+</html>
