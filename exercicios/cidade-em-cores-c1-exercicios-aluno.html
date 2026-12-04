@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A cidade em cores — C1 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #A1441D; --musgo: #3C3C21;
+      --telha: #A1441D;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../c1/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">C1</span>
+    <span class="badge badge-type">Exercícios Interativos</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1>A cidade <em>em cores</em></h1>
+  <div class="hero-sub">Arte urbana, muralismo e espaço urbano: os usos dos porquês, a formação de palavras e a estruturação de frases.</div>
+  <div class="hero-tags"><span class="hero-tag">Arte urbana e muralismo</span><span class="hero-tag">Os porquês</span><span class="hero-tag">Formação de palavras</span><span class="hero-tag">15–20 min</span></div>
+  <div class="hero-note">📝 Complete após a aula</div>
+</div>
+
+<div class="main">
+  <section>
+    <div class="info-box"><b>Objetivo:</b> praticar os usos dos porquês, a formação de palavras e a estruturação de frases.<br><b>Vocabulário:</b> arte urbana, muralismo e espaço urbano.</div>
+  </section>
+  <section>
+    <div class="sec-label">Caixa gramatical — Os porquês</div>
+    <table class="grammar">
+      <tr><th>Forma</th><th>Quando usar</th><th>Exemplo</th></tr>
+      <tr><td><b>por que</b></td><td>em perguntas, diretas ou indiretas (= <i>por qual motivo</i>)</td><td><i>Por que</i> a praça foi cercada?<br>Ninguém sabe <i>por que</i> a praça foi cercada.</td></tr>
+      <tr><td><b>por quê</b></td><td>no fim da frase, antes de pontuação: o <i>quê</i> fica tônico</td><td>Cercaram a praça. <i>Por quê?</i><br>Cercaram a praça e ninguém sabe <i>por quê</i>.</td></tr>
+      <tr><td><b>porque</b></td><td>para dar a causa ou a explicação (= <i>pois</i>, <i>já que</i>)</td><td>A praça foi cercada <i>porque</i> vai passar por uma reforma.</td></tr>
+      <tr><td><b>porquê</b></td><td>substantivo (= <i>o motivo</i>), vem com artigo ou outro determinante</td><td>Ninguém entendeu <i>o porquê</i> da decisão.<br>Os <i>porquês</i> da obra nunca foram explicados.</td></tr>
+    </table>
+    <div class="grammar-box" style="margin-top:16px;"><b>Teste rápido:</b> se der para trocar por <i>por qual motivo</i>, use <b>por que</b> (ou <b>por quê</b>, no fim da frase). Se der para trocar por <i>o motivo</i>, use <b>porquê</b>. Se der para trocar por <i>pois</i>, use <b>porque</b>.</div>
+    <div class="grammar-box"><b>Atenção:</b> a pergunta indireta sobre o motivo usa <b>por que</b> (<i>Eles se perguntam por que a praça foi cercada</i>). Quando a resposta é sim ou não, a pergunta indireta usa <b>se</b> (<i>Eles se perguntam se a praça vai reabrir</i>).</div>
+  </section>
+  <section>
+    <div class="sec-label">A) Complete o texto</div>
+    <p style="font-size:13.5px;color:#888;">Complete cada lacuna com a palavra ou expressão que falta. A palavra pode ser preposição, pronome, advérbio ou artigo.</p>
+    <div class="q" style="line-height:2.3;font-size:15px;"><p style="margin-bottom:12px;">A arte urbana ocupa um espaço central (1) <input type="text" id="ca-1" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> debate contemporâneo sobre a cidade. Murais de grande escala são frequentemente defendidos (2) <input type="text" id="ca-2" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> ampliarem o acesso à arte, enquanto a pichação é vista (3) <input type="text" id="ca-3" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> muitos como vandalismo.</p>
+<p>No entanto, nem sempre é simples explicar (4) <input type="text" id="ca-4" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> certas intervenções recebem apoio institucional e outras são criminalizadas. Muitos se perguntam (5) <input type="text" id="ca-5" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> o grafite deve depender de autorização oficial, ao passo que artistas argumentam (6) <input type="text" id="ca-6" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> a rua é o seu espaço legítimo de expressão. O grande (7) <input type="text" id="ca-7" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> da controvérsia está relacionado (8) <input type="text" id="ca-8" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> disputa pelo espaço público e à forma (9) <input type="text" id="ca-9" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> a sociedade interpreta essas manifestações.</p></div>
+    <button class="check-btn" onclick="checkExact(ea,'ea-result')">✓ Conferir respostas</button>
+    <div id="ea-result" class="result-msg"></div>
+  </section>
+  <section>
+    <div class="sec-label">B) Vocabulário em contexto</div>
+    <p style="font-size:13.5px;color:#888;">Complete as frases com uma das expressões abaixo.</p>
+    <div class="info-box" style="text-align:center;font-weight:600;margin-bottom:16px;">espaço público &nbsp;·&nbsp; intervenção artística &nbsp;·&nbsp; grande escala &nbsp;·&nbsp; impacto visual &nbsp;·&nbsp; aprovação do governo &nbsp;·&nbsp; paisagem &nbsp;·&nbsp; provocar debate &nbsp;·&nbsp; expressão cultural</div>
+    <div class="q"><div class="q-text"><span class="q-num">1.</span>O muralismo se caracteriza, muitas vezes, por obras de <input type="text" id="cb-1" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> que transformam fachadas inteiras.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">2.</span>A presença dessas pinturas altera significativamente a <input type="text" id="cb-2" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> da cidade.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">3.</span>Algumas obras buscam explicitamente <input type="text" id="cb-3" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> sobre desigualdade e memória.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">4.</span>A ausência de <input type="text" id="cb-4" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> pode levar à remoção da obra.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">5.</span>Muitos artistas defendem o direito de ocupar o <input type="text" id="cb-5" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">6.</span>O grafite é frequentemente descrito como uma forma legítima de <input type="text" id="cb-6" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">7.</span>O <input type="text" id="cb-7" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> da obra depende tanto das cores quanto da sua localização.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">8.</span>Nem toda <input type="text" id="cb-8" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> é recebida da mesma maneira pelo público.</div></div>
+    <button class="check-btn" onclick="checkMC(eb,'eb-result')">✓ Conferir respostas</button>
+    <div id="eb-result" class="result-msg"></div>
+  </section>
+  <section>
+    <div class="sec-label">C) Os porquês</div>
+    <p style="font-size:13.5px;color:#888;">Complete com <b>por que</b>, <b>porque</b>, <b>por quê</b> ou <b>porquê</b>.</p>
+    <div class="q"><div class="q-text"><span class="q-num">1.</span>Muitos moradores não entendem <select class="inl" id="cc-1"><option value="">—</option><option value="por que">por que</option><option value="porque">porque</option><option value="por quê">por quê</option><option value="porquê">porquê</option></select> o mural foi apagado.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">2.</span>A obra foi removida, mas ninguém explicou exatamente <select class="inl" id="cc-2"><option value="">—</option><option value="por que">por que</option><option value="porque">porque</option><option value="por quê">por quê</option><option value="porquê">porquê</option></select>.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">3.</span>Alguns defendem o grafite <select class="inl" id="cc-3"><option value="">—</option><option value="por que">por que</option><option value="porque">porque</option><option value="por quê">por quê</option><option value="porquê">porquê</option></select> ele amplia o acesso à arte.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">4.</span>O principal <select class="inl" id="cc-4"><option value="">—</option><option value="por que">por que</option><option value="porque">porque</option><option value="por quê">por quê</option><option value="porquê">porquê</option></select> da polêmica é a disputa pelo espaço urbano.</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">5.</span><select class="inl" id="cc-5"><option value="">—</option><option value="por que">por que</option><option value="porque">porque</option><option value="por quê">por quê</option><option value="porquê">porquê</option></select> certas obras recebem financiamento público e outras não?</div></div>
+    <div class="q"><div class="q-text"><span class="q-num">6.</span>A prefeitura justificou a remoção, mas os artistas questionaram <select class="inl" id="cc-6"><option value="">—</option><option value="por que">por que</option><option value="porque">porque</option><option value="por quê">por quê</option><option value="porquê">porquê</option></select>.</div></div>
+    <button class="check-btn" onclick="checkExact(ec,'ec-result')">✓ Conferir respostas</button>
+    <div id="ec-result" class="result-msg"></div>
+  </section>
+  <section>
+    <div class="sec-label">D) Formação de palavras</div>
+    <p style="font-size:13.5px;color:#888;">Altere a palavra entre parênteses e complete as lacunas (forme palavras adequadas ao contexto, podendo alterar classe gramatical, gênero ou número).</p>
+    <div class="q" style="line-height:2.3;font-size:15px;"><p>O muralismo é frequentemente associado a uma dimensão política, especialmente quando questiona estruturas de poder. Sua presença na cidade contribui para a (1) <input type="text" id="cd-1" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (TRANSFORMAR) da paisagem urbana, ampliando a (2) <input type="text" id="cd-2" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (VISÍVEL) de temas sociais. Entretanto, a recepção dessas obras depende da (3) <input type="text" id="cd-3" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (INTERPRETAR) do público e da (4) <input type="text" id="cd-4" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (LEGÍTIMO) atribuída à intervenção. Em muitos casos, a controvérsia revela a (5) <input type="text" id="cd-5" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (COMPLEXO) do debate sobre arte e espaço urbano.</p></div>
+    <button class="check-btn" onclick="checkMC(ed,'ed-result')">✓ Conferir respostas</button>
+    <div id="ed-result" class="result-msg"></div>
+  </section>
+  <section>
+    <div class="sec-label">E) Produção escrita</div>
+    <p style="font-size:14.5px;">Escolha uma obra de arte urbana que você conheça: um mural, um grafite ou outra intervenção artística em espaço público, no Brasil ou em outro país. Escreva um texto para a seção <b>“Arte na rua”</b> de um blog cultural.</p>
+    <p style="font-size:14.5px;margin-bottom:6px;">No seu texto, você:</p>
+    <ul style="font-size:14.5px;margin:0 0 14px 22px;line-height:1.8;"><li>apresenta o artista e a obra escolhida;</li><li>descreve elementos visuais relevantes;</li><li>explica o porquê da sua escolha;</li><li>discute possíveis reações do público;</li><li>posiciona-se de forma fundamentada.</li></ul>
+    <p style="font-size:15px;"><b>Não apenas descreva. Analise.</b></p>
+    <div class="info-box" style="margin:14px 0;"><b>Antes de terminar, confira se você:</b><br>• usou pelo menos dois dos porquês;<br>• usou pelo menos três expressões do Ex. B.</div>
+    <div class="q"><textarea id="ce-write" style="min-height:260px;" placeholder="Escreva o seu texto aqui..." oninput="wc('ce-write','ce-wc',0,0);eCheck()"></textarea><div id="ce-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="ce-chk" class="expr-list"></div></div>
+    <button class="check-btn" onclick="toggleBox('model-result',this,'💡 Ver exemplo de resposta','🙈 Esconder exemplo')">💡 Ver exemplo de resposta</button>
+    <div id="model-result" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Resposta pessoal — exemplo:</div><p>Poucas obras de arte urbana são tão conhecidas quanto <i>Etnias</i>, de Eduardo Kobra, no Boulevard Olímpico, no Rio de Janeiro. O mural é de grande escala e tem um forte impacto visual: o artista pintou rostos de povos de diferentes continentes, em cores intensas e com a técnica de formas geométricas que marca o seu estilo.</p><p>Escolhi essa obra porque ela transforma a paisagem de uma área turística em um convite ao diálogo entre culturas. Mas o mural também pode provocar debate: alguns visitantes o veem como uma celebração da diversidade; outros perguntam por que um projeto desse tamanho teve tanto apoio, enquanto artistas locais seguem sem espaço. Na minha opinião, a intervenção cumpre bem o papel de expressão cultural no espaço público, desde que abra caminho também para novos artistas.</p></div>
+  </section>
+
+  <div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Ficha de exercícios elaborada para fins didáticos (BPHUB).</p>
+
+</div>
+
+
+<script>
+function norm(s) {
+  return (s || '').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e')
+          .replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u')
+          .replace(/ç/g,'c').replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function checkMC(items, rid) {
+  var html='', ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(a.id); var v=el.value;
+    var keys=Array.isArray(a.key)?a.key:[a.key];
+    var ok=v.trim().length>0 && keys.some(function(k){return norm(v)===norm(k);});
+    el.classList.toggle('correct',ok); el.classList.toggle('wrong',v.trim().length>0 && !ok);
+    if(ok) ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+(a.note?'<br><span style="color:#777;font-size:12.5px;">'+a.note+'</span>':'')+'</div>';
+  });
+  var res=document.getElementById(rid); var all=ok_n===items.length;
+  res.className='result-msg '+(all?'good':'try-again');
+  res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+items.length+' corretas!':ok_n+' de '+items.length+' corretas — modelo:')+'</div>'+html;
+  res.style.display='block';
+}
+function wc(tid,cid,lo,hi){ var t=document.getElementById(tid).value.trim(); var n=t?t.split(/\s+/).length:0; var el=document.getElementById(cid); el.textContent=n+' palavras'+(lo?' (meta: '+lo+'–'+hi+')':''); el.style.color=(lo&&n>=lo&&n<=hi)?'#2E7D52':'#999'; }
+function checkExact(items, rid) {
+  var html='', ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(a.id), v=el.value.trim().toLowerCase().replace(/\s+/g,' ');
+    var keys=Array.isArray(a.key)?a.key:[a.key];
+    var ok=v.length>0 && keys.indexOf(v)>-1;
+    el.classList.toggle('correct',ok); el.classList.toggle('wrong',v.length>0 && !ok);
+    if(ok) ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  var res=document.getElementById(rid), all=ok_n===items.length;
+  res.className='result-msg '+(all?'good':'try-again');
+  res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+items.length+' corretas!':ok_n+' de '+items.length+' corretas — modelo:')+'</div>'+html;
+  res.style.display='block';
+}
+var ea=[
+ {id:'ca-1',key:['no'],show:'(1) <b>no</b> debate contemporâneo (em + o)'},
+ {id:'ca-2',key:['por'],show:'(2) defendidos <b>por</b> ampliarem… (causa; agente da passiva)'},
+ {id:'ca-3',key:['por'],show:'(3) vista <b>por</b> muitos (agente da passiva)'},
+ {id:'ca-4',key:['por que'],show:'(4) explicar <b>por que</b>… (pergunta indireta)'},
+ {id:'ca-5',key:['se'],show:'(5) perguntam <b>se</b>… (pergunta indireta de sim ou não)'},
+ {id:'ca-6',key:['que'],show:'(6) argumentam <b>que</b>… (oração subordinada)'},
+ {id:'ca-7',key:['porquê'],show:'(7) O grande <b>porquê</b> (substantivo)'},
+ {id:'ca-8',key:['à'],show:'(8) relacionado <b>à</b> disputa (a + a)'},
+ {id:'ca-9',key:['como','pela qual'],show:'(9) a forma <b>como</b> (ou <i>pela qual</i>) a sociedade interpreta…'}
+];
+var eb=[
+ {id:'cb-1',key:'grande escala',show:'(1) grande escala'},
+ {id:'cb-2',key:'paisagem',show:'(2) paisagem'},
+ {id:'cb-3',key:'provocar debate',show:'(3) provocar debate'},
+ {id:'cb-4',key:'aprovação do governo',show:'(4) aprovação do governo'},
+ {id:'cb-5',key:'espaço público',show:'(5) espaço público'},
+ {id:'cb-6',key:'expressão cultural',show:'(6) expressão cultural'},
+ {id:'cb-7',key:'impacto visual',show:'(7) impacto visual'},
+ {id:'cb-8',key:'intervenção artística',show:'(8) intervenção artística'}
+];
+var ec=[
+ {id:'cc-1',key:['por que'],show:'(1) <b>por que</b> — pergunta indireta (= por qual motivo)'},
+ {id:'cc-2',key:['por quê'],show:'(2) <b>por quê</b> — fim da frase, antes de pontuação'},
+ {id:'cc-3',key:['porque'],show:'(3) <b>porque</b> — causa (= pois)'},
+ {id:'cc-4',key:['porquê'],show:'(4) <b>porquê</b> — substantivo (= o motivo)'},
+ {id:'cc-5',key:['por que'],show:'(5) <b>Por que</b> — pergunta direta'},
+ {id:'cc-6',key:['por quê'],show:'(6) <b>por quê</b> — fim da frase, antes de pontuação'}
+];
+var ed=[
+ {id:'cd-1',key:'transformação',show:'(1) transformação'},
+ {id:'cd-2',key:'visibilidade',show:'(2) visibilidade'},
+ {id:'cd-3',key:'interpretação',show:'(3) interpretação'},
+ {id:'cd-4',key:'legitimidade',show:'(4) legitimidade'},
+ {id:'cd-5',key:'complexidade',show:'(5) complexidade'}
+];
+var EXPR=['espaco publico','intervencao artistica','grande escala','impacto visual','aprovacao do governo','paisagem','provocar debate','expressao cultural'];
+function eCheck(){
+  var raw=document.getElementById('ce-write').value.toLowerCase();
+  var n1=(raw.match(/\bpor ?qu[eê]\b/g)||[]).length;
+  var t=norm(raw), n2=EXPR.filter(function(e){return t.indexOf(e)>-1;}).length;
+  document.getElementById('ce-chk').innerHTML='<span class="'+(n1>=2?'on':'')+'">'+(n1>=2?'✓ ':'○ ')+'porquês: '+n1+' / 2</span><br><span class="'+(n2>=3?'on':'')+'">'+(n2>=3?'✓ ':'○ ')+'expressões do Ex. B: '+n2+' / 3</span>';
+}
+eCheck();
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['ca-1','ca-2','ca-3','ca-4','ca-5','ca-6','ca-7','ca-8','ca-9','cb-1','cb-2','cb-3','cb-4','cb-5','cb-6','cb-7','cb-8','cc-1','cc-2','cc-3','cc-4','cc-5','cc-6','cd-1','cd-2','cd-3','cd-4','cd-5'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
