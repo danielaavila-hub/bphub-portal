@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para ler e comentar é só começar! — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">Para ler e comentar é só começar! <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">conjunções com indicativo e subjuntivo</em></h1>
+  <div class="hero-sub">Interação com textos e autores, e-mail e comentários em redes sociais, e conjunções que acompanham o indicativo ou o subjuntivo.</div>
+  <div class="hero-tags"><span class="hero-tag">Leitura e comentários</span><span class="hero-tag">Conjunções</span><span class="hero-tag">Indicativo e subjuntivo</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/34155372/pexels-photo-34155372.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mulher lendo jornal em uma cafeteria" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">O que você lê no seu dia a dia? <span class="gl">(What do you read in your day-to-day life?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Vamos conversar sobre leitura?</div>
+  <p style="font-size:14.5px;">Em duplas ou trios, conversem sobre leitura. Serão somente 4 perguntas, com até 4 minutos para cada uma.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Que tipo(s) de texto(s) você precisa ler no seu dia a dia? Fale um pouquinho sobre o porquê dessas leituras e as características dos textos que deve ler.</div><textarea id="cj0-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Que tipo(s) de texto(s) você gosta de ler no seu dia a dia? Fale um pouquinho sobre em que momentos essas leituras ocorrem e sobre as características dos textos que gosta de ler.</div><textarea id="cj0-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Você acredita que, durante a sua leitura, você interage, de alguma maneira, com o texto que lê?</div><textarea id="cj0-3" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Você acredita que, durante a sua leitura, você interage, de alguma maneira, com o autor do texto que lê?</div><textarea id="cj0-4" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">O e-mail de uma leitora</div>
+  <p style="font-size:14.5px;">Leia o e-mail enviado por uma leitora de um texto publicado na Revista Educação e descubra: <b>1)</b> a quem está dirigido o e-mail; <b>2)</b> o tema abordado no artigo de Kelli Angelini; <b>3)</b> o propósito do e-mail de Giselle Dias; <b>4)</b> a opinião de Giselle Dias sobre o tema.</p>
+  <div style="background:white;border:1px solid var(--light-gray);border-radius:14px;padding:22px 26px;font-size:14.5px;line-height:1.8;margin-bottom:10px;">
+    <div style="font-size:12.5px;color:#888;border-bottom:1px solid var(--light-gray);padding-bottom:10px;margin-bottom:14px;"><b>Para:</b> Kelli Angelini &nbsp;·&nbsp; <b>De:</b> Giselle Dias</div>
+    <p>Prezada Kelli Angelini,</p>
+    <p>Li com grande interesse o seu artigo “Celulares na escola: desafio ou oportunidade?”, recém-publicado pela Revista Educação. O tema é extremamente relevante, especialmente em um momento em que a tecnologia está cada vez mais presente na vida dos nossos filhos e estudantes. <b>No entanto</b>, acredito que a questão vai além de simplesmente permitir ou proibir o uso dos celulares em sala de aula.</p>
+    <p>Seu artigo menciona pontos importantes sobre como os dispositivos podem ser tanto uma distração quanto uma ferramenta de aprendizado. Concordo que, <b>sem</b> uma orientação adequada, os celulares podem desviar a atenção dos alunos (e de todos nós). <b>No entanto</b>, quando bem utilizados, eles podem ser aliados poderosos na educação, facilitando o acesso a conteúdos, incentivando o aprendizado autônomo e tornando as aulas mais dinâmicas.</p>
+    <p>Acredito que o caminho não seja a proibição, <b>mas sim</b> a criação de diretrizes claras e o incentivo ao uso responsável da tecnologia. Cabe à escola e aos educadores estabelecerem regras que ajudem os alunos a compreenderem quando e como utilizar os celulares de forma produtiva. <b>Além disso</b>, é essencial investir na formação dos professores para que eles possam integrar essas ferramentas ao ensino de maneira eficiente.</p>
+    <p>O debate sobre celulares na escola não deve se limitar a uma visão dicotômica de “certo ou errado”, <b>mas sim</b> focar em como podemos aproveitar o potencial desses dispositivos sem comprometer a atenção e o desempenho dos estudantes. <b>Por isso</b>, espero que a discussão continue e que possamos encontrar um equilíbrio entre tecnologia e aprendizado.</p>
+    <p>Atenciosamente,<br>Giselle Dias, mãe do Frederico Dias (9º ano)</p>
+  </div>
+  <p style="font-size:12.5px;color:#999;">[Texto elaborado para fins didáticos] · Artigo mencionado: <a href="https://revistaeducacao.com.br/2025/01/28/celulares-na-escola/" target="_blank" rel="noopener">“Celulares na escola”, Revista Educação</a> (leitura opcional).</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>A quem o e-mail está dirigido?</div><textarea id="cj1-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Qual é o tema abordado no artigo de Kelli Angelini?</div><textarea id="cj1-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Qual é o propósito do e-mail de Giselle Dias?</div><textarea id="cj1-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Qual é a opinião de Giselle Dias sobre o tema?</div><textarea id="cj1-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugc',this,'💡 Conferir respostas','🙈 Esconder respostas')">💡 Conferir respostas</button>
+  <div id="sugc" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis (há diferentes maneiras de elaborar a sua resposta):</div>
+  <p><b>1.</b> O e-mail está dirigido à autora do artigo, Kelli Angelini.</p>
+  <p><b>2.</b> Em seu artigo, Kelli Angelini aborda o uso de celulares na escola e a lei que o proíbe.</p>
+  <p><b>3.</b> O propósito de Giselle Dias é comentar o tema e posicionar-se frente a ele, discordando, em parte, da autora.</p>
+  <p><b>4.</b> Na opinião de Giselle Dias, a tecnologia pode ser utilizada a favor da educação, já que facilita o acesso a conteúdos, incentiva o aprendizado autônomo e torna as aulas mais dinâmicas.</p></div>
+</section>
+<section>
+  <div class="sec-label">Os comentários dos seguidores</div>
+  <p style="font-size:14.5px;">Agora, leia os comentários postados por seguidores das redes sociais da Revista Educação.</p>
+  <div style="background:#F2F0E3;border-radius:14px;padding:16px;max-width:560px;font-size:14px;">
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;">Ahahaha… com certeza você não é professora. Se fosse, estaria dando graças a Deus!</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;">Embora seja bem articulado, o texto falha ao mostrar somente um lado da moeda. E a opinião dos alunos, cadê?</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;">É isso mesmo, precisamos reconhecer que até os adultos têm dificuldade de concentração por causa do celular. O que dirá uma criança?!</div>
+  </div>
+  <p style="font-size:12.5px;color:#999;">[Texto elaborado para fins didáticos]</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Com quem eles estão se comunicando desta vez?</div><div style="margin-top:8px;"><select class="inl" id="cj2-1"><option value="">—</option><option value="Com a autora do texto">Com a autora do texto</option><option value="Com os editores da revista">Com os editores da revista</option><option value="Com a autora, os editores e os leitores">Com a autora, os editores e os leitores</option></select></div></div>
+  <button class="check-btn" onclick="checkCom()">✓ Conferir respostas</button>
+  <div id="com-result" class="result-msg"></div>
+  <p style="font-size:14.5px;margin-top:20px;">Consulte o e-mail e os comentários para responder:</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Na sua opinião, que diferença(s) há entre eles quanto à linguagem e à forma de se dirigir aos seus interlocutores?</div><textarea id="cj3-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>A que se deve essa diferença?</div><textarea id="cj3-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugd',this,'💡 Ver sugestão de resposta','🙈 Esconder')">💡 Ver sugestão de resposta</button>
+  <div id="sugd" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Sugestão (há diferentes maneiras de responder):</div>
+  <p><b>1.</b> O e-mail usa linguagem formal e cuidadosa (<i>Prezada…</i>, <i>Atenciosamente</i>, <i>Li com grande interesse</i>) e se dirige a uma pessoa específica. Os comentários são curtos e informais, com risos (<i>Ahahaha</i>), perguntas diretas (<i>cadê?</i>) e exclamações, e se dirigem a um público mais amplo.</p>
+  <p><b>2.</b> A diferença se deve ao gênero textual, ao meio e ao interlocutor: o e-mail é uma carta de leitora, mais formal e argumentativa; os comentários são mensagens rápidas em redes sociais, onde a relação é mais informal e a resposta é imediata.</p></div>
+</section>
+<section>
+  <div class="sec-label">Você reconhece estas conjunções?</div>
+  <p style="font-size:14.5px;">Volte ao e-mail e aos comentários e localize as expressões abaixo. Depois, tente dar um sinônimo a cada uma:</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>mas sim</b></div><input type="text" id="cj4-1" placeholder="Sinônimo…" style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>além disso</b></div><input type="text" id="cj4-2" placeholder="Sinônimo…" style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>por isso</b></div><input type="text" id="cj4-3" placeholder="Sinônimo…" style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>se</b></div><input type="text" id="cj4-4" placeholder="Sinônimo…" style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>no entanto</b></div><input type="text" id="cj4-5" placeholder="Sinônimo…" style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>tanto… quanto…</b></div><input type="text" id="cj4-6" placeholder="Sinônimo…" style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><b>embora</b></div><input type="text" id="cj4-7" placeholder="Sinônimo…" style="width:100%;"></div>
+  <button class="check-btn" onclick="toggleBox('sugs2',this,'💡 Ver sugestões de sinônimos','🙈 Esconder')">💡 Ver sugestões de sinônimos</button>
+  <div id="sugs2" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Algumas possibilidades (compare com as dos seus colegas):</div>
+  <p><b>mas sim</b> ≈ e sim, pelo contrário · <b>além disso</b> ≈ ademais, também · <b>por isso</b> ≈ portanto, por essa razão, então · <b>se</b> ≈ caso · <b>no entanto</b> ≈ porém, contudo, todavia · <b>tanto… quanto…</b> ≈ não só… mas também…, e… e… · <b>embora</b> ≈ ainda que, mesmo que, apesar de que</p></div>
+</section>
+<section>
+  <div class="sec-label">Conjunções e modo verbal</div>
+  <div class="grammar-box">Ao longo dos diferentes níveis do português, você conheceu e praticou o uso de conjunções. Elas aparecem na fala e na escrita, mas podem variar conforme o grau de formalidade. Além de conectar informações, <b>algumas conjunções determinam o modo do verbo</b> que as acompanha:<br><br>
+  <b>Indicativo (em geral):</b> <i>e, nem, mas, ou, porque, já que, por isso, como…</i><br>
+  <b>Subjuntivo:</b> <i>para que, embora, por mais que, nem que, se, caso, antes que, até que…</i></div>
+  <p style="font-size:14.5px;"><b>Observe:</b> em que modo está o verbo que acompanha a conjunção destacada?</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Ele eliminou o comentário dela, <b>embora</b> estivesse de acordo com a maioria.</div><div style="margin-top:8px;"><select class="inl" id="cj5-1"><option value="">—</option><option value="Indicativo">Indicativo</option><option value="Subjuntivo">Subjuntivo</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>Nem que</b> discutamos, vamos chegar a alguma conclusão. Essa é uma questão muito complexa.</div><div style="margin-top:8px;"><select class="inl" id="cj5-2"><option value="">—</option><option value="Indicativo">Indicativo</option><option value="Subjuntivo">Subjuntivo</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Concordo com seus argumentos, <b>mas</b> não com o modo como os expõe.</div><div style="margin-top:8px;"><select class="inl" id="cj5-3"><option value="">—</option><option value="Indicativo">Indicativo</option><option value="Subjuntivo">Subjuntivo</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Vou escrever um novo texto sobre isso <b>porque</b> sinto que o tema ainda não se esgotou.</div><div style="margin-top:8px;"><select class="inl" id="cj5-4"><option value="">—</option><option value="Indicativo">Indicativo</option><option value="Subjuntivo">Subjuntivo</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Os artigos científicos referentes ao último congresso serão publicados em breve. <b>Se</b> saírem, eu te aviso.</div><div style="margin-top:8px;"><select class="inl" id="cj5-5"><option value="">—</option><option value="Indicativo">Indicativo</option><option value="Subjuntivo">Subjuntivo</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Não concordo completamente com o autor, mas, <b>se</b> vocês preferirem, podemos conversar depois sobre esse artigo.</div><div style="margin-top:8px;"><select class="inl" id="cj5-6"><option value="">—</option><option value="Indicativo">Indicativo</option><option value="Subjuntivo">Subjuntivo</option></select></div></div>
+  <button class="check-btn" onclick="checkModo()">✓ Conferir respostas</button>
+  <div id="modo-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Vamos praticar?</div>
+  <p style="font-size:13.5px;color:#888;">Considere a conjunção destacada e complete as frases conjugando corretamente o verbo entre parênteses. O tempo verbal pode variar.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Juliana dormiu cedo <b>e</b> <input type="text" id="cj6-1" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (acordar) descansada no dia seguinte.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>Embora</b> <input type="text" id="cj6-2" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (estar) atrasados, vamos parar tudo e almoçar tranquilamente.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>O autor publicou seu último livro, <b>mas</b> não <input type="text" id="cj6-3" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (obter) o reconhecimento esperado.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>Caso</b> vocês <input type="text" id="cj6-4" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (querer), poderíamos elaborar uma resposta conjunta.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Vocês podem ter problemas com a polícia <b>porque</b> <input type="text" id="cj6-5" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (estar) agindo de maneira irresponsável.</div></div>
+  <button class="check-btn" onclick="checkGap()">✓ Conferir respostas</button>
+  <div id="gap-result" class="result-msg"></div>
+  <p style="font-size:13.5px;color:#888;margin-top:22px;">Mais uma: escolha a conjunção adequada.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Vou escrever um comentário, <select class="inl" id="cj7-1"><option value="">—</option><option value="porque">porque</option><option value="embora">embora</option><option value="para que">para que</option><option value="se">se</option></select> acho o tema importante.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Vou escrever um comentário, <select class="inl" id="cj7-2"><option value="">—</option><option value="porque">porque</option><option value="embora">embora</option><option value="para que">para que</option><option value="se">se</option></select> o tema seja difícil.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Escrevi o comentário <select class="inl" id="cj7-3"><option value="">—</option><option value="porque">porque</option><option value="embora">embora</option><option value="para que">para que</option><option value="se">se</option></select> os editores o leiam.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><select class="inl" id="cj7-4"><option value="">—</option><option value="Porque">Porque</option><option value="Embora">Embora</option><option value="Para que">Para que</option><option value="Se">Se</option></select> você quiser comentar, escreva de forma clara e sucinta.</div></div>
+  <button class="check-btn" onclick="checkEsc()">✓ Conferir respostas</button>
+  <div id="esc-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Para terminar…</div>
+  <div class="pcard" style="max-width:420px;margin:0 auto 14px;"><img src="https://images.pexels.com/photos/32900867/pexels-photo-32900867.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pessoa navegando em redes sociais no celular" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">E se você comentasse um texto? <span class="gl">(What if you commented on a text?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div class="grammar-box">Pense em um dos últimos textos que você leu e na possibilidade de comentá-lo em uma rede social. Selecione o texto e a informação exata sobre a qual deseja posicionar-se. Tente ser claro e sucinto ao apresentar o seu comentário. <b>As conjunções podem te ajudar!</b></div>
+  <div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui o seu comentário.</div><textarea id="cj8-1" rows="8" style="width:100%;min-height:200px;" placeholder="Li o texto… Concordo com… embora… Além disso…" oninput="wc('cj8-1','cj8-wc');recCheck()"></textarea><div id="cj8-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="cj8-chk" class="expr-list"></div></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Para ler e comentar é só começar!” (BPHUB). Textos do e-mail e dos comentários elaborados para fins didáticos. Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+function renderResult(id,ok,total,html){var res=document.getElementById(id),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+total+' corretas!':ok+' de '+total+' corretas — modelo:')+'</div>'+html;res.style.display='block';}
+function runSet(prefix,items,mode,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(prefix+(i+1)),raw=el.value,v=mode==='sel'?raw:norm(raw),filled=raw.trim().length>0,ok=filled&&a.keys.some(function(k){return v===k;});
+    el.classList.toggle('correct',ok);el.classList.toggle('wrong',filled&&!ok);
+    if(ok)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  renderResult(rid,ok_n,items.length,html);
+}
+function checkCom(){runSet('cj2-',[{keys:['Com a autora, os editores e os leitores'],show:'Os comentários se dirigem à <b>autora, aos editores e aos outros leitores</b> (um responde ao outro, outro cobra a opinião dos alunos, outro concorda com a discussão).'}],'sel','com-result');}
+var MD=[
+ {keys:['Subjuntivo'],show:'<b>embora</b> estivesse → subjuntivo'},
+ {keys:['Subjuntivo'],show:'<b>nem que</b> discutamos → subjuntivo'},
+ {keys:['Indicativo'],show:'<b>mas</b> (concordo) → indicativo'},
+ {keys:['Indicativo'],show:'<b>porque</b> sinto → indicativo'},
+ {keys:['Subjuntivo'],show:'<b>se</b> saírem → subjuntivo'},
+ {keys:['Subjuntivo'],show:'<b>se</b> vocês preferirem → subjuntivo'}];
+function checkModo(){runSet('cj5-',MD,'sel','modo-result');}
+var GP=[
+ {keys:['acordou'],show:'e <b>acordou</b> (indicativo)'},
+ {keys:['estejamos'],show:'Embora <b>estejamos</b> (subjuntivo)'},
+ {keys:['obteve'],show:'mas não <b>obteve</b> (indicativo)'},
+ {keys:['quisessem','queiram'],show:'Caso vocês <b>quisessem</b> (ou <b>queiram</b>) (subjuntivo)'},
+ {keys:['estao'],show:'porque <b>estão</b> agindo (indicativo)'}];
+function checkGap(){runSet('cj6-',GP,'txt','gap-result');}
+var ES=[
+ {keys:['porque'],show:'…<b>porque</b> acho (indicativo)'},
+ {keys:['embora'],show:'…<b>embora</b> o tema seja difícil (subjuntivo)'},
+ {keys:['para que'],show:'…<b>para que</b> os editores o leiam (subjuntivo)'},
+ {keys:['Se'],show:'<b>Se</b> você quiser… (futuro do subjuntivo)'}];
+function checkEsc(){runSet('cj7-',ES,'sel','esc-result');}
+function recCheck(){
+  var t=' '+norm(document.getElementById('cj8-1').value)+' ';
+  var n=(t.match(/ (mas|mas sim|porque|embora|para que|se|caso|alem disso|no entanto|por isso|porem|contudo|ainda que|mesmo que|por mais que|nem que|ja que|tanto)(?= )/g)||[]).length;
+  document.getElementById('cj8-chk').innerHTML='<span class="'+(n>=3?'on':'')+'">'+(n>=3?'✓ ':'○ ')+'conjunções usadas (mas, embora, além disso, se…): '+n+' / 3</span>';
+}
+recCheck();
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['cj0-1', 'cj0-2', 'cj0-3', 'cj0-4', 'cj1-1', 'cj1-2', 'cj1-3', 'cj1-4', 'cj2-1', 'cj3-1', 'cj3-2', 'cj4-1', 'cj4-2', 'cj4-3', 'cj4-4', 'cj4-5', 'cj4-6', 'cj4-7', 'cj5-1', 'cj5-2', 'cj5-3', 'cj5-4', 'cj5-5', 'cj5-6', 'cj6-1', 'cj6-2', 'cj6-3', 'cj6-4', 'cj6-5', 'cj7-1', 'cj7-2', 'cj7-3', 'cj7-4', 'cj8-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
