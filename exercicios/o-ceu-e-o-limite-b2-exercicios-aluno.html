@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O céu é o limite! — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">O céu é o limite! <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">subjuntivo e vocabulário de viagens</em></h1>
+  <div class="hero-sub">Sequência de reciclagem: os tempos do subjuntivo em orações subordinadas, a partir de um reel de uma viajante profissional, e a produção de um vídeo curto ou de um post com legenda.</div>
+  <div class="hero-tags"><span class="hero-tag">Tempos do subjuntivo</span><span class="hero-tag">Viagens</span><span class="hero-tag">Produção oral</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/29152348/pexels-photo-29152348.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Praia caribenha com água cristalina e céu azul" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Para onde você viajaria agora? <span class="gl">(Where would you travel to right now?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Por que retomar o subjuntivo?</div>
+  <div class="grammar-box" style="line-height:1.9;">
+    <b>1.</b> Em português, só é possível expressar certas coisas com a ajuda dos tempos do subjuntivo.<br>
+    <b>2.</b> No processo de aprendizagem do português, ele marca o início do uso de estruturas mais polidas e complexas.</div>
+</section>
+<section>
+  <div class="sec-label">Bora começar!</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Para você, o quão importante é viajar? Por quê?</div><textarea id="cl0-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Para você, com que frequência é preciso viajar? Por quê?</div><textarea id="cl0-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Quando você está em viagem, que tipo de atividades prefere fazer?</div><textarea id="cl0-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Quem ou o que te inspira a viajar e conhecer um destino específico?</div><textarea id="cl0-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Conte aos seus colegas sobre a viagem mais legal que você já fez e o que te levou a escolher esse lugar.</div><textarea id="cl0-5" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Agora, conte aos seus colegas sobre seus próximos planos de viagem: quando, onde, por que e com quem?</div><textarea id="cl0-6" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Uma viajante profissional</div>
+  <p style="font-size:14.5px;">Você vai assistir duas vezes a um reel de uma viajante profissional. Com base nele, responda às questões abaixo.</p>
+  <div style="max-width:420px;margin:12px auto;"><iframe src="https://www.instagram.com/reel/DI4spiwSbeU/embed" title="Reel sobre a ilha de Providência, na Colômbia" width="100%" height="560" frameborder="0" scrolling="no" allowtransparency="true" allow="encrypted-media" style="border:1px solid #E8E4DE;border-radius:12px;background:white;"></iframe></div>
+  <p style="font-size:13.5px;text-align:center;">Se o vídeo não aparecer, <a href="https://www.instagram.com/reel/DI4spiwSbeU/" target="_blank" rel="noopener">abra o reel no Instagram</a>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O que aconteceu pela primeira vez com a viajante enquanto ela esteve na ilha? Você gostaria de ter esse tipo de experiência?</div><textarea id="cl1-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Como você descreveria a ilha de Providência, na Colômbia? O que ela tem de especial?</div><textarea id="cl1-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugc',this,'💡 Conferir respostas','🙈 Esconder respostas')">💡 Conferir respostas</button>
+  <div id="sugc" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis:</div>
+  <p><b>1.</b> Ela nadou com um tubarão, arraias e tartarugas marinhas pela primeira vez. <i>(Opinião pessoal sobre a segunda pergunta.)</i></p>
+  <p><b>2.</b> Providência é uma ilha bem pequena e ainda desconhecida, bem próxima a San Andrés, na Colômbia. Suas praias são quase desertas, a água do mar é cristalina e bem quentinha.</p></div>
+  <p style="font-size:14.5px;margin-top:22px;"><b>Com base na sua experiência em viagens e no vídeo que acabamos de ver, complete as frases abaixo:</b></p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>Talvez um lugar mais tranquilo…</b></div><textarea id="cl2-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>Se eu pudesse…</b></div><textarea id="cl2-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>Eu não acredito que uma ilha tão pequena…</b></div><textarea id="cl2-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>Pode ser que San Andrés…</b></div><textarea id="cl2-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>Se você estiver se preparando para ir a San Andrés…</b></div><textarea id="cl2-5" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Você reparou?</div>
+  <p style="font-size:14.5px;">Observe o que alguns viajantes profissionais falam sobre as viagens que fazem.</p>
+  <div style="background:#F2F0E3;border-radius:14px;padding:16px;max-width:700px;font-size:14.5px;line-height:1.7;">
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;">“Se eu <b>soubesse</b> tudo o que uma agência de luxo poderia oferecer, eu já teria fechado muitos pacotes com eles.”</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;">“Quando você <b>quiser</b> fugir da mesmice e viver uma experiência verdadeiramente oriental, venha para o Japão.”</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;">“Não <b>pensem</b>! Só <b>venham</b>!”</div>
+  </div>
+  <div class="grammar-box" style="margin-top:14px;"><b>Algumas expressões pedem o uso do subjuntivo</b>, entre elas: <b>talvez… pode ser que… se… quando…</b> Mas isso não é tudo!<br><br>
+  Os tempos do subjuntivo aparecem em orações chamadas <b>subordinadas</b>, ou seja, conectadas a outras, com as quais estabelecem uma relação de dependência.</div>
+  <p style="font-size:14.5px;margin-top:22px;"><b>Relacione as colunas:</b> escolha, para cada oração, o número do trecho que a antecede.</p>
+  <div style="background:white;border:1.5px solid #EDEDE2;border-radius:12px;padding:12px 16px;max-width:520px;font-size:14.5px;line-height:1.8;margin-bottom:12px;">
+    <b>1.</b> Quero viajar nas próximas férias<br><b>2.</b> Tomara<br><b>3.</b> Foi uma grande surpresa<br><b>4.</b> Vamos sair cedo<br><b>5.</b> É importante<br><b>6.</b> Thalita prefere</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><select class="inl" id="cl3-1"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> que ela soubesse tanto sobre a história local.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><select class="inl" id="cl3-2"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> que o hotel fique bem pertinho da praia.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><select class="inl" id="cl3-3"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> que você tenha todos os seus documentos em mãos.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><select class="inl" id="cl3-4"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> embora eu não tenha decidido o destino ainda.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><select class="inl" id="cl3-5"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> que não chova na estrada.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><select class="inl" id="cl3-6"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> para que a gente chegue antes do pôr do sol.</div></div>
+  <button class="check-btn" onclick="checkMt()">✓ Conferir respostas</button>
+  <div id="mt-result" class="result-msg"></div>
+  <p style="font-size:12.5px;color:#999;">Podem haver outras combinações possíveis; aqui aceitamos as que fazem sentido.</p>
+  <div class="grammar-box" style="margin-top:14px;"><b>Observe:</b><br>
+  Thalita prefere <u>que o hotel fique bem pertinho da praia</u>.<br><span class="gl" style="font-style:normal;">oração principal: “Thalita prefere” · oração subordinada: “que o hotel fique bem pertinho da praia”</span><br><br>
+  Foi uma grande surpresa <u>que ela soubesse tanto sobre a história local</u>.<br><span class="gl" style="font-style:normal;">oração principal: “Foi uma grande surpresa” · oração subordinada: “que ela soubesse tanto sobre a história local”</span><br><br>
+  Afinal, a oração subordinada deve estar conectada a uma oração anterior para que tenha sentido.</div>
+</section>
+<section>
+  <div class="sec-label">Um pouco de prática?!</div><div class="pcard" style="max-width:420px;margin:12px auto 14px;"><img src="https://images.pexels.com/photos/3932864/pexels-photo-3932864.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Viajante fotografando a paisagem da costa com o celular" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Você será um(a) viajante profissional! <span class="gl">(You will be a professional traveler!)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div class="grammar-box">Você será um(a) <b>viajante profissional e criador(a) de conteúdo turístico</b>. Sua missão é divulgar um destino incrível no Instagram, como uma recomendação para seus seguidores.<br><br>
+  <b>Produto final:</b> um vídeo curto (reel) ou um post com legenda apresentando esse lugar — real ou fictício — de forma criativa.<br><br>
+  Lembre-se de, assim como no vídeo, <b>apresentar o lugar</b> e, em seguida, <b>destacar as suas impressões e experiências</b> ali. <b>O subjuntivo vai te ajudar!</b></div>
+  <div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui a legenda do seu post (ou o roteiro do seu reel).</div><textarea id="cl4-1" rows="8" style="width:100%;min-height:200px;" placeholder="Se você estiver procurando um lugar tranquilo… Talvez… Pode ser que…" oninput="wc('cl4-1','cl4-wc')"></textarea><div id="cl4-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “O céu é o limite!” (BPHUB) e em um reel de viajante profissional no Instagram. Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+function checkMt(){
+  var items=[['3','6'],['6','2','5','1'],['5','2','1','6'],['1'],['2','5','1','6'],['4']],model=['3','6','5','1','2','4'],ok=0,html='';
+  items.forEach(function(k,i){var el=document.getElementById('cl3-'+(i+1)),v=el.value,filled=v!=='',good=filled&&k.indexOf(v)>=0;
+    el.classList.toggle('correct',good);el.classList.toggle('wrong',filled&&!good);if(good)ok++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(good?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' modelo: <b>'+model[i]+'</b></div>';});
+  var res=document.getElementById('mt-result'),all=ok===6;res.className='result-msg '+(all?'good':'try-again');
+  res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as 6 corretas!':ok+' de 6 corretas — modelo:')+'</div>'+html;res.style.display='block';}
+</script>
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['cl0-1', 'cl0-2', 'cl0-3', 'cl0-4', 'cl0-5', 'cl0-6', 'cl1-1', 'cl1-2', 'cl2-1', 'cl2-2', 'cl2-3', 'cl2-4', 'cl2-5', 'cl3-1', 'cl3-2', 'cl3-3', 'cl3-4', 'cl3-5', 'cl3-6', 'cl4-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
