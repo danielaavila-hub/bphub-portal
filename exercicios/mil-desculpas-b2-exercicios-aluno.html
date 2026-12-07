@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mil desculpas! — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">Mil desculpas! <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">o erro, o perdão e o subjuntivo composto</em></h1>
+  <div class="hero-sub">Reflexão sobre o erro e o pedido de desculpas, expressões para se desculpar e os tempos compostos do subjuntivo.</div>
+  <div class="hero-tags"><span class="hero-tag">Erro e perdão</span><span class="hero-tag">Pedir desculpas</span><span class="hero-tag">Pretérito perfeito composto do subjuntivo</span><span class="hero-tag">Mais-que-perfeito composto do subjuntivo</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/8112172/pexels-photo-8112172.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Duas pessoas apertando as mãos" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Todo erro merece ser perdoado? <span class="gl">(Does every mistake deserve forgiveness?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Para começar, reflita com um(a) colega</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O que significa a palavra “erro”?</div><textarea id="md0-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Na sua opinião, todo erro merece ser perdoado?</div><textarea id="md0-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Se não, que espécie de erro não mereceria perdão?</div><textarea id="md0-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Você já cometeu um erro que considera grave? Você tentou repará-lo? De que maneira?</div><textarea id="md0-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <p style="font-size:14.5px;margin-top:14px;">Agora, selecione, entre as palavras abaixo, aquelas que, na sua opinião, se associam ao termo <b>“erro”</b>:</p>
+  <div class="pcards" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));"><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;"><b>engano</b></div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;"><b>culpa</b></div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;"><b>confusão</b></div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;"><b>desatenção</b></div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;"><b>gafe</b></div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;"><b>problema</b></div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;"><b>perfeição</b></div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;"><b>parte da vida</b></div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;"><b>outro?</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Quais palavras você escolheu e por quê?</div><textarea id="md1-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>No seu país, quando as pessoas cometem um erro, como elas costumam reagir?</div><textarea id="md1-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>E as pessoas afetadas pelo erro de alguém, como tendem a reagir?</div><textarea id="md1-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Antes do vídeo: formule hipóteses</div>
+  <p style="font-size:14.5px;">Você vai assistir a um vídeo do grupo Porta dos Fundos. Antes disso, pense na situação representada: após uma humilhação pública ocorrida no ambiente corporativo, um funcionário é convocado por seu chefe para um encontro em um local remoto… O que justificaria tal “convite”? Formule algumas hipóteses de acordo com os exemplos a seguir.</p>
+  <div class="grammar-box" style="line-height:1.9;">
+    <b>Talvez ele tenha enviado</b> o funcionário a esse lugar para deixá-lo lá e não voltar a vê-lo nunca mais.<br>
+    <b>Pode ser que</b> o chefe <b>tenha feito</b> isso com segundas intenções… Seria um “serial killer”?<br>
+    <b>Eu espero que</b> as intenções dele <b>tenham sido</b> boas, porque ele parecia ser um bom líder.<br>
+    Não sei… mas <b>acredito que ele tenha se esforçado</b> para retomar a relação com seu funcionário.</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Para você, qual seria a justificativa para tal convite?</div><textarea id="md2-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Vídeo: “Me desculpe”</div>
+  <p style="font-size:14.5px;">Agora, sim! Assista duas vezes ao vídeo do Porta dos Fundos. Com base nele, responda:</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/cl4wgxccR1I" title="ME DESCULPE — Porta dos Fundos" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Me desculpe”, canal Porta dos Fundos, YouTube.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Em que lugar ocorre a primeira cena do episódio “Me desculpe”? Na sua opinião, a que se deve a escolha desse lugar?</div><textarea id="md3-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Por que razão o chefe pediu desculpas ao seu funcionário? Como o funcionário reagiu ao pedido do chefe?</div><textarea id="md3-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Você acredita que o chefe tenha se arrependido do que fez? Justifique.</div><textarea id="md3-3" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugm',this,'💡 Conferir respostas','🙈 Esconder respostas')">💡 Conferir respostas</button>
+  <div id="sugm" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis (há diferentes maneiras de elaborar a sua resposta):</div>
+  <p><b>1.</b> A cena ocorre em uma casa ainda em construção, em um lugar muito distante de onde supostamente moram e trabalham. O chefe escolheu esse lugar para que não o vissem desculpando-se com o funcionário.</p>
+  <p><b>2.</b> Ele se desculpou por ter ofendido e agredido fisicamente o funcionário. O funcionário disse que se sentia agradecido, mas pediu ao chefe que fizesse o pedido de desculpas publicamente.</p>
+  <p><b>3.</b> Resposta pessoal. Por exemplo: o chefe claramente não está arrependido do que fez, porque humilha o funcionário novamente na cena seguinte.</p></div>
+</section>
+<section>
+  <div class="sec-label">Pretérito perfeito composto do subjuntivo</div>
+  <div class="grammar-box">Observe: <b>tenha feito, tenha sido, tenha enviado, tenha se arrependido, tenha se esforçado</b> são exemplos de verbos conjugados no <b>pretérito perfeito composto do subjuntivo</b>.<br><br>
+  Ele é usado nas <b>mesmas condições</b> (com as mesmas expressões e conjunções) que o presente do subjuntivo, mas em relação a um <b>fato já concluído</b>. <span class="gl">(Same triggers as the present subjunctive, but for a completed fact: “have + past participle”.)</span></div>
+  <table class="grammar" style="margin-bottom:16px;">
+    <tr><th>Presente do subjuntivo</th><th>Pretérito perfeito composto do subjuntivo</th></tr>
+    <tr><td>Eu espero que vocês <b>sejam</b> felizes! <span class="gl">(os noivos acabaram de se casar)</span></td><td>Eu espero que vocês <b>tenham sido</b> felizes! <span class="gl">(eles estão se separando)</span></td></tr>
+    <tr><td>Embora ele <b>tente</b>, não consegue subir de peso. <span class="gl">(ele pode estar tentando ainda)</span></td><td>Embora ele <b>tenha tentado</b>, não conseguiu subir de peso. <span class="gl">(ele já deixou de tentar)</span></td></tr>
+    <tr><td>Talvez ele <b>entregue</b> seu relatório hoje mesmo. <span class="gl">(não sabemos se vai acontecer)</span></td><td>Talvez ele <b>tenha entregado</b> seu relatório hoje. <span class="gl">(não sabemos se aconteceu)</span></td></tr>
+  </table>
+  <div class="grammar-box"><b>Sobre a formação:</b> o verbo <b>ter</b> conjugado no presente do subjuntivo + o <b>particípio</b> do verbo (<i>enviado, respondido, permitido, feito</i>).<br>
+  que eu <b>tenha</b> · tu <b>tenhas</b> · você/ele/ela/a gente <b>tenha</b> · nós <b>tenhamos</b> · vocês/eles/elas <b>tenham</b></div>
+  <p style="font-size:13.5px;color:#888;">Agora é a sua vez! Complete com o pretérito perfeito composto do subjuntivo.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Tomara que você (aprender) <input type="text" id="md4-1" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> alguma coisa nova hoje.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Espero que elas (fazer) <input type="text" id="md4-2" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> uma boa viagem!</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Felipe é um excelente atleta, mesmo que não (treinar) <input type="text" id="md4-3" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> nesta semana.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Nós acreditamos que as crianças (sentir-se) <input type="text" id="md4-4" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> especiais naquele dia!</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Catarina espera que nós a (desculpar) <input type="text" id="md4-5" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">.</div></div>
+  <button class="check-btn" onclick="checkPp()">✓ Conferir respostas</button>
+  <div id="pp-result" class="result-msg"></div>
+  <p style="font-size:13.5px;color:#888;margin-top:22px;">Presente ou pretérito perfeito composto do subjuntivo? Escolha a forma adequada.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Eu espero que vocês <select class="inl" id="md5-1"><option value="">—</option><option value="sejam">sejam</option><option value="tenham sido">tenham sido</option></select> felizes! (os noivos acabaram de se casar)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Eu espero que vocês <select class="inl" id="md5-2"><option value="">—</option><option value="sejam">sejam</option><option value="tenham sido">tenham sido</option></select> felizes! (eles estão se separando)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Talvez ele <select class="inl" id="md5-3"><option value="">—</option><option value="entregue">entregue</option><option value="tenha entregado">tenha entregado</option></select> seu relatório hoje mesmo. (não sabemos se vai acontecer)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Talvez ele <select class="inl" id="md5-4"><option value="">—</option><option value="entregue">entregue</option><option value="tenha entregado">tenha entregado</option></select> seu relatório hoje. (não sabemos se aconteceu)</div></div>
+  <button class="check-btn" onclick="checkSb()">✓ Conferir respostas</button>
+  <div id="sb-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">A importância de errar</div>
+  <p style="font-size:14.5px;">Pensemos agora na importância do “erro” e de “errar”. Leia o texto e converse com seus colegas sobre as questões.</p>
+  <div style="background:white;border:1px solid var(--light-gray);border-radius:14px;padding:22px 26px;font-size:14.5px;line-height:1.8;margin-bottom:10px;">
+    <p>Errar é parte inseparável da experiência humana. Embora muitas vezes o erro seja visto como algo negativo, ele carrega consigo um enorme potencial de aprendizado, crescimento e autodescoberta. Ao longo da vida, é possível que <b>tenhamos tentado</b> (e sigamos tentando) acertar sempre, mas é nos tropeços que revelamos a nossa resiliência, criatividade e capacidade de transformação. Se algum dos erros que cometemos no passado <b>não tivesse ocorrido</b>, provavelmente não <b>teríamos desenvolvido</b> a força, a maturidade ou a consciência que hoje possuímos. É justamente nos momentos em que algo foge do planejado que somos convidados a olhar para dentro, rever caminhos, encontrar novas formas de ser e agir, além de reunir coragem para dizer: “Desculpe, eu errei!”</p>
+  </div>
+  <p style="font-size:12.5px;color:#999;">[Texto elaborado para fins didáticos]</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Você concorda que o erro nos faz crescer emocionalmente? Se sim, por que isso acontece?</div><textarea id="md6-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Você poderia mencionar um erro que tenha trazido “a força, a maturidade ou a consciência” que hoje você possui? Você se desculpou ou corrigiu seu erro?</div><textarea id="md6-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Na sua opinião, é preciso coragem para dizer: “Desculpe, eu errei”?</div><textarea id="md6-3" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Como pedir desculpas</div>
+  <p style="font-size:13.5px;color:#888;">Identifique, entre as expressões abaixo, quais servem para <b>pedir desculpas</b> e quais servem para <b>reagir a um pedido de desculpas</b>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><i>Me desculpe</i></div><div style="margin-top:8px;"><select class="inl" id="md7-1"><option value="">—</option><option value="pedir desculpas">pedir desculpas</option><option value="reagir ao pedido">reagir ao pedido</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><i>Foi mal!</i></div><div style="margin-top:8px;"><select class="inl" id="md7-2"><option value="">—</option><option value="pedir desculpas">pedir desculpas</option><option value="reagir ao pedido">reagir ao pedido</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><i>Peço desculpas.</i></div><div style="margin-top:8px;"><select class="inl" id="md7-3"><option value="">—</option><option value="pedir desculpas">pedir desculpas</option><option value="reagir ao pedido">reagir ao pedido</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><i>Desculpa qualquer coisa!</i></div><div style="margin-top:8px;"><select class="inl" id="md7-4"><option value="">—</option><option value="pedir desculpas">pedir desculpas</option><option value="reagir ao pedido">reagir ao pedido</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><i>Perdão!</i></div><div style="margin-top:8px;"><select class="inl" id="md7-5"><option value="">—</option><option value="pedir desculpas">pedir desculpas</option><option value="reagir ao pedido">reagir ao pedido</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><i>Sinto muito!</i></div><div style="margin-top:8px;"><select class="inl" id="md7-6"><option value="">—</option><option value="pedir desculpas">pedir desculpas</option><option value="reagir ao pedido">reagir ao pedido</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><i>Tudo bem?</i></div><div style="margin-top:8px;"><select class="inl" id="md7-7"><option value="">—</option><option value="pedir desculpas">pedir desculpas</option><option value="reagir ao pedido">reagir ao pedido</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span><i>Está desculpado!</i></div><div style="margin-top:8px;"><select class="inl" id="md7-8"><option value="">—</option><option value="pedir desculpas">pedir desculpas</option><option value="reagir ao pedido">reagir ao pedido</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">9.</span><i>Eu que agradeço!</i></div><div style="margin-top:8px;"><select class="inl" id="md7-9"><option value="">—</option><option value="pedir desculpas">pedir desculpas</option><option value="reagir ao pedido">reagir ao pedido</option></select></div></div>
+  <button class="check-btn" onclick="checkEx()">✓ Conferir respostas</button>
+  <div id="ex-result" class="result-msg"></div>
+  <p style="font-size:13.5px;color:#888;margin-top:22px;">Entre as expressões para pedir desculpas, qual é o registro de cada uma?</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><i>Foi mal!</i></div><div style="margin-top:8px;"><select class="inl" id="md8-1"><option value="">—</option><option value="informal">informal</option><option value="neutro">neutro</option><option value="formal">formal</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><i>Peço desculpas.</i></div><div style="margin-top:8px;"><select class="inl" id="md8-2"><option value="">—</option><option value="informal">informal</option><option value="neutro">neutro</option><option value="formal">formal</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><i>Desculpa qualquer coisa!</i></div><div style="margin-top:8px;"><select class="inl" id="md8-3"><option value="">—</option><option value="informal">informal</option><option value="neutro">neutro</option><option value="formal">formal</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><i>Me desculpe</i></div><div style="margin-top:8px;"><select class="inl" id="md8-4"><option value="">—</option><option value="informal">informal</option><option value="neutro">neutro</option><option value="formal">formal</option></select></div></div>
+  <button class="check-btn" onclick="checkRg()">✓ Conferir respostas</button>
+  <div id="rg-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Pretérito mais-que-perfeito composto do subjuntivo</div>
+  <div class="grammar-box">Repare na frase do texto: “Se algum dos erros que cometemos no passado <b>não tivesse ocorrido</b>, provavelmente não <b>teríamos desenvolvido</b> a força, a maturidade ou a consciência que hoje possuímos.” Na sua opinião, os erros aconteceram ou não?</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Os erros do texto…</div><div style="margin-top:8px;"><select class="inl" id="md10-1"><option value="">—</option><option value="aconteceram">aconteceram</option><option value="não aconteceram">não aconteceram</option></select></div></div>
+  <button class="check-btn" onclick="checkAc()">✓ Conferir respostas</button>
+  <div id="ac-result" class="result-msg"></div>
+  <div class="grammar-box" style="margin-top:14px;">O <b>pretérito mais-que-perfeito composto do subjuntivo</b> é usado quando tratamos de fatos que, por alguma razão ou condição, <b>não se realizaram no passado</b>. <span class="gl">(Counterfactual past: “if … had …”.)</span><br><br>
+  <b>1)</b> Se Joel <b>tivesse tido</b> coragem, teria pedido desculpas.<br>
+  <b>2)</b> Por mais que os alunos <b>tivessem tentado</b>, não teriam se adaptado ao novo professor.<br>
+  <b>3)</b> Eu não gostaria que o público <b>tivesse visto</b> o que aconteceu nos bastidores.<br><br>
+  <b>Sobre a formação:</b> o verbo <b>ter</b> conjugado no imperfeito do subjuntivo + o <b>particípio</b> (<i>tentado, pedido, ocorrido, dito</i>).<br>
+  se eu <b>tivesse</b> · tu <b>tivesses</b> · você/ele/ela/a gente <b>tivesse</b> · nós <b>tivéssemos</b> · vocês/eles/elas <b>tivessem</b></div>
+  <p style="font-size:13.5px;color:#888;">Agora é com você! Complete com o pretérito mais-que-perfeito composto do subjuntivo.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Se você não (ter) <input type="text" id="md9-1" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> preguiça durante a tarde, teria conseguido entregar o seu trabalho.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Se todos nós já (comprar) <input type="text" id="md9-2" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> os presentes, poderíamos fazer nosso “amigo secreto” hoje mesmo.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Se Marcelo (fazer) <input type="text" id="md9-3" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> uma lista, não teria esquecido de comprar os ovos.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Se as crianças (vir) <input type="text" id="md9-4" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">, estariam correndo por aqui agora.</div></div>
+  <button class="check-btn" onclick="checkMq()">✓ Conferir respostas</button>
+  <div id="mq-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Hora de dar a volta por cima!</div>
+  <div class="pcard" style="max-width:420px;margin:0 auto 14px;"><img src="https://images.pexels.com/photos/30769221/pexels-photo-30769221.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pessoa no topo de uma montanha ao nascer do sol" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">dar a volta por cima <span class="gl">(to bounce back)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div class="grammar-box">A expressão <b>dar a volta por cima</b> significa superar uma situação “negativa” e sair fortalecido dela; se reerguer depois de uma queda, seja pessoal, profissional ou emocionalmente.</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Você acha que isso é possível? Conhece algum caso real ou fictício de superação decorrente de um erro, falha, acidente…? Fale um pouco sobre ele.</div><textarea id="md11-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>E se o personagem dessa história fosse você? Pense em 3 “erros” cometidos por você ou com você, mas que te permitiram dar a volta por cima.</div><textarea id="md11-2" rows="4" style="width:100%;" placeholder="1… 2… 3…"></textarea></div>
+  <div class="grammar-box">Para compartilhar com seus colegas, você pode dizer:<br>
+  <i>Se minha ex-namorada não tivesse terminado comigo há 8 anos, eu não teria conhecido o amor da vida alguns meses depois.</i><br>
+  Ou ainda: <i>Por mais que tenha sido difícil tomar essa decisão, eu sei que foi o melhor a fazer naquela época.</i></div>
+  <div class="q"><div class="q-text"><span class="q-num">3.</span>Escreva aqui os seus 3 momentos de superação, usando os dois tempos compostos do subjuntivo.</div><textarea id="md11-3" rows="10" style="width:100%;min-height:240px;" placeholder="Se eu não tivesse… Por mais que tenha sido difícil…" oninput="wc('md11-3','md11-wc');recCheck()"></textarea><div id="md11-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="md11-chk" class="expr-list"></div></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Mil desculpas!” (BPHUB) e no vídeo “Me desculpe”, do canal Porta dos Fundos (YouTube). Texto sobre o erro elaborado para fins didáticos. Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:…]/g,'').replace(/\s+/g,' ').trim();}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+function renderResult(id,ok,total,html){var res=document.getElementById(id),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+total+' corretas!':ok+' de '+total+' corretas — modelo:')+'</div>'+html;res.style.display='block';}
+function runSet(prefix,items,mode,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(prefix+(i+1)),raw=el.value,v=mode==='sel'?raw:norm(raw),filled=raw.trim().length>0,ok=filled&&a.keys.some(function(k){return v===k;});
+    el.classList.toggle('correct',ok);el.classList.toggle('wrong',filled&&!ok);
+    if(ok)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  renderResult(rid,ok_n,items.length,html);
+}
+var PP=[
+ {keys:['tenha aprendido'],show:'Tomara que você <b>tenha aprendido</b> alguma coisa nova hoje.'},
+ {keys:['tenham feito'],show:'Espero que elas <b>tenham feito</b> uma boa viagem!'},
+ {keys:['tenha treinado'],show:'…mesmo que não <b>tenha treinado</b> nesta semana.'},
+ {keys:['tenham se sentido','se tenham sentido'],show:'…que as crianças <b>tenham se sentido</b> especiais naquele dia!'},
+ {keys:['tenhamos desculpado'],show:'Catarina espera que nós a <b>tenhamos desculpado</b>.'}];
+function checkPp(){runSet('md4-',PP,'txt','pp-result');}
+var SB=[
+ {keys:['sejam'],show:'<b>sejam</b> felizes (presente: o futuro dos noivos)'},
+ {keys:['tenham sido'],show:'<b>tenham sido</b> felizes (fato concluído)'},
+ {keys:['entregue'],show:'Talvez ele <b>entregue</b> (ainda não aconteceu)'},
+ {keys:['tenha entregado'],show:'Talvez ele <b>tenha entregado</b> (já devia ter acontecido)'}];
+function checkSb(){runSet('md5-',SB,'sel','sb-result');}
+var EX=[['Me desculpe',1],['Foi mal!',1],['Peço desculpas.',1],['Desculpa qualquer coisa!',1],['Perdão!',1],['Sinto muito!',1],['Tudo bem?',0],['Está desculpado!',0],['Eu que agradeço!',0]].map(function(p){var k=p[1]?'pedir desculpas':'reagir ao pedido';return {keys:[k],show:'<i>'+p[0]+'</i> → <b>'+k+'</b>'};});
+function checkEx(){runSet('md7-',EX,'sel','ex-result');}
+var RG=[{keys:['informal'],show:'<i>Foi mal!</i> → <b>informal</b>'},{keys:['formal'],show:'<i>Peço desculpas.</i> → <b>formal</b>'},{keys:['informal'],show:'<i>Desculpa qualquer coisa!</i> → <b>informal</b>'},{keys:['neutro'],show:'<i>Me desculpe</i> → <b>neutro</b>, serve em muitas situações'}];
+function checkRg(){runSet('md8-',RG,'sel','rg-result');}
+function checkAc(){runSet('md10-',[{keys:['aconteceram'],show:'Os erros <b>aconteceram</b>: o texto imagina o que seria diferente se não tivessem acontecido.'}],'sel','ac-result');}
+var MQ=[
+ {keys:['tivesse tido'],show:'Se você não <b>tivesse tido</b> preguiça…'},
+ {keys:['tivessemos comprado'],show:'Se todos nós já <b>tivéssemos comprado</b> os presentes…'},
+ {keys:['tivesse feito'],show:'Se Marcelo <b>tivesse feito</b> uma lista…'},
+ {keys:['tivessem vindo'],show:'Se as crianças <b>tivessem vindo</b>…'}];
+function checkMq(){runSet('md9-',MQ,'txt','mq-result');}
+function recCheck(){
+  var t=' '+norm(document.getElementById('md11-3').value)+' ';
+  var P='[a-z]+(ado|ido|to|so|cho)(?= )';
+  var a=(t.match(new RegExp(' (tenha|tenhas|tenhamos|tenham) (se )?'+P,'g'))||[]).length;
+  var b=(t.match(new RegExp(' (tivesse|tivesses|tivessemos|tivessem) (se )?'+P,'g'))||[]).length;
+  document.getElementById('md11-chk').innerHTML='<span class="'+(a>=1?'on':'')+'">'+(a>=1?'✓ ':'○ ')+'pret. perfeito composto do subjuntivo (tenha tentado…): '+a+' / 1</span><br><span class="'+(b>=1?'on':'')+'">'+(b>=1?'✓ ':'○ ')+'pret. mais-que-perfeito composto do subjuntivo (tivesse terminado…): '+b+' / 1</span>';
+}
+recCheck();
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['md0-1', 'md0-2', 'md0-3', 'md0-4', 'md1-1', 'md1-2', 'md1-3', 'md2-1', 'md3-1', 'md3-2', 'md3-3', 'md4-1', 'md4-2', 'md4-3', 'md4-4', 'md4-5', 'md5-1', 'md5-2', 'md5-3', 'md5-4', 'md6-1', 'md6-2', 'md6-3', 'md7-1', 'md7-2', 'md7-3', 'md7-4', 'md7-5', 'md7-6', 'md7-7', 'md7-8', 'md7-9', 'md8-1', 'md8-2', 'md8-3', 'md8-4', 'md9-1', 'md9-2', 'md9-3', 'md9-4', 'md10-1', 'md11-1', 'md11-2', 'md11-3'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
