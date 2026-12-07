@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>É vero, é Veríssimo! — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">É vero, é Veríssimo! <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">o trabalho de um escritor</em></h1>
+  <div class="hero-sub">Luis Fernando Veríssimo, uma referência da literatura brasileira, o seu local e a sua rotina de trabalho e a crônica “Outro de elevador”.</div>
+  <div class="hero-tags"><span class="hero-tag">Luis Fernando Veríssimo</span><span class="hero-tag">Crônica</span><span class="hero-tag">O trabalho no cotidiano</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/261510/pexels-photo-261510.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Máquina de escrever sobre uma mesa de madeira, com papel e caneta" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Como é o dia a dia de um escritor? <span class="gl">(What is a writer’s daily life like?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Você conhece Luis Fernando Veríssimo?</div>
+  <p style="font-size:14.5px;">Você já ouviu falar em Luis Fernando Veríssimo? Se sim, compartilhe uma informação sobre ele. Se não, você tem <b>dois minutos</b> para fazer uma busca rápida e descobrir de quem se trata. Bora!</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Compartilhe com os(as) colegas três das informações que você coletou. Será que elas coincidem com as dos(as) colegas?</div><textarea id="lv0-1" rows="3" style="width:100%;" placeholder="Luis Fernando Veríssimo é… Ele nasceu em… Ele já fez…"></textarea></div>
+  <div class="grammar-box">Para ajudar, complete as frases com os(as) colegas:<br>
+  <b>Luis Fernando Veríssimo é…</b> · <b>Ele nasceu em…</b> · <b>Ele é…, mas ele também…</b> · <b>Ele tem…</b> · <b>Ele já fez/participou de…</b> · <b>Ele faleceu em…</b></div>
+  <div class="grammar-box"><b>Confira:</b> Luis Fernando Veríssimo, filho do escritor Érico Verissimo, foi um dos grandes nomes da crônica brasileira, com mais de 80 títulos publicados. Ele morreu em 30 de agosto de 2025, aos 88 anos, em Porto Alegre.</div>
+  <p style="font-size:14.5px;">Podemos dizer que, no Brasil, Luis Fernando Veríssimo é do tipo que <b>“agrada a gregos e troianos”</b>! Mas o que será que isso significa?</p>
+  <div class="grammar-box"><b>“Agradar a gregos e troianos”</b> significa agradar a públicos bem diversos, como: jovens e adultos, homens e mulheres, leitores ávidos e ocasionais…</div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Quando você pensa em um(a) autor(a) do seu país, que nome lhe vem à cabeça? Compartilhe três informações sobre ele(a) com o seu grupo: será que os(as) colegas já o(a) conheciam?</div><textarea id="lv0-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Mas, vem cá…</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Como você imagina o cotidiano de um escritor? O que ele faz? Onde ou a que hora ele “produz”? Haverá uma parte mais fácil ou mais difícil de suas atividades profissionais? Qual seria ela?</div><textarea id="lv1-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">O local de trabalho de Veríssimo</div>
+  <p style="font-size:14.5px;">Em duplas, assista ao vídeo em que Luis Fernando Veríssimo apresenta o seu local de trabalho e responda às questões abaixo.</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/jY7FvVaWyVI" title="Luis Fernando Veríssimo apresenta o seu local de trabalho | Super Libris" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Luis Fernando Veríssimo apresenta o seu local de trabalho | Super Libris”, SescTV, YouTube.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O que você sabe sobre o local de trabalho de LFV? Considere o que você viu e ouviu do autor.</div><textarea id="lv2-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Entre que tipo de produções ele se divide?</div><textarea id="lv2-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Qual é a sua rotina de produção?</div><textarea id="lv2-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Que momentos da produção textual podem ser mais “difíceis” na opinião do autor? Por quê?</div><textarea id="lv2-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Quando e como LFV descobriu a sua vocação com as palavras?</div><textarea id="lv2-5" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugv',this,'💡 Conferir respostas','🙈 Esconder respostas')">💡 Conferir respostas</button>
+  <div id="sugv" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis (há diferentes maneiras de elaborar a sua resposta):</div>
+  <p><b>1.</b> LFV trabalha no que parece ser um escritório pessoal. Ele tem um monitor grande sobre a mesa na qual escreve. Quando deseja desenhar, usa uma mesa diferente.</p>
+  <p><b>2.</b> Ele se divide entre textos e desenhos.</p>
+  <p><b>3.</b> Ele começa a trabalhar pela manhã (9h30 ou 10h), faz uma pausa depois do almoço, quando dá uma “dormidinha”, e só termina no horário do Jornal Nacional.</p>
+  <p><b>4.</b> Para LFV, começar um novo texto ou terminá-lo pode ser mais difícil. Segundo o autor, isso acontece porque, algumas vezes, ele tem dúvidas sobre o gênero ou os recursos que serão utilizados no texto. O final, quando ele precisa “amarrar” o texto, também pode trazer dúvidas.</p>
+  <p><b>5.</b> Aos 30 anos, trabalhando como jornalista, ele descobriu o seu talento com as palavras.</p></div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>No vídeo, Veríssimo toca quatro pontos relacionados com a sua profissão. Quais são eles?</div><textarea id="lv3-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugp',this,'💡 Conferir resposta','🙈 Esconder resposta')">💡 Conferir resposta</button>
+  <div id="sugp" class="result-msg good"><p>São: <b>(1) o local</b> e <b>(2) a rotina de trabalho</b>, além de <b>(3) dificuldades cotidianas</b> e <b>(4) a descoberta do seu talento</b> para a profissão.</p></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Agora, pense um pouquinho sobre você e o seu trabalho, considerando os quatro pontos citados. O que você poderia dizer sobre isso?</div><textarea id="lv3-2" rows="5" style="width:100%;" placeholder="1) O local… 2) A rotina… 3) As dificuldades… 4) O meu talento…"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Uma crônica sobre o trabalho: “Outro de elevador”</div>
+  <div class="pcard" style="max-width:420px;margin:0 auto 14px;"><img src="https://images.pexels.com/photos/7002942/pexels-photo-7002942.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Painel de botões de um elevador antigo" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">sobe, desce, ascende… <span class="gl">(goes up, goes down, ascends…)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <p style="font-size:14.5px;">Veríssimo, em algumas de suas produções, refletiu sobre questões relacionadas ao trabalho. Como exemplo, temos a crônica <b>“Outro de elevador”</b>. Faça uma primeira leitura do texto, <a href="https://questoes.grancursosonline.com.br/questoes-de-concursos/lingua-portuguesa/1711864" target="_blank" rel="noopener"><b>disponível neste link</b></a>, e conte para a gente:</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Há algo ali que chame a sua atenção?</div><textarea id="lv4-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <p style="font-size:14.5px;">Respondam:</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Qual é a profissão do personagem?</div><textarea id="lv5-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Qual é a relação existente entre os termos “ascende”, “eleva-se”, “para cima”, “para o alto”… e qual é a sua importância no texto?</div><textarea id="lv5-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>De que maneira o profissional demonstra apego à sua profissão?</div><textarea id="lv5-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>A que reflexão nos convida o autor?</div><textarea id="lv5-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugc',this,'💡 Conferir respostas','🙈 Esconder respostas')">💡 Conferir respostas</button>
+  <div id="sugc" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Resumo possível:</div>
+  <p>Em “Outro de elevador”, Veríssimo narra a breve história de <b>um ascensorista</b> que, para tornar a sua rotina mais interessante, <b>utiliza expressões criativas equivalentes</b> para fazer referência aos movimentos de um elevador (<i>ascende, eleva-se, para cima, para o alto…</i>). Mesmo diante da monotonia, o personagem <b>valoriza a sua atividade e demonstra apego ao seu trabalho</b>, evidenciando, com humor, <b>questões sobre o valor do emprego e a ameaça do desemprego</b>.</p></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Agora, volte ao texto e retome os mesmos quatro pontos abordados por Veríssimo na entrevista para pensar sobre o personagem principal da crônica e o seu trabalho: (1) o local, (2) a rotina de trabalho, (3) as dificuldades cotidianas e (4) o seu talento para a profissão. E aí, o que você tem a dizer sobre isso?</div><textarea id="lv5-5" rows="4" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Na reta final</div>
+  <div class="grammar-box">Pensemos em outros autores, ilustradores, músicos e artistas em geral que, de alguma maneira, refletiram sobre o trabalho e a prática cotidiana de tantos(as) profissionais, dando o seu toque especial ao tema. No caso de Veríssimo, o <b>humor</b> é um recurso muito presente em suas produções. Que recursos e estratégias poderiam utilizar outros(as) artistas?<br><br>
+  <b>Tarefa:</b> apresente o(a) artista selecionado(a) e, pelo menos, uma das obras em que se faça referência ao trabalho. Pesquise a sua biografia e as demais questões abordadas por ele(a) em sua produção. Apresente-o(a) ao seu grupo.</div>
+  <div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui o roteiro da sua apresentação (artista, obra, biografia e recursos usados para falar do trabalho).</div><textarea id="lv6-1" rows="10" style="width:100%;min-height:240px;" placeholder="O(A) artista que escolhi é… Ele(a) nasceu em… Na obra…, o trabalho aparece…" oninput="wc('lv6-1','lv6-wc')"></textarea><div id="lv6-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “É vero, é Veríssimo!” (BPHUB), no vídeo da série Super Libris (SescTV, YouTube) e na crônica “Outro de elevador”, de Luis Fernando Veríssimo (leitura no link indicado). Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['lv0-1', 'lv0-2', 'lv1-1', 'lv2-1', 'lv2-2', 'lv2-3', 'lv2-4', 'lv2-5', 'lv3-1', 'lv3-2', 'lv4-1', 'lv5-1', 'lv5-2', 'lv5-3', 'lv5-4', 'lv5-5', 'lv6-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
