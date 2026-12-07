@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O presente presente! — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">O presente presente! <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">saúde mental, bem-estar e presente do indicativo</em></h1>
+  <div class="hero-sub">Sequência de reciclagem: o presente do indicativo (regular, irregular, presente contínuo e futuro imediato) aplicado ao tema do bem-estar e da saúde mental.</div>
+  <div class="hero-tags"><span class="hero-tag">Presente do indicativo</span><span class="hero-tag">Bem-estar</span><span class="hero-tag">Mindfulness</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/3059892/pexels-photo-3059892.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mulher meditando ao ar livre em um parque" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Que viva o presente! <span class="gl">(Long live the present!)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Por que retomar o presente?</div>
+  <div class="grammar-box" style="line-height:1.9;">
+    <b>1.</b> É essencial para abordar temas de conhecimento geral, notícias da atualidade, além de rotina e hábitos pessoais.<br>
+    <b>2.</b> Pode nos remeter ao passado (<i>Cabral chega ao Brasil em 1500</i>), mas também ao futuro (<i>Amanhã, eu te ligo</i>).<br>
+    <b>3.</b> Determina padrões de conjugação de outros tempos verbais, como o presente do subjuntivo e o imperativo.<br>
+    <b>4.</b> Participa de estruturas básicas do português, como o futuro imediato (<i>vou sair</i>) e o presente contínuo (<i>estou saindo</i>).</div>
+</section>
+<section>
+  <div class="sec-label">Agora, sim! Vamos começar?</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Dizem que uma das melhores maneiras de preservar a sua saúde mental é viver o presente. Na sua opinião, o que isso significa?</div><textarea id="pp0-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>No seu caso, é preciso fazer algum esforço para viver um dia de cada vez? Quando isso não acontece, como o seu corpo e a sua mente reagem? Como você se sente?</div><textarea id="pp0-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Sabemos que, embora pareça uma tarefa simples, o ritmo de vida das sociedades urbanas atuais nos impõe alguns desafios. Na sua opinião, quais seriam eles?</div><textarea id="pp0-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Na sua opinião, de que maneira podemos cuidar da nossa saúde mental?</div><textarea id="pp0-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Práticas de cuidado com a saúde mental</div>
+  <p style="font-size:14.5px;">A seguir, você encontrará uma lista de práticas associadas ao cuidado da saúde mental. Destaque aquelas que dizem respeito a você e à sua realidade:</p>
+  <div class="pcards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));"><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">buscar qualidade de vida</div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">contar com rede de apoio</div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">praticar autocuidado</div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">fazer uso de medicamentos</div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">sentir (culpa, paz, angústia, alegria, insegurança…)</div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">ter animal de apoio emocional</div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">praticar meditação</div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">fazer atividade física</div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">ter alimentação equilibrada</div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">estar (cansado, estressado, bem, mal, impaciente…)</div><div class="grammar-box" style="margin:0;padding:12px 14px;text-align:center;">estar com (medo, insônia, ansiedade, dor…)</div></div>
+  <div class="grammar-box" style="margin-top:14px;line-height:1.9;"><b>Exemplos:</b><br>
+  Eu <b>busco</b> qualidade de vida e por isso…<br>
+  Eu não <b>faço</b> atividade física, mas <b>estou tentando</b>…<br>
+  Eu <b>sinto</b> culpa quando…<br>
+  Eu e minha namorada <b>praticamos</b> <i>mindfulness</i>.</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Em duplas, comparem as escolhas de cada um formando frases como os exemplos. Tentem ampliá-las oferecendo justificativas e outras informações pessoais.</div><textarea id="pp1-1" rows="4" style="width:100%;" placeholder="Eu… Meu colega…"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Verbos regulares e irregulares</div>
+  <div class="grammar-box">Repare: verbos como <b>fazer</b> (<i>faço</i>) e <b>sentir</b> (<i>sinto</i>) são <b>irregulares</b> no presente do indicativo. Observe os verbos abaixo e separe os regulares dos irregulares nesse tempo verbal.</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>ter</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-1"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>buscar</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-2"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>tentar</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-3"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>poder</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-4"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>querer</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-5"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>evitar</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-6"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><b>praticar</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-7"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span><b>ser</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-8"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">9.</span><b>dormir</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-9"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">10.</span><b>estar</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-10"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">11.</span><b>curtir</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-11"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">12.</span><b>ir</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-12"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">13.</span><b>preferir</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-13"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">14.</span><b>dar</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-14"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">15.</span><b>perceber</b></div><div style="margin-top:8px;"><select class="inl" id="pp2-15"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+  <button class="check-btn" onclick="checkVb()">✓ Conferir respostas</button>
+  <div id="vb-result" class="result-msg"></div>
+  <p style="font-size:13.5px;color:#888;margin-top:22px;">Pratique: use alguns dos verbos irregulares (<i>ter, poder, querer, ser, dormir, estar, ir, preferir, dar</i>) para completar as frases.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Geralmente, eu <input type="text" id="pp3-1" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> cedo, mas nem sempre.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Joana <input type="text" id="pp3-2" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> fanática por saúde e beleza.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Quanto tempo vocês <input type="text" id="pp3-3" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> para atividades de lazer?</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Eu <input type="text" id="pp3-4" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> praticar o autocuidado.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Vocês <input type="text" id="pp3-5" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> informação sobre saúde mental?</div></div>
+  <button class="check-btn" onclick="checkIr()">✓ Conferir respostas</button>
+  <div id="ir-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Vídeo: mindfulness, saúde mental e bem-estar</div>
+  <p style="font-size:14.5px;">Agora, assista ao vídeo “Mindfulness, saúde mental e bem-estar”. Com base nele, responda:</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/7fRoRP5xxlQ" title="Mindfulness, saúde mental e bem-estar | Regina Giannetti" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Mindfulness, saúde mental e bem-estar | Regina Giannetti”, Casa do Saber, YouTube.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Em geral, por que as pessoas buscam o mindfulness?</div><textarea id="pp4-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Com que dificuldades as pessoas podem se deparar durante a prática de mindfulness?</div><textarea id="pp4-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>E, nesse momento, como elas devem reagir?</div><textarea id="pp4-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>O que o mindfulness nos ensina?</div><textarea id="pp4-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Como é possível levar isso para a vida? Cite um exemplo que a entrevistada nos dá.</div><textarea id="pp4-5" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugp',this,'💡 Conferir respostas','🙈 Esconder respostas')">💡 Conferir respostas</button>
+  <div id="sugp" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis (há diferentes maneiras de elaborar a sua resposta):</div>
+  <p><b>1.</b> Normalmente, as pessoas pretendem controlar a ansiedade, o estresse, a falta de foco, os pensamentos…</p>
+  <p><b>2.</b> Uma dificuldade é descobrir que o caos está dentro de cada um de nós: mente divagando, dificuldade de focar a atenção, perceber-se inquieto e impaciente…</p>
+  <p><b>3.</b> Segundo o vídeo, devemos continuar respirando e tentar observar, sem julgar, essas sensações.</p>
+  <p><b>4.</b> O mindfulness nos ensina a lidar com o que somos e com as situações da vida: a impaciência, o desconforto, os pensamentos acelerados, a imperfeição, enfim, a nossa humanidade.</p>
+  <p><b>5.</b> Segundo a entrevistada, podemos reagir, e fazer melhores escolhas, frente a situações da vida com a ajuda do mindfulness. Por exemplo, quando você se percebe rejeitando uma situação e é capaz de reagir de maneira menos impulsiva.</p></div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Você pratica ou já praticou mindfulness? Se sim, conte sobre a sua experiência.</div><textarea id="pp5-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Você acredita no potencial de práticas como essa? Justifique.</div><textarea id="pp5-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Faça uma breve pesquisa e traga uma informação adicional sobre o tema. Depois, compartilhe com os seus colegas.</div><textarea id="pp5-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Com base no vídeo (e na sua experiência, se tiver), complete as frases: <i>Eu (não) acho que o mindfulness… · Talvez as pessoas que… · Mas (não) acredito que o mindfulness… · A mensagem que nos deixa a entrevistada sobre o mindfulness é…</i></div><textarea id="pp5-4" rows="4" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Uma mensagem curta e direta</div>
+  <p style="font-size:14.5px;">Agora, assista duas vezes a uma mensagem do canal <b>Vida Simples</b>. Atenção: é algo bem curto e direto! Depois, complete o texto.</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/TmXSR5rgUSs" title="Que sua sede por conquistas não ofusque o presente" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Que sua sede por conquistas não ofusque o presente”, Vida Simples – Junior Kuyava, YouTube.</p>
+  <div class="grammar-box" style="line-height:2.1;font-style:italic;">Não gasta tanto tempo focando em para onde você <input type="text" id="pp6-1" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> ir a ponto de você esquecer onde você <input type="text" id="pp6-2" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> agora. Sempre <input type="text" id="pp6-3" style="width:110px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> um novo objetivo pra você correr atrás, mas isso que você <input type="text" id="pp6-4" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> nesse momento nunca mais <input type="text" id="pp6-5" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">.</div>
+  <button class="check-btn" onclick="checkTx()">✓ Conferir respostas</button>
+  <div id="tx-result" class="result-msg"></div>
+  <p style="font-size:13.5px;color:#888;margin-top:14px;">Observe como o presente do indicativo ajuda a compor esse texto!</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O que você achou da mensagem do vídeo? Ela faz algum sentido para você?</div><textarea id="pp7-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Em que contexto você diria algo assim para outra pessoa? E quem seria essa pessoa?</div><textarea id="pp7-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Qual é a sua mensagem para quem vive muito preocupado com o futuro?</div><textarea id="pp7-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Presente contínuo e futuro imediato</div>
+  <p style="font-size:14.5px;">Você reparou nas formas <b>vai ter</b>, <b>vai se repetir</b> e <b>está vivendo</b>? Nesses casos, também contamos com o presente do indicativo.</p>
+  <table class="grammar" style="margin-bottom:16px;">
+    <tr><th>Estrutura</th><th>Exemplos</th><th>Referências temporais</th></tr>
+    <tr><td><b>Presente contínuo</b><br>estar (presente) + gerúndio</td><td>Estamos tentando ouvir.<br>Fábio está querendo viajar.<br>O que vocês estão fazendo?</td><td>agora · hoje em dia · atualmente · neste momento · ultimamente</td></tr>
+    <tr><td><b>Futuro imediato</b><br>ir (presente) + infinitivo</td><td>Vou sair mais cedo hoje.<br>Você vai participar do evento?<br>Esta noite, vamos jantar pizza.</td><td>hoje · amanhã · a partir de agora · esta noite/tarde · no mês que vem · em dezembro</td></tr>
+  </table>
+  <p style="font-size:13.5px;color:#888;">Considerando o que você acabou de ver, complete as frases com a estrutura adequada: futuro imediato ou presente contínuo.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Ultimamente, eu não <input type="text" id="pp8-1" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (sentir-se) muito bem.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Nós <input type="text" id="pp8-2" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (prestar) mais atenção aos sinais do nosso corpo e da nossa mente a partir de agora.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Você <input type="text" id="pp8-3" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (tirar) um tempo para curtir um pouco a vida neste fim de semana?</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Tenho um amigo que <input type="text" id="pp8-4" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (ler) um livro de autoajuda, mas não <input type="text" id="pp8-5" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (gostar).</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Atualmente, os diretores <input type="text" id="pp8-6" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (organizar) uma palestra sobre saúde mental na escola.</div></div>
+  <button class="check-btn" onclick="checkCt()">✓ Conferir respostas</button>
+  <div id="ct-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Para terminar… chega mais!</div>
+  <div class="pcard" style="max-width:420px;margin:0 auto 14px;"><img src="https://images.pexels.com/photos/7669546/pexels-photo-7669546.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pessoa gravando um vídeo com o celular em um tripé" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Um vídeo de, no máximo, 30 segundos <span class="gl">(A video of 30 seconds at most)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div class="grammar-box">Agora que exploramos o tema da saúde mental, bem como experiências e estratégias para o bem-estar, é hora de colocar esse conhecimento em prática! Em duplas, elaborem uma <b>breve mensagem gravada (short video)</b> que promova o bem-estar das outras pessoas. Para inspirar a criação, escolham um dos temas das práticas de cuidado ou do vídeo sobre mindfulness.<br><br>
+  <b>Super desafio:</b> o vídeo pode ter, no máximo, <b>30 segundos</b>. Ao final, compartilhem a mensagem com os colegas. <b>O presente vai te ajudar!</b></div>
+  <div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui o roteiro da sua mensagem.</div><textarea id="pp9-1" rows="6" style="width:100%;" placeholder="Respire. Neste momento, você está… Hoje, vou… Cuide de você…" oninput="wc('pp9-1','pp9-wc')"></textarea><div id="pp9-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div></div>
+  <p style="text-align:center;font-family:'Trirong',serif;font-size:20px;margin-top:22px;">Que viva o presente!</p>
+  <p style="font-size:12.5px;color:#999;text-align:center;">Este material é para o estudo da língua e não substitui a orientação de profissionais de saúde. Se você precisar de ajuda, procure um profissional.</p>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “O presente presente!” (BPHUB) e nos vídeos “Mindfulness, saúde mental e bem-estar” (Casa do Saber) e “Que sua sede por conquistas não ofusque o presente” (Vida Simples), YouTube. Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:…]/g,'').replace(/\s+/g,' ').trim();}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+function renderResult(id,ok,total,html){var res=document.getElementById(id),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+total+' corretas!':ok+' de '+total+' corretas — modelo:')+'</div>'+html;res.style.display='block';}
+function runSet(prefix,items,mode,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(prefix+(i+1)),raw=el.value,v=mode==='sel'?raw:norm(raw),filled=raw.trim().length>0,ok=filled&&a.keys.some(function(k){return v===k;});
+    el.classList.toggle('correct',ok);el.classList.toggle('wrong',filled&&!ok);
+    if(ok)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  renderResult(rid,ok_n,items.length,html);
+}
+var VB=[['ter','irregular','tenho'],['buscar','regular','busco'],['tentar','regular','tento'],['poder','irregular','posso'],['querer','irregular','quero'],['evitar','regular','evito'],['praticar','regular','pratico'],['ser','irregular','sou'],['dormir','irregular','durmo'],['estar','irregular','estou'],['curtir','regular','curto'],['ir','irregular','vou'],['preferir','irregular','prefiro'],['dar','irregular','dou'],['perceber','regular','percebo']].map(function(p){return {keys:[p[1]],show:'<b>'+p[0]+'</b> → '+p[1]+' (eu '+p[2]+')'};});
+function checkVb(){runSet('pp2-',VB,'sel','vb-result');}
+var IR=[
+ {keys:['durmo'],show:'Geralmente, eu <b>durmo</b> cedo, mas nem sempre.'},
+ {keys:['e'],show:'Joana <b>é</b> fanática por saúde e beleza.'},
+ {keys:['tem'],show:'Quanto tempo vocês <b>têm</b> para atividades de lazer? (plural: <i>têm</i>, com acento)'},
+ {keys:['prefiro','quero','posso','vou'],show:'Eu <b>prefiro</b> (ou <b>quero</b>, <b>posso</b>, <b>vou</b>) praticar o autocuidado.'},
+ {keys:['dao','tem'],show:'Vocês <b>dão</b> (ou <b>têm</b>) informação sobre saúde mental?'}];
+function checkIr(){runSet('pp3-',IR,'txt','ir-result');}
+var TX=[
+ {keys:['quer'],show:'para onde você <b>quer</b> ir'},
+ {keys:['esta'],show:'onde você <b>está</b> agora'},
+ {keys:['vai ter'],show:'Sempre <b>vai ter</b> um novo objetivo'},
+ {keys:['esta vivendo'],show:'isso que você <b>está vivendo</b> nesse momento'},
+ {keys:['vai se repetir'],show:'nunca mais <b>vai se repetir</b>'}];
+function checkTx(){runSet('pp6-',TX,'txt','tx-result');}
+var CT=[
+ {keys:['estou me sentindo','estou sentindo'],show:'Ultimamente, eu não <b>estou me sentindo</b> muito bem. (presente contínuo)'},
+ {keys:['estamos prestando'],show:'Nós <b>estamos prestando</b> mais atenção… a partir de agora. (presente contínuo)'},
+ {keys:['vai tirar'],show:'Você <b>vai tirar</b> um tempo… neste fim de semana? (futuro imediato)'},
+ {keys:['esta lendo'],show:'Tenho um amigo que <b>está lendo</b> um livro… (presente contínuo)'},
+ {keys:['esta gostando'],show:'…mas não <b>está gostando</b>. (presente contínuo)'},
+ {keys:['estao organizando'],show:'Atualmente, os diretores <b>estão organizando</b> uma palestra… (presente contínuo)'}];
+function checkCt(){runSet('pp8-',CT,'txt','ct-result');}
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['pp0-1', 'pp0-2', 'pp0-3', 'pp0-4', 'pp1-1', 'pp2-1', 'pp2-2', 'pp2-3', 'pp2-4', 'pp2-5', 'pp2-6', 'pp2-7', 'pp2-8', 'pp2-9', 'pp2-10', 'pp2-11', 'pp2-12', 'pp2-13', 'pp2-14', 'pp2-15', 'pp3-1', 'pp3-2', 'pp3-3', 'pp3-4', 'pp3-5', 'pp4-1', 'pp4-2', 'pp4-3', 'pp4-4', 'pp4-5', 'pp5-1', 'pp5-2', 'pp5-3', 'pp5-4', 'pp6-1', 'pp6-2', 'pp6-3', 'pp6-4', 'pp6-5', 'pp7-1', 'pp7-2', 'pp7-3', 'pp8-1', 'pp8-2', 'pp8-3', 'pp8-4', 'pp8-5', 'pp8-6', 'pp9-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
