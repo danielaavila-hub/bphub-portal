@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha vida profissional — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(36px,6.5vw,64px);line-height:1.1;">Minha vida profissional <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">formação, experiência e habilidades</em></h1>
+  <div class="hero-sub">Um vídeo currículo, o vocabulário da formação e do trabalho e os tempos verbais certos para apresentar a sua experiência profissional.</div>
+  <div class="hero-tags"><span class="hero-tag">Formação</span><span class="hero-tag">Experiência de trabalho</span><span class="hero-tag">Vídeo currículo</span></div>
+  <div class="hero-note">🎥 Converse, assista e apresente-se</div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/29267512/pexels-photo-29267512.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Equipe diversa trabalhando junta em um escritório moderno" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Como você apresentaria o seu trabalho em um minuto? <span class="gl">(How would you present your work in one minute?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Vamos conversar?</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Na sua opinião, quais são as habilidades mais importantes para ter sucesso no mercado de trabalho hoje?</div><textarea id="vp0-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Quais são as características que fazem um bom profissional na sua área de interesse?</div><textarea id="vp0-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Qual foi a experiência de trabalho mais interessante (ou desafiadora) que você já teve? Por quê?</div><textarea id="vp0-3" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Você prefere trabalhar em equipe ou sozinho? Por quê?</div><textarea id="vp0-4" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Vídeo currículo</div>
+  <p style="font-size:14.5px;">Agora, assista ao vídeo currículo de Gonçalo Guimarães. Complete as frases com as informações do vídeo.</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/A_c2eh4WeW8" title="Gonçalo Guimarães — Vídeo currículo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Gonçalo Guimarães — Vídeo currículo”, canal Amente capta, YouTube.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>Sou formado em…</b></div><input type="text" id="vp1-1" placeholder="Complete com o que ele diz no vídeo..." style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>Faço pós-graduação em…</b></div><input type="text" id="vp1-2" placeholder="Complete com o que ele diz no vídeo..." style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>Em Portugal, trabalhei 5 anos com…</b></div><input type="text" id="vp1-3" placeholder="Complete com o que ele diz no vídeo..." style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>Essas viagens (mochilão) me ajudaram a desenvolver…</b></div><input type="text" id="vp1-4" placeholder="Complete com o que ele diz no vídeo..." style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>Procuro uma empresa…</b></div><input type="text" id="vp1-5" placeholder="Complete com o que ele diz no vídeo..." style="width:100%;"></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>(…) explorando meu lado…</b></div><input type="text" id="vp1-6" placeholder="Complete com o que ele diz no vídeo..." style="width:100%;"></div>
+  <button class="check-btn" onclick="checkVid()">✓ Conferir respostas</button>
+  <div id="vid-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Qual é a sua opinião sobre o vídeo currículo?</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Gonçalo parece ter uma boa formação profissional? Por quê?</div><textarea id="vp2-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>A experiência de trabalho de Gonçalo parece ser relevante? Por quê?</div><textarea id="vp2-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Na sua opinião, a apresentação tem algum ponto negativo ou positivo? Qual?</div><textarea id="vp2-3" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Você faria um vídeo currículo na sua área de atuação? Por quê (não)?</div><textarea id="vp2-4" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Você notou?</div>
+  <div class="grammar-box">Gonçalo usou um termo em inglês para falar sobre sua experiência profissional: <b>team building</b>. O uso de termos em inglês no mundo corporativo é muito comum. Veja alguns: <b>branding, job, deadline, feedback, networking, workflow…</b></div>
+  <p style="font-size:13.5px;color:#888;">Complete as frases com um dos termos.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Preciso entregar o relatório até sexta: o <select class="inl" id="vp3-1"><option value="">—</option><option value="branding">branding</option><option value="deadline">deadline</option><option value="feedback">feedback</option><option value="networking">networking</option><option value="workflow">workflow</option></select> está muito apertado.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Depois da apresentação, recebi um <select class="inl" id="vp3-2"><option value="">—</option><option value="branding">branding</option><option value="deadline">deadline</option><option value="feedback">feedback</option><option value="networking">networking</option><option value="workflow">workflow</option></select> muito positivo do meu chefe.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>O <select class="inl" id="vp3-3"><option value="">—</option><option value="branding">branding</option><option value="deadline">deadline</option><option value="feedback">feedback</option><option value="networking">networking</option><option value="workflow">workflow</option></select> me ajuda a conhecer profissionais da minha área.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>A empresa investe em <select class="inl" id="vp3-4"><option value="">—</option><option value="branding">branding</option><option value="deadline">deadline</option><option value="feedback">feedback</option><option value="networking">networking</option><option value="workflow">workflow</option></select> para fortalecer a imagem da marca.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Organizamos o <select class="inl" id="vp3-5"><option value="">—</option><option value="branding">branding</option><option value="deadline">deadline</option><option value="feedback">feedback</option><option value="networking">networking</option><option value="workflow">workflow</option></select> da equipe em um quadro de tarefas.</div></div>
+  <button class="check-btn" onclick="checkEst()">✓ Conferir respostas</button>
+  <div id="est-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Vocabulário — Formação</div>
+  <p style="font-size:14.5px;">Em pares ou com a professora, escrevam todas as profissões e áreas que vocês conhecem e completem a frase: <b>Sou formado(a) em…</b> Depois, compare com algumas possibilidades:</p>
+  <div class="grammar-box" style="text-align:center;"><b>Administração</b> · <b>Direito</b> · <b>Medicina</b> · <b>Engenharia Civil</b> · <b>Artes Cênicas</b> · <b>Psicologia</b> · <b>Economia</b> · <b>História</b> · <b>Ciências Contábeis</b> · <b>Arquitetura</b></div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>Você é formado(a)?</b> Se sim, em qual curso?</div><textarea id="vq-1" rows="2" style="width:100%;" placeholder="Sou formado(a) em… / Ainda não sou formado(a), mas…"></textarea></div>
+  <p style="font-size:14.5px;">E como poderíamos completar a frase <b>Eu tenho / faço…</b> quando desejamos falar sobre nossa formação?</p>
+  <div class="grammar-box" style="text-align:center;"><b>curso técnico</b> · <b>graduação / faculdade</b> · <b>especialização</b> · <b>mestrado</b> · <b>doutorado</b></div>
+  <p style="font-size:13.5px;color:#888;">Complete as frases com o nível de formação adequado.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Terminei a <select class="inl" id="vp5-1"><option value="">—</option><option value="curso técnico">curso técnico</option><option value="graduação">graduação</option><option value="especialização">especialização</option><option value="mestrado">mestrado</option><option value="doutorado">doutorado</option></select> em Direito há cinco anos.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Faço <select class="inl" id="vp5-2"><option value="">—</option><option value="curso técnico">curso técnico</option><option value="graduação">graduação</option><option value="especialização">especialização</option><option value="mestrado">mestrado</option><option value="doutorado">doutorado</option></select> em educação; minha pesquisa é sobre o ensino de línguas.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Quero fazer um <select class="inl" id="vp5-3"><option value="">—</option><option value="curso técnico">curso técnico</option><option value="graduação">graduação</option><option value="especialização">especialização</option><option value="mestrado">mestrado</option><option value="doutorado">doutorado</option></select> para trabalhar como eletricista.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Depois do mestrado, ela fez <select class="inl" id="vp5-4"><option value="">—</option><option value="curso técnico">curso técnico</option><option value="graduação">graduação</option><option value="especialização">especialização</option><option value="mestrado">mestrado</option><option value="doutorado">doutorado</option></select> e hoje é professora universitária.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Para atuar como gestora de projetos, fiz uma <select class="inl" id="vp5-5"><option value="">—</option><option value="curso técnico">curso técnico</option><option value="graduação">graduação</option><option value="especialização">especialização</option><option value="mestrado">mestrado</option><option value="doutorado">doutorado</option></select> de seis meses.</div></div>
+  <button class="check-btn" onclick="checkFor()">✓ Conferir respostas</button>
+  <div id="for-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Vocabulário — Eu trabalho com…</div>
+  <p style="font-size:14.5px;">De que outras maneiras podemos completar a frase <b>Eu trabalho com…</b>? Relacione cada foto à área de trabalho.</p>
+  <div class="pcards"><div class="pcard"><img src="https://images.pexels.com/photos/7988686/pexels-photo-7988686.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Profissional apresentando dados em uma reunião de negócios" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>1.</b> <select class="inl" id="vp4-1" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="atendimento ao cliente">atendimento ao cliente</option><option value="comércio exterior">comércio exterior</option><option value="consultoria empresarial">consultoria empresarial</option><option value="desenvolvimento de software">desenvolvimento de software</option><option value="educação e treinamento">educação e treinamento</option><option value="finanças e investimentos">finanças e investimentos</option><option value="marketing digital">marketing digital</option><option value="recursos humanos (RH)">recursos humanos (RH)</option><option value="vendas">vendas</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/5622309/pexels-photo-5622309.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cliente apertando a mão de um vendedor" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>2.</b> <select class="inl" id="vp4-2" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="atendimento ao cliente">atendimento ao cliente</option><option value="comércio exterior">comércio exterior</option><option value="consultoria empresarial">consultoria empresarial</option><option value="desenvolvimento de software">desenvolvimento de software</option><option value="educação e treinamento">educação e treinamento</option><option value="finanças e investimentos">finanças e investimentos</option><option value="marketing digital">marketing digital</option><option value="recursos humanos (RH)">recursos humanos (RH)</option><option value="vendas">vendas</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/5439143/pexels-photo-5439143.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Candidata em uma entrevista de emprego" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>3.</b> <select class="inl" id="vp4-3" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="atendimento ao cliente">atendimento ao cliente</option><option value="comércio exterior">comércio exterior</option><option value="consultoria empresarial">consultoria empresarial</option><option value="desenvolvimento de software">desenvolvimento de software</option><option value="educação e treinamento">educação e treinamento</option><option value="finanças e investimentos">finanças e investimentos</option><option value="marketing digital">marketing digital</option><option value="recursos humanos (RH)">recursos humanos (RH)</option><option value="vendas">vendas</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/37880101/pexels-photo-37880101.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pessoa programando em um notebook" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>4.</b> <select class="inl" id="vp4-4" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="atendimento ao cliente">atendimento ao cliente</option><option value="comércio exterior">comércio exterior</option><option value="consultoria empresarial">consultoria empresarial</option><option value="desenvolvimento de software">desenvolvimento de software</option><option value="educação e treinamento">educação e treinamento</option><option value="finanças e investimentos">finanças e investimentos</option><option value="marketing digital">marketing digital</option><option value="recursos humanos (RH)">recursos humanos (RH)</option><option value="vendas">vendas</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/36652827/pexels-photo-36652827.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Porto com contêineres empilhados" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>5.</b> <select class="inl" id="vp4-5" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="atendimento ao cliente">atendimento ao cliente</option><option value="comércio exterior">comércio exterior</option><option value="consultoria empresarial">consultoria empresarial</option><option value="desenvolvimento de software">desenvolvimento de software</option><option value="educação e treinamento">educação e treinamento</option><option value="finanças e investimentos">finanças e investimentos</option><option value="marketing digital">marketing digital</option><option value="recursos humanos (RH)">recursos humanos (RH)</option><option value="vendas">vendas</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/7709268/pexels-photo-7709268.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Atendente de central usando fone com microfone" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>6.</b> <select class="inl" id="vp4-6" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="atendimento ao cliente">atendimento ao cliente</option><option value="comércio exterior">comércio exterior</option><option value="consultoria empresarial">consultoria empresarial</option><option value="desenvolvimento de software">desenvolvimento de software</option><option value="educação e treinamento">educação e treinamento</option><option value="finanças e investimentos">finanças e investimentos</option><option value="marketing digital">marketing digital</option><option value="recursos humanos (RH)">recursos humanos (RH)</option><option value="vendas">vendas</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/6801681/pexels-photo-6801681.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Gráficos e ferramentas de análise financeira" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>7.</b> <select class="inl" id="vp4-7" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="atendimento ao cliente">atendimento ao cliente</option><option value="comércio exterior">comércio exterior</option><option value="consultoria empresarial">consultoria empresarial</option><option value="desenvolvimento de software">desenvolvimento de software</option><option value="educação e treinamento">educação e treinamento</option><option value="finanças e investimentos">finanças e investimentos</option><option value="marketing digital">marketing digital</option><option value="recursos humanos (RH)">recursos humanos (RH)</option><option value="vendas">vendas</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/34046709/pexels-photo-34046709.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Grupo em um workshop de treinamento" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>8.</b> <select class="inl" id="vp4-8" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="atendimento ao cliente">atendimento ao cliente</option><option value="comércio exterior">comércio exterior</option><option value="consultoria empresarial">consultoria empresarial</option><option value="desenvolvimento de software">desenvolvimento de software</option><option value="educação e treinamento">educação e treinamento</option><option value="finanças e investimentos">finanças e investimentos</option><option value="marketing digital">marketing digital</option><option value="recursos humanos (RH)">recursos humanos (RH)</option><option value="vendas">vendas</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/15555796/pexels-photo-15555796.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Monitor e notebook sobre uma mesa de trabalho" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>9.</b> <select class="inl" id="vp4-9" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="atendimento ao cliente">atendimento ao cliente</option><option value="comércio exterior">comércio exterior</option><option value="consultoria empresarial">consultoria empresarial</option><option value="desenvolvimento de software">desenvolvimento de software</option><option value="educação e treinamento">educação e treinamento</option><option value="finanças e investimentos">finanças e investimentos</option><option value="marketing digital">marketing digital</option><option value="recursos humanos (RH)">recursos humanos (RH)</option><option value="vendas">vendas</option></select></div></div></div></div>
+  <button class="check-btn" onclick="checkAreas()">✓ Conferir respostas</button>
+  <div id="areas-result" class="result-msg"></div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>Você já trabalhou com alguma dessas áreas?</b> Quais?</div><textarea id="vq-2" rows="2" style="width:100%;" placeholder="Eu trabalho com… / Já trabalhei com…"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Vocabulário — Essa experiência me ajudou a desenvolver…</div>
+  <div class="grammar-box" style="text-align:center;"><b>liderança</b> · <b>pensamento crítico</b> · <b>resiliência</b> · <b>comunicação eficaz</b> · <b>inteligência emocional</b> · <b>empatia</b> · <b>conhecimento técnico</b> · <b>assertividade</b> · <b>negociação</b> · <b>criatividade</b> · <b>relacionamento interpessoal</b></div>
+  <p style="font-size:13.5px;color:#888;">Que habilidade cada experiência desenvolveu? Escolha a mais adequada.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Liderei uma equipe de dez pessoas durante um grande projeto. Essa experiência me ajudou a desenvolver <select class="inl" id="vp6-1"><option value="">—</option><option value="liderança">liderança</option><option value="pensamento crítico">pensamento crítico</option><option value="resiliência">resiliência</option><option value="comunicação eficaz">comunicação eficaz</option><option value="inteligência emocional">inteligência emocional</option><option value="empatia">empatia</option><option value="conhecimento técnico">conhecimento técnico</option><option value="assertividade">assertividade</option><option value="negociação">negociação</option><option value="criatividade">criatividade</option><option value="relacionamento interpessoal">relacionamento interpessoal</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Aprendi a explicar ideias complexas aos clientes de forma clara. Essa experiência me ajudou a desenvolver <select class="inl" id="vp6-2"><option value="">—</option><option value="liderança">liderança</option><option value="pensamento crítico">pensamento crítico</option><option value="resiliência">resiliência</option><option value="comunicação eficaz">comunicação eficaz</option><option value="inteligência emocional">inteligência emocional</option><option value="empatia">empatia</option><option value="conhecimento técnico">conhecimento técnico</option><option value="assertividade">assertividade</option><option value="negociação">negociação</option><option value="criatividade">criatividade</option><option value="relacionamento interpessoal">relacionamento interpessoal</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Precisei analisar os dados com cuidado antes de decidir o melhor caminho para a empresa. Essa experiência me ajudou a desenvolver <select class="inl" id="vp6-3"><option value="">—</option><option value="liderança">liderança</option><option value="pensamento crítico">pensamento crítico</option><option value="resiliência">resiliência</option><option value="comunicação eficaz">comunicação eficaz</option><option value="inteligência emocional">inteligência emocional</option><option value="empatia">empatia</option><option value="conhecimento técnico">conhecimento técnico</option><option value="assertividade">assertividade</option><option value="negociação">negociação</option><option value="criatividade">criatividade</option><option value="relacionamento interpessoal">relacionamento interpessoal</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Perdi um grande cliente, mas continuei motivado e recuperei os resultados. Essa experiência me ajudou a desenvolver <select class="inl" id="vp6-4"><option value="">—</option><option value="liderança">liderança</option><option value="pensamento crítico">pensamento crítico</option><option value="resiliência">resiliência</option><option value="comunicação eficaz">comunicação eficaz</option><option value="inteligência emocional">inteligência emocional</option><option value="empatia">empatia</option><option value="conhecimento técnico">conhecimento técnico</option><option value="assertividade">assertividade</option><option value="negociação">negociação</option><option value="criatividade">criatividade</option><option value="relacionamento interpessoal">relacionamento interpessoal</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Fechei um contrato bom para as duas partes depois de muitas conversas difíceis. Essa experiência me ajudou a desenvolver <select class="inl" id="vp6-5"><option value="">—</option><option value="liderança">liderança</option><option value="pensamento crítico">pensamento crítico</option><option value="resiliência">resiliência</option><option value="comunicação eficaz">comunicação eficaz</option><option value="inteligência emocional">inteligência emocional</option><option value="empatia">empatia</option><option value="conhecimento técnico">conhecimento técnico</option><option value="assertividade">assertividade</option><option value="negociação">negociação</option><option value="criatividade">criatividade</option><option value="relacionamento interpessoal">relacionamento interpessoal</option></select>.</div></div>
+  <button class="check-btn" onclick="checkHab()">✓ Conferir respostas</button>
+  <div id="hab-result" class="result-msg"></div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>E você?</b> Escolha uma experiência profissional e conte como ela o(a) ajudou a desenvolver uma habilidade.</div><textarea id="vq-3" rows="3" style="width:100%;" placeholder="Quando trabalhei… Essa experiência me ajudou a desenvolver…"></textarea></div>
+  <p style="font-size:14.5px;margin-top:18px;">E, finalmente, quais palavras você usaria para se descrever como profissional? <b>Eu sou…</b></p>
+  <div class="grammar-box" style="text-align:center;"><b>proativo(a)</b> · <b>organizado(a)</b> · <b>dedicado(a)</b> · <b>motivado(a)</b> · <b>criativo(a)</b> · <b>inovador(a)</b> · <b>comprometido(a)</b> · <b>comunicativo(a)</b> · <b>resiliente</b> · <b>empático(a)</b> · <b>ético(a)</b> · <b>flexível</b></div>
+</section>
+<section>
+  <div class="sec-label">Os tempos verbais certos</div>
+  <table class="grammar">
+    <tr><th>Tempo</th><th>Para quê</th><th>Exemplo</th></tr>
+    <tr><td><b>Pretérito perfeito simples</b></td><td>referir-se a experiências pontuais no passado</td><td>Trabalhei na empresa por 5 anos.<br><span class="gl">(I worked at the company for 5 years.)</span></td></tr>
+    <tr><td><b>Pretérito perfeito composto</b></td><td>contar experiências que têm se repetido</td><td>Tenho liderado várias equipes de projetos.<br><span class="gl">(I have been leading several project teams.)</span></td></tr>
+    <tr><td><b>Presente do indicativo</b></td><td>tratar de características ou experiência atual</td><td>Busco uma empresa que reconheça meus esforços.<br><span class="gl">(I'm looking for a company that recognizes my efforts.)</span></td></tr>
+  </table>
+  <p style="font-size:13.5px;color:#888;margin-top:8px;">Para relembrar as diferenças entre o pretérito perfeito simples e o composto, clique <a href="https://youtu.be/ylGI0U8FOfg" target="_blank" rel="noopener">aqui</a>.</p>
+  <p style="font-size:13.5px;color:#888;">Escolha a forma adequada.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Em 2019, <select class="inl" id="vp7-1"><option value="">—</option><option value="trabalhei">trabalhei</option><option value="tenho trabalhado">tenho trabalhado</option><option value="trabalho">trabalho</option></select> numa multinacional por dois anos.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Nos últimos anos, <select class="inl" id="vp7-2"><option value="">—</option><option value="liderei">liderei</option><option value="tenho liderado">tenho liderado</option><option value="lidero">lidero</option></select> várias equipes de projeto.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Atualmente, <select class="inl" id="vp7-3"><option value="">—</option><option value="trabalhei">trabalhei</option><option value="tenho trabalhado">tenho trabalhado</option><option value="trabalho">trabalho</option></select> com marketing digital.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>No ano passado, <select class="inl" id="vp7-4"><option value="">—</option><option value="concluí">concluí</option><option value="tenho concluído">tenho concluído</option><option value="concluo">concluo</option></select> a minha especialização em gestão.</div></div>
+  <button class="check-btn" onclick="checkTemp()">✓ Conferir respostas</button>
+  <div id="temp-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Chegou a hora de fazer a sua apresentação!</div>
+  <div class="grammar-box">Use como exemplo o vídeo currículo que você assistiu e não deixe de falar sobre:<br>
+  • a sua <b>formação</b>;<br>• a sua <b>experiência</b>;<br>• um trabalho ou vivência com o qual você <b>desenvolveu habilidades</b>;<br>• os <b>pontos mais positivos</b> da sua personalidade;<br>• o que você <b>busca</b>.<br>
+  Se desejar, você pode também criar um perfil fictício para descrever! Depois, apresente para a professora.</div>
+  <div class="q"><textarea id="vp8-1" rows="10" style="width:100%;min-height:240px;" placeholder="Sou formado(a) em… Trabalhei… Tenho… Procuro…" oninput="wc('vp8-1','vp8-wc',0,0);apCheck()"></textarea><div id="vp8-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="vp8-chk" class="expr-list"></div></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Minha vida profissional” (BPHUB). Vídeo: “Gonçalo Guimarães — Vídeo currículo”, canal Amente capta, YouTube. Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid,lo,hi){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+function renderResult(id,ok,total,html){var res=document.getElementById(id),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+total+' corretas!':ok+' de '+total+' corretas — modelo:')+'</div>'+html;res.style.display='block';}
+function runSet(prefix,items,mode,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(prefix+(i+1)),raw=el.value,v=mode==='sel'?raw:norm(raw),filled=raw.trim().length>0,ok=false;
+    if(filled){ok=mode==='cnt'?a.any.filter(function(k){return v.indexOf(k)>-1;}).length>=a.min:a.keys.some(function(k){return v===k;});}
+    el.classList.toggle('correct',ok);el.classList.toggle('wrong',filled&&!ok);
+    if(ok)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  renderResult(rid,ok_n,items.length,html);
+}
+var VID=[
+ {any:['administracao'],min:1,show:'Sou formado em <b>Administração</b>.'},
+ {any:['entretenimento'],min:1,show:'Faço pós-graduação em <b>Gestão do Entretenimento</b>.'},
+ {any:['team building','coordenacao','fidelizacao','eventos','gestao'],min:2,show:'Em Portugal, trabalhei 5 anos com <b>team building, coordenação de equipes, gestão e fidelização de clientes e produção de eventos infantis</b>.'},
+ {any:['relacionamento','imprevistos','dificuldades'],min:1,show:'Essas viagens me ajudaram a desenvolver <b>meu relacionamento interpessoal</b> e a ganhar <b>capacidade de lidar com imprevistos e dificuldades</b>.'},
+ {any:['producao','cultura','conteudo','entretenimento'],min:2,show:'Procuro uma empresa <b>na qual eu possa atuar na área de produção de cultura, conteúdo e entretenimento</b>.'},
+ {any:['dinamico','proativo','criativo'],min:2,show:'…explorando meu lado <b>dinâmico, proativo e criativo</b>.'}];
+function checkVid(){runSet('vp1-',VID,'cnt','vid-result');}
+var EST=[
+ {keys:['deadline'],show:'o <b>deadline</b> está muito apertado'},
+ {keys:['feedback'],show:'recebi um <b>feedback</b> muito positivo'},
+ {keys:['networking'],show:'o <b>networking</b> me ajuda a conhecer profissionais'},
+ {keys:['branding'],show:'investe em <b>branding</b> para fortalecer a marca'},
+ {keys:['workflow'],show:'organizamos o <b>workflow</b> da equipe'}];
+function checkEst(){runSet('vp3-',EST,'sel','est-result');}
+var FOR=[
+ {keys:['graduação'],show:'Terminei a <b>graduação</b> em Direito.'},
+ {keys:['mestrado'],show:'Faço <b>mestrado</b> em educação.'},
+ {keys:['curso técnico'],show:'Quero fazer um <b>curso técnico</b> para ser eletricista.'},
+ {keys:['doutorado'],show:'Depois do mestrado, ela fez <b>doutorado</b>.'},
+ {keys:['especialização'],show:'Fiz uma <b>especialização</b> de seis meses.'}];
+function checkFor(){runSet('vp5-',FOR,'sel','for-result');}
+var AREAS=['consultoria empresarial','vendas','recursos humanos (RH)','desenvolvimento de software','comércio exterior','atendimento ao cliente','finanças e investimentos','educação e treinamento','marketing digital'];
+function checkAreas(){runSet('vp4-',AREAS.map(function(n){return {keys:[n],show:'<b>'+n+'</b>'};}),'sel','areas-result');}
+var HAB=[
+ {keys:['liderança'],show:'Liderei uma equipe → <b>liderança</b>'},
+ {keys:['comunicação eficaz'],show:'Expliquei ideias complexas com clareza → <b>comunicação eficaz</b>'},
+ {keys:['pensamento crítico'],show:'Analisei dados antes de decidir → <b>pensamento crítico</b>'},
+ {keys:['resiliência'],show:'Continuei motivado depois de perder um cliente → <b>resiliência</b>'},
+ {keys:['negociação'],show:'Fechei um contrato bom para as duas partes → <b>negociação</b>'}];
+function checkHab(){runSet('vp6-',HAB,'sel','hab-result');}
+var TEMP=[
+ {keys:['trabalhei'],show:'Em 2019, <b>trabalhei</b>… (experiência pontual no passado)'},
+ {keys:['tenho liderado'],show:'Nos últimos anos, <b>tenho liderado</b>… (experiência que se repete)'},
+ {keys:['trabalho'],show:'Atualmente, <b>trabalho</b>… (experiência atual)'},
+ {keys:['concluí'],show:'No ano passado, <b>concluí</b>… (fato pontual no passado)'}];
+function checkTemp(){runSet('vp7-',TEMP,'sel','temp-result');}
+function apCheck(){
+  var t=' '+norm(document.getElementById('vp8-1').value)+' ';
+  var C=[['formação',/ (sou formad[oa]|me formei|fiz |faco |tenho (uma |um )?(graduacao|especializacao|mestrado|doutorado)|graduacao|especializacao|mestrado|doutorado)/],
+         ['experiência',/ (trabalh(o|ei|ando) (com|em|na|no|como)|atuo|atuei|tenho experiencia)/],
+         ['habilidades',/(me ajudou a desenvolver|me ajudaram a desenvolver|desenvolvi|aprendi)/],
+         ['características',/(eu sou|sou (proativ|organizad|dedicad|motivad|criativ|inovador|comprometid|comunicativ|resilient|empatic|etic|flexivel))/],
+         ['o que busco',/ (procuro|busco|quero|pretendo) /],
+         ['pretérito perfeito composto',/ (tenho|tem|temos|tem) \w+(ado|ido) /]];
+  var n=0,h='';
+  C.forEach(function(x){var on=x[1].test(t);if(on)n++;h+='<span class="'+(on?'on':'')+'">'+(on?'✓ ':'○ ')+x[0]+'</span><br>';});
+  document.getElementById('vp8-chk').innerHTML='<b>Itens presentes: '+n+' / 6</b><br>'+h;
+}
+apCheck();
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['vp0-1', 'vp0-2', 'vp0-3', 'vp0-4', 'vp1-1', 'vp1-2', 'vp1-3', 'vp1-4', 'vp1-5', 'vp1-6', 'vp2-1', 'vp2-2', 'vp2-3', 'vp2-4', 'vp2-5', 'vp3-1', 'vp3-2', 'vp3-3', 'vp3-4', 'vp3-5', 'vp4-1', 'vp4-2', 'vp4-3', 'vp4-4', 'vp4-5', 'vp4-6', 'vp4-7', 'vp4-8', 'vp4-9', 'vp5-1', 'vp5-2', 'vp5-3', 'vp5-4', 'vp5-5', 'vp6-1', 'vp6-2', 'vp6-3', 'vp6-4', 'vp6-5', 'vp7-1', 'vp7-2', 'vp7-3', 'vp7-4', 'vq-1', 'vq-2', 'vq-3', 'vp8-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
