@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Se você quiser, a gente salva o mundo! — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,60px);line-height:1.1;">Se você quiser, a gente salva o mundo! <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">futuro do subjuntivo e conectores temporais</em></h1>
+  <div class="hero-sub">Meio ambiente, um vídeo sobre negacionismo climático e o futuro do subjuntivo com <i>se, quando, logo que, depois que</i> e <i>assim que</i>, para montar um ranking de eventos e consequências ambientais.</div>
+  <div class="hero-tags"><span class="hero-tag">Meio ambiente</span><span class="hero-tag">Futuro do subjuntivo</span><span class="hero-tag">Conectores temporais</span></div>
+  <div class="hero-note">📖 Converse, assista e pratique</div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/29759408/pexels-photo-29759408.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vista aérea de um rio da Amazônia cercado pela floresta" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">O que vai acontecer com a floresta se nada mudar? <span class="gl">(What will happen to the forest if nothing changes?)</span></div><div class="pc-cr">Foto: Pexels (Amazônia)</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Antes de começar</div>
+  <p style="font-size:14.5px;">Observe os termos abaixo. Você sabe o que eles significam? Se não, faça uma breve pesquisa e, ao final, compartilhe o resultado com a professora.</p>
+  <div class="grammar-box" style="line-height:2.1;text-align:center;"><b>biodiversidade</b> · <b>inundação</b> · <b>reciclagem</b> · <b>desmatamento</b> · <b>migração</b> · <b>economizar água, luz…</b> · <b>coleta seletiva</b> · <b>aquecimento global</b> · <b>escassez de água, alimentos…</b> · <b>economia circular</b> · <b>poluição</b> · <b>reflorestamento</b></div>
+  <div class="q"><div class="q-text"><b>Minha pesquisa:</b> escolha dois termos que você não conhecia e explique o que significam.</div><textarea id="sm1-1" rows="4" style="width:100%;" placeholder="Biodiversidade é… / Economia circular é…"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Conversa</div>
+  <p style="font-size:13.5px;color:#888;">Converse sobre as perguntas com a professora ou escreva suas ideias.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>De que maneira o meio ambiente tem sido afetado pela humanidade?</div><textarea id="sm0-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Na sua opinião, há responsáveis pela crise ambiental que vivemos? Se sim, quem são eles(elas)?</div><textarea id="sm0-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Você acha que… o que pode acontecer se essas pessoas continuarem se comportando da mesma maneira?</div><textarea id="sm0-3" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Vocabulário — O meio ambiente em fotos</div>
+  <p style="font-size:13.5px;color:#888;">Relacione cada foto ao termo correspondente.</p>
+  <div class="pcards"><div class="pcard"><img src="https://images.pexels.com/photos/3551209/pexels-photo-3551209.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Área de floresta derrubada" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>1.</b> <select class="inl" id="sm3-1" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="coleta seletiva">coleta seletiva</option><option value="desmatamento">desmatamento</option><option value="economizar água">economizar água</option><option value="escassez de água">escassez de água</option><option value="inundação">inundação</option><option value="poluição">poluição</option><option value="reciclagem">reciclagem</option><option value="reflorestamento">reflorestamento</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/6591432/pexels-photo-6591432.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pessoa separando materiais para reciclagem" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>2.</b> <select class="inl" id="sm3-2" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="coleta seletiva">coleta seletiva</option><option value="desmatamento">desmatamento</option><option value="economizar água">economizar água</option><option value="escassez de água">escassez de água</option><option value="inundação">inundação</option><option value="poluição">poluição</option><option value="reciclagem">reciclagem</option><option value="reflorestamento">reflorestamento</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/14924252/pexels-photo-14924252.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Solo seco e rachado" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>3.</b> <select class="inl" id="sm3-3" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="coleta seletiva">coleta seletiva</option><option value="desmatamento">desmatamento</option><option value="economizar água">economizar água</option><option value="escassez de água">escassez de água</option><option value="inundação">inundação</option><option value="poluição">poluição</option><option value="reciclagem">reciclagem</option><option value="reflorestamento">reflorestamento</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/8543577/pexels-photo-8543577.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pessoa plantando uma árvore" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>4.</b> <select class="inl" id="sm3-4" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="coleta seletiva">coleta seletiva</option><option value="desmatamento">desmatamento</option><option value="economizar água">economizar água</option><option value="escassez de água">escassez de água</option><option value="inundação">inundação</option><option value="poluição">poluição</option><option value="reciclagem">reciclagem</option><option value="reflorestamento">reflorestamento</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/2155988/pexels-photo-2155988.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Chaminé de fábrica soltando fumaça" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>5.</b> <select class="inl" id="sm3-5" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="coleta seletiva">coleta seletiva</option><option value="desmatamento">desmatamento</option><option value="economizar água">economizar água</option><option value="escassez de água">escassez de água</option><option value="inundação">inundação</option><option value="poluição">poluição</option><option value="reciclagem">reciclagem</option><option value="reflorestamento">reflorestamento</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/10368942/pexels-photo-10368942.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Lixeiras coloridas para separar o lixo" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>6.</b> <select class="inl" id="sm3-6" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="coleta seletiva">coleta seletiva</option><option value="desmatamento">desmatamento</option><option value="economizar água">economizar água</option><option value="escassez de água">escassez de água</option><option value="inundação">inundação</option><option value="poluição">poluição</option><option value="reciclagem">reciclagem</option><option value="reflorestamento">reflorestamento</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/7162333/pexels-photo-7162333.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mão fechando uma torneira" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>7.</b> <select class="inl" id="sm3-7" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="coleta seletiva">coleta seletiva</option><option value="desmatamento">desmatamento</option><option value="economizar água">economizar água</option><option value="escassez de água">escassez de água</option><option value="inundação">inundação</option><option value="poluição">poluição</option><option value="reciclagem">reciclagem</option><option value="reflorestamento">reflorestamento</option></select></div></div></div><div class="pcard"><img src="https://images.pexels.com/photos/28447808/pexels-photo-28447808.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Rua e casas alagadas" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t"><b>8.</b> <select class="inl" id="sm3-8" style="width:100%;margin:4px 0 0;"><option value="">?</option><option value="coleta seletiva">coleta seletiva</option><option value="desmatamento">desmatamento</option><option value="economizar água">economizar água</option><option value="escassez de água">escassez de água</option><option value="inundação">inundação</option><option value="poluição">poluição</option><option value="reciclagem">reciclagem</option><option value="reflorestamento">reflorestamento</option></select></div></div></div></div>
+  <button class="check-btn" onclick="checkFotos()">✓ Conferir respostas</button>
+  <div id="fotos-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Vídeo — Negacionismo hoje</div>
+  <p style="font-size:13.5px;color:#888;">Assista ao vídeo, que complementa a nossa discussão. Com base nele, responda.</p>
+  <div class="video-box vertical"><iframe src="https://www.youtube.com/embed/TycFE-2h_CU" title="Negacionismo hoje não é admitir aquecimento global, é achar que dá tempo — TV Cultura" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Negacionismo hoje não é admitir aquecimento global, é achar que dá tempo”, diz ativista, TV Cultura, YouTube.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O que era considerado negacionismo antigamente? E agora, o que mudou?</div><textarea id="sm2-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Qual é o perfil do estadista que precisamos atualmente, segundo o entrevistado?</div><textarea id="sm2-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Por que entre os brasileiros a preocupação frente ao aquecimento global deveria ser maior?</div><textarea id="sm2-3" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sug1',this,'💡 Ver respostas do vídeo','🙈 Esconder respostas')">💡 Ver respostas do vídeo</button>
+  <div id="sug1" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis (há diferentes maneiras de elaborar a sua resposta):</div>
+  <p><b>1.</b> Antigamente, o negacionismo consistia em não admitir a existência do aquecimento global. Atualmente, consiste em achar que ainda dá tempo de evitar os danos causados por ele.</p>
+  <p><b>2.</b> Segundo o entrevistado, precisamos de um estadista consciente, que saiba que o “planeta está queimando”, e com coragem para dizer que nenhum benefício econômico derivado da exploração de petróleo vai superar o custo causado pela elevação da temperatura.</p>
+  <p><b>3.</b> Segundo ele, o impacto do aquecimento global sobre a Amazônia geraria consequências específicas para o Brasil: enquanto no resto do mundo a temperatura subiria 0,25 grau, no Brasil a elevação seria de 2 graus.</p></div>
+</section>
+<section>
+  <div class="sec-label">Observe as estruturas</div>
+  <p style="font-size:14.5px;">Observe as estruturas presentes na pergunta da conversa e no vídeo:</p>
+  <div class="grammar-box" style="line-height:1.9;">
+    O que pode acontecer se essas pessoas <b>continuarem</b> se comportando da mesma maneira?<br>
+    Os estudos apontam que se você <b>entrar</b> numa situação de não retorno da Amazônia, o microclima global sobe…
+  </div>
+  <p style="font-size:14.5px;"><b>E veja novos exemplos!</b></p>
+  <div class="grammar-box" style="line-height:1.9;">
+    <b>Se</b> nós não <b>entendermos</b> os limites da natureza, vamos pagar as consequências no futuro.<br>
+    Evitaremos muitos problemas <b>quando</b> as pessoas <b>deixarem</b> de consumir desta forma tão exagerada!<br>
+    Aqueles que não <b>colaborarem</b> poderão ter uma vida difícil no futuro.<br>
+    Vamos viver mais e melhor <b>assim que</b> <b>entendermos</b> que as nossas riquezas naturais são finitas.<br>
+    Seja o que <b>for</b>, os nossos hábitos precisam mudar e tem que ser já!
+  </div>
+  <div class="q"><div class="q-text"><b>O que você acha que essas estruturas expressam?</b></div><textarea id="sm4-1" rows="3" style="width:100%;" placeholder="Acho que essas estruturas expressam…"></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sug2',this,'💡 Ver a explicação','🙈 Esconder a explicação')">💡 Ver a explicação</button>
+  <div id="sug2" class="result-msg good">De maneira geral, o <b>futuro do subjuntivo</b> é utilizado para expressar <b>quando, como ou sob que condições</b> algo vai acontecer (acontecerá).</div>
+</section>
+<section>
+  <div class="sec-label">Futuro do subjuntivo</div>
+  <table class="grammar">
+    <tr><th>Pessoa</th><th>colaborar</th><th>entender</th><th>permitir</th></tr>
+    <tr><td>eu · ele/ela · você · a gente</td><td><b>colaborar</b></td><td><b>entender</b></td><td><b>permitir</b></td></tr>
+    <tr><td>nós</td><td><b>colaborarmos</b></td><td><b>entendermos</b></td><td><b>permitirmos</b></td></tr>
+    <tr><td>eles/elas · vocês</td><td><b>colaborarem</b></td><td><b>entenderem</b></td><td><b>permitirem</b></td></tr>
+  </table>
+  <div class="grammar-box">Nos verbos <b>regulares</b>, as formas de <i>eu</i>, <i>ele/ela</i>, <i>você</i> e <i>a gente</i> são idênticas ao infinitivo. <span class="gl">(For regular verbs, the singular forms look just like the infinitive.)</span></div>
+  <p style="font-size:14.5px;"><b>Mas alguns verbos podem ser irregulares:</b></p>
+  <table class="grammar">
+    <tr><th>Pretérito perfeito (eles)</th><th>eu · ele/ela · você · a gente</th><th>nós</th><th>eles/elas · vocês</th></tr>
+    <tr><td>fazer → <i>fizeram</i></td><td><b>fizer</b></td><td><b>fizermos</b></td><td><b>fizerem</b></td></tr>
+    <tr><td>poder → <i>puderam</i></td><td><b>puder</b></td><td><b>pudermos</b></td><td><b>puderem</b></td></tr>
+    <tr><td>ir → <i>foram</i></td><td><b>for</b></td><td><b>formos</b></td><td><b>forem</b></td></tr>
+  </table>
+  <div class="grammar-box">As irregularidades são as mesmas da <b>3ª pessoa do plural do pretérito perfeito simples</b>: tire o <b>-ram</b> (fizeram → fize<b>r</b>) e acrescente as terminações.</div>
+  <p style="font-size:14.5px;"><b>Repare!</b> Palavras como <b>se, quando, logo que, depois que</b> e <b>assim que</b> introduzem a ideia de tempo ou de condição e podem ser usadas com o futuro do subjuntivo.</p>
+</section>
+<section>
+  <div class="sec-label">Bora praticar? — Complete com o futuro do subjuntivo</div>
+  <p style="font-size:13.5px;color:#888;">Complete as frases com o verbo entre parênteses no futuro do subjuntivo.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Se vocês (tentar) <input type="text" id="sm5-1" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> , sei que vão conseguir!</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Depois que nós (implementar) <input type="text" id="sm5-2" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> o novo projeto da empresa, ela passará a ser reconhecida como ecológica.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Se você (poder) <input type="text" id="sm5-3" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> comprar aquela máquina de lavar, vai perceber uma grande diferença no consumo de energia.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Todos os edifícios terão que se adaptar logo que o novo regulamento (sair) <input type="text" id="sm5-4" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> .</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Quando os meus filhos (estar) <input type="text" id="sm5-5" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> em casa, vamos conversar sobre as novas regras do consumo de luz e água.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Na próxima vez que eu (fazer) <input type="text" id="sm5-6" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> compras, vou reduzir o número de sacolas plásticas.</div></div>
+  <button class="check-btn" onclick="checkFut()">✓ Conferir respostas</button>
+  <div id="fut-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Futuro do subjuntivo ou outro tempo?</div>
+  <p style="font-size:13.5px;color:#888;">Escolha a forma correta. Atenção: nem toda frase fala do futuro!</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Assim que a reunião <select class="inl" id="sm6-1"><option value="">—</option><option value="terminar">terminar</option><option value="terminou">terminou</option><option value="terminava">terminava</option></select>, vou te ligar.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Se vocês <select class="inl" id="sm6-2"><option value="">—</option><option value="economizarem">economizarem</option><option value="economizaram">economizaram</option><option value="economizavam">economizavam</option></select> a água, a conta vai diminuir.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Logo que nós <select class="inl" id="sm6-3"><option value="">—</option><option value="lermos">lermos</option><option value="lemos">lemos</option><option value="líamos">líamos</option></select> o novo regulamento, vamos adaptar a empresa.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Ontem, quando eu <select class="inl" id="sm6-4"><option value="">—</option><option value="chegar">chegar</option><option value="cheguei">cheguei</option><option value="chegarei">chegarei</option></select> do trabalho, começou a chover.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Depois que eles <select class="inl" id="sm6-5"><option value="">—</option><option value="plantarem">plantarem</option><option value="plantaram">plantaram</option><option value="plantavam">plantavam</option></select> as árvores, a cidade ficará mais fresca.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Se você <select class="inl" id="sm6-6"><option value="">—</option><option value="puder">puder</option><option value="pôde">pôde</option><option value="podia">podia</option></select> fazer coleta seletiva, ajude os vizinhos a separar o lixo.</div></div>
+  <button class="check-btn" onclick="checkSel()">✓ Conferir respostas</button>
+  <div id="sel-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Para terminar — O ranking</div>
+  <div class="pcard" style="max-width:480px;margin:0 auto 14px;"><img src="https://images.pexels.com/photos/9037222/pexels-photo-9037222.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Voluntários limpando uma praia" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Quem viver verá! <span class="gl">(Time will tell!)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div class="grammar-box"><b>Sua tarefa:</b> depois de refletir sobre as circunstâncias ambientais que nos afetam hoje e que, possivelmente, nos afetarão no futuro, elabore, junto com a professora ou com colegas, um <b>ranking de eventos e consequências mais graves</b>. Para justificar seus critérios e escolhas, formule argumentos do tipo:<br>
+  <i>O desmatamento é o pior de todos os danos. Se não tivermos como filtrar o ar, vamos morrer intoxicados.</i><br>
+  <b>O futuro do subjuntivo pode te ajudar :)</b></div>
+  <div class="q"><textarea id="sm7-1" rows="10" style="width:100%;min-height:240px;" placeholder="1. … é o pior dos danos. Se… 2. …" oninput="wc('sm7-1','sm7-wc',0,0);rankCheck()"></textarea><div id="sm7-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="sm7-chk" class="expr-list"></div></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Se você quiser, a gente salva o mundo!” (BPHUB). Vídeo: TV Cultura, YouTube. Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid,lo,hi){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+function renderResult(id,ok,total,html){var res=document.getElementById(id),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+total+' corretas!':ok+' de '+total+' corretas — modelo:')+'</div>'+html;res.style.display='block';}
+function runSet(prefix,items,mode,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(prefix+(i+1)),raw=el.value,v=mode==='sel'?raw:norm(raw),filled=raw.trim().length>0,ok=filled&&a.keys.some(function(k){return v===k;});
+    el.classList.toggle('correct',ok);el.classList.toggle('wrong',filled&&!ok);
+    if(ok)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  renderResult(rid,ok_n,items.length,html);
+}
+var FOTOS=['desmatamento','reciclagem','escassez de água','reflorestamento','poluição','coleta seletiva','economizar água','inundação'];
+function checkFotos(){runSet('sm3-',FOTOS.map(function(n){return {keys:[n],show:'<b>'+n+'</b>'};}),'sel','fotos-result');}
+var FUT=[
+ {keys:['tentarem'],show:'Se vocês <b>tentarem</b>, sei que vão conseguir!'},
+ {keys:['implementarmos'],show:'Depois que nós <b>implementarmos</b> o novo projeto da empresa…'},
+ {keys:['puder'],show:'Se você <b>puder</b> comprar aquela máquina de lavar…'},
+ {keys:['sair'],show:'…logo que o novo regulamento <b>sair</b>.'},
+ {keys:['estiverem'],show:'Quando os meus filhos <b>estiverem</b> em casa…'},
+ {keys:['fizer'],show:'Na próxima vez que eu <b>fizer</b> compras…'}];
+function checkFut(){runSet('sm5-',FUT,'txt','fut-result');}
+var SEL=[
+ {keys:['terminar'],show:'Assim que a reunião <b>terminar</b>… (futuro do subjuntivo)'},
+ {keys:['economizarem'],show:'Se vocês <b>economizarem</b> a água… (futuro do subjuntivo)'},
+ {keys:['lermos'],show:'Logo que nós <b>lermos</b> o novo regulamento… (futuro do subjuntivo)'},
+ {keys:['cheguei'],show:'Ontem, quando eu <b>cheguei</b>… (passado: não é futuro do subjuntivo)'},
+ {keys:['plantarem'],show:'Depois que eles <b>plantarem</b> as árvores… (futuro do subjuntivo)'},
+ {keys:['puder'],show:'Se você <b>puder</b> fazer coleta seletiva… (futuro do subjuntivo, irregular)'}];
+function checkSel(){runSet('sm6-',SEL,'sel','sel-result');}
+function rankCheck(){
+  var t=' '+norm(document.getElementById('sm7-1').value)+' ';
+  var C=[['se',/ se /],['quando',/ quando /],['logo que',/ logo que /],['depois que',/ depois que /],['assim que',/ assim que /]];
+  var n=0,h='';
+  C.forEach(function(x){var c=(t.match(new RegExp(x[1].source,'g'))||[]).length;if(c>0)n++;h+='<span class="'+(c>0?'on':'')+'">'+(c>0?'✓ ':'○ ')+x[0]+(c>0?' ('+c+')':'')+'</span><br>';});
+  document.getElementById('sm7-chk').innerHTML='<b>Conectores usados: '+n+' / 3 (mínimo)</b><br>'+h;
+}
+rankCheck();
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['sm0-1', 'sm0-2', 'sm0-3', 'sm0-4', 'sm1-1', 'sm2-1', 'sm2-2', 'sm2-3', 'sm3-1', 'sm3-2', 'sm3-3', 'sm3-4', 'sm3-5', 'sm3-6', 'sm3-7', 'sm3-8', 'sm4-1', 'sm5-1', 'sm5-2', 'sm5-3', 'sm5-4', 'sm5-5', 'sm5-6', 'sm6-1', 'sm6-2', 'sm6-3', 'sm6-4', 'sm6-5', 'sm6-6', 'sm7-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
