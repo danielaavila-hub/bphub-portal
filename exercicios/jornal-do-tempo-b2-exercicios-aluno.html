@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jornal do tempo — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">Jornal do tempo <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">presente, passado e futuro</em></h1>
+  <div class="hero-sub">Manchete, título e subtítulo de uma notícia e os tempos compostos do modo indicativo.</div>
+  <div class="hero-tags"><span class="hero-tag">Notícia</span><span class="hero-tag">Manchete e subtítulo</span><span class="hero-tag">Tempos compostos</span><span class="hero-tag">80 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/17706652/pexels-photo-17706652.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Jornal e café sobre uma mesa" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">O que faz você começar a ler uma notícia? <span class="gl">(What makes you start reading a news story?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Pensemos juntos!</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Que critérios você utiliza para escolher um livro?</div><textarea id="jt0-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Na sua opinião, o título de um livro tem importância no momento da escolha?</div><textarea id="jt0-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>No caso de uma recomendação, faz diferença a pessoa que o recomenda: vendedor, amigo, <i>instagramer</i>…?</div><textarea id="jt0-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Quando o assunto é jornal (impresso ou digital): que critérios você utiliza para iniciar a leitura de uma notícia ou matéria de jornal?</div><textarea id="jt0-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Ao abrir um jornal, que temas chamam a sua atenção?</div><textarea id="jt0-5" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>No seu caso, o que é mais importante: as manchetes do dia ou as suas colunas de interesse?</div><textarea id="jt0-6" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Dê uma olhadinha nas manchetes</div>
+  <div class="grammar-box" style="line-height:2;"><b>1.</b> Cientistas têm alertado sobre o aumento da temperatura global.<br><b>2.</b> OSCAR: ao que parece, não tinham finalizado o roteiro antes de as filmagens começarem.<br><b>3.</b> O réu teria jurado inocência e chorado durante o mais longo julgamento da história.<br><b>4.</b> A missão espacial terá alcançado Marte até 2030.</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Qual delas mais te atrairia para a leitura do texto completo? Por quê?</div><textarea id="jt1-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Leia a notícia</div>
+  <p style="font-size:14.5px;">Agora, leia a notícia abaixo e tente associá-la a uma das manchetes.</p>
+  <div style="background:white;border:1px solid var(--light-gray);border-radius:14px;padding:22px 26px;font-size:14.5px;line-height:1.8;margin-bottom:10px;">
+    <p>Após anos de planejamento, testes e avanços tecnológicos, a missão espacial Aurora-9, coordenada por uma coalizão de agências espaciais internacionais, está próxima de atingir seu objetivo histórico. Segundo um relatório divulgado nesta semana, a nave <b>terá alcançado</b> a superfície de Marte até o final de 2030, e possivelmente até antes do previsto.</p>
+    <p>Ao que parece, desde o seu lançamento, em 2024, a Aurora-9 <b>teria percorrido</b> o espaço a uma velocidade constante, ultrapassando todas as etapas de checagem e correção de rota. Os engenheiros responsáveis pela missão afirmaram que a nave já <b>tinha cumprido</b> todos os testes críticos antes de sair da órbita terrestre, incluindo manobras complexas de propulsão e comunicação.</p>
+    <p>A comandante da missão, Helena Duarte, declarou em entrevista coletiva: “Estamos confiantes de que, até o final de 2030, a Aurora-9 <b>terá alcançado</b> seu destino com sucesso. Isso abrirá as portas para futuras missões tripuladas.”</p>
+    <p>O projeto representa um marco não só para a ciência, mas também para a colaboração global, já que, felizmente, <b>tem contado</b> com a participação de cientistas de diversos lugares do mundo, como Brasil, Alemanha, Japão, Canadá e Estados Unidos.</p>
+  </div>
+  <p style="font-size:12.5px;color:#999;">[Texto elaborado para fins didáticos]</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Qual manchete se associa a essa notícia?</div><div style="margin-top:8px;"><select class="inl" id="jt2-1"><option value="">—</option><option value="Cientistas têm alertado sobre o aumento da temperatura global.">Cientistas têm alertado sobre o aumento da temperatura global.</option><option value="OSCAR: ao que parece, não tinham finalizado o roteiro antes de as filmagens começarem.">OSCAR: ao que parece, não tinham finalizado o roteiro antes de as filmagens começarem.</option><option value="O réu teria jurado inocência e chorado durante o mais longo julgamento da história.">O réu teria jurado inocência e chorado durante o mais longo julgamento da história.</option><option value="A missão espacial terá alcançado Marte até 2030.">A missão espacial terá alcançado Marte até 2030.</option></select></div></div>
+  <div class="grammar-box"><b>Você reparou?</b> A manchete pode ser uma forma de chamar a atenção para a leitura de uma notícia, mas, em alguns casos, opera também como o <b>título</b> dela. Outro recurso importante é o <b>subtítulo</b>.</div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Qual deles é o subtítulo mais adequado à notícia que você acabou de ler?</div><div style="margin-top:8px;"><select class="inl" id="jt2-2" style="width:100%;max-width:100%;"><option value="">—</option><option value="Com mais de uma década de preparação, a missão interplanetária já ultrapassou os marcos previstos e deve atingir o solo marciano nos próximos meses.">Com mais de uma década de preparação, a missão interplanetária já ultrapassou os marcos previstos e deve atingir o solo marciano nos próximos meses.</option><option value="Estudos recentes indicam que os eventos climáticos extremos vêm se intensificando nas últimas décadas, reforçando os alertas feitos pela comunidade científica.">Estudos recentes indicam que os eventos climáticos extremos vêm se intensificando nas últimas décadas, reforçando os alertas feitos pela comunidade científica.</option><option value="Problemas no set teriam surgido por falta de planejamento e ajustes de última hora no enredo da superprodução.">Problemas no set teriam surgido por falta de planejamento e ajustes de última hora no enredo da superprodução.</option><option value="O caso, que chocou o país, já acumula mais de mil horas de depoimentos e deve seguir por mais algumas semanas até a sentença final.">O caso, que chocou o país, já acumula mais de mil horas de depoimentos e deve seguir por mais algumas semanas até a sentença final.</option></select></div></div>
+  <button class="check-btn" onclick="checkNot()">✓ Conferir respostas</button>
+  <div id="not-result" class="result-msg"></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Em duplas, pensem em outra manchete, título e subtítulo que poderiam ser aplicados ao mesmo texto. É o momento de usar a sua criatividade! Ao final, compartilhe as suas sugestões com os colegas.</div><textarea id="jt2-3" rows="4" style="width:100%;" placeholder="Manchete: … Título: … Subtítulo: …"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Os tempos compostos da notícia</div>
+  <p style="font-size:14.5px;">Volte ao texto e identifique, unicamente, os tempos compostos (as formas destacadas em negrito). Qual é o tempo de cada uma?</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>a nave <b>terá alcançado</b> a superfície de Marte</div><div style="margin-top:8px;"><select class="inl" id="jt3-1"><option value="">—</option><option value="pretérito perfeito composto">pretérito perfeito composto</option><option value="pretérito mais-que-perfeito composto">pretérito mais-que-perfeito composto</option><option value="futuro composto">futuro composto</option><option value="futuro do pretérito composto">futuro do pretérito composto</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>a Aurora-9 <b>teria percorrido</b> o espaço</div><div style="margin-top:8px;"><select class="inl" id="jt3-2"><option value="">—</option><option value="pretérito perfeito composto">pretérito perfeito composto</option><option value="pretérito mais-que-perfeito composto">pretérito mais-que-perfeito composto</option><option value="futuro composto">futuro composto</option><option value="futuro do pretérito composto">futuro do pretérito composto</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>a nave já <b>tinha cumprido</b> todos os testes</div><div style="margin-top:8px;"><select class="inl" id="jt3-3"><option value="">—</option><option value="pretérito perfeito composto">pretérito perfeito composto</option><option value="pretérito mais-que-perfeito composto">pretérito mais-que-perfeito composto</option><option value="futuro composto">futuro composto</option><option value="futuro do pretérito composto">futuro do pretérito composto</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>a Aurora-9 <b>terá alcançado</b> seu destino</div><div style="margin-top:8px;"><select class="inl" id="jt3-4"><option value="">—</option><option value="pretérito perfeito composto">pretérito perfeito composto</option><option value="pretérito mais-que-perfeito composto">pretérito mais-que-perfeito composto</option><option value="futuro composto">futuro composto</option><option value="futuro do pretérito composto">futuro do pretérito composto</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>cientistas… <b>tem contado</b> com a participação de…</div><div style="margin-top:8px;"><select class="inl" id="jt3-5"><option value="">—</option><option value="pretérito perfeito composto">pretérito perfeito composto</option><option value="pretérito mais-que-perfeito composto">pretérito mais-que-perfeito composto</option><option value="futuro composto">futuro composto</option><option value="futuro do pretérito composto">futuro do pretérito composto</option></select></div></div>
+  <button class="check-btn" onclick="checkTp()">✓ Conferir respostas</button>
+  <div id="tp-result" class="result-msg"></div>
+  <div class="grammar-box" style="margin-top:14px;"><b>Atenção:</b> na linguagem jornalística, o <b>futuro do pretérito composto</b> (<i>teria percorrido</i>, <i>teria jurado</i>) também é muito usado para informar algo que <b>ainda não foi confirmado</b>. <span class="gl">(Journalists use it to report unconfirmed information: “allegedly”.)</span></div>
+</section>
+<section>
+  <div class="sec-label">Relacione as informações</div>
+  <p style="font-size:14.5px;">Considere que a mesma característica pode estar associada a mais de um tempo verbal. Marque todos os tempos que se encaixam em cada característica.</p>
+  <div class="grammar-box" style="line-height:1.9;">
+    <b>pretérito perfeito composto:</b> <i>Joana tem estado mais atenta ultimamente.</i><br>
+    <b>pretérito mais-que-perfeito composto:</b> <i>Eu já tinha percebido sua mudança.</i><br>
+    <b>futuro composto:</b> <i>Até sábado, eu já terei terminado isto.</i><br>
+    <b>futuro do pretérito composto:</b> <i>Eles teriam colaborado conosco, mas…</i>
+  </div>
+  <div style="overflow-x:auto;"><table class="grammar" style="margin-bottom:12px;min-width:560px;">
+    <tr><th>Característica</th><th>pret. perfeito</th><th>pret. mais-que-perfeito</th><th>futuro</th><th>futuro do pretérito</th></tr>
+<tr id="mrow0"><td>formado pelo verbo <b>ter</b> + particípio</td><td style="text-align:center;"><input type="checkbox" id="m0c0" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m0c1" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m0c2" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m0c3" style="width:18px;height:18px;"></td></tr>
+<tr id="mrow1"><td>faz referência a um fato concluído</td><td style="text-align:center;"><input type="checkbox" id="m1c0" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m1c1" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m1c2" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m1c3" style="width:18px;height:18px;"></td></tr>
+<tr id="mrow2"><td>faz referência a um fato não concluído (repetido ou em continuidade)</td><td style="text-align:center;"><input type="checkbox" id="m2c0" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m2c1" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m2c2" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m2c3" style="width:18px;height:18px;"></td></tr>
+<tr id="mrow3"><td>fato que começa no passado e dura até o presente</td><td style="text-align:center;"><input type="checkbox" id="m3c0" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m3c1" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m3c2" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m3c3" style="width:18px;height:18px;"></td></tr>
+<tr id="mrow4"><td>fato anterior a outro fato passado</td><td style="text-align:center;"><input type="checkbox" id="m4c0" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m4c1" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m4c2" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m4c3" style="width:18px;height:18px;"></td></tr>
+<tr id="mrow5"><td>fato futuro anterior a outro momento futuro</td><td style="text-align:center;"><input type="checkbox" id="m5c0" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m5c1" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m5c2" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m5c3" style="width:18px;height:18px;"></td></tr>
+<tr id="mrow6"><td>levanta hipóteses (que não se concretizaram) sobre o passado</td><td style="text-align:center;"><input type="checkbox" id="m6c0" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m6c1" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m6c2" style="width:18px;height:18px;"></td><td style="text-align:center;"><input type="checkbox" id="m6c3" style="width:18px;height:18px;"></td></tr>
+  </table></div>
+  <button class="check-btn" onclick="checkMat()">✓ Conferir respostas</button>
+  <div id="mat-result" class="result-msg"></div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Que outras informações poderiam ser associadas a cada tempo? Que outras dicas de uso você poderia dar aos seus colegas?</div><textarea id="jt4-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Vamos praticar!</div>
+  <p style="font-size:13.5px;color:#888;">Complete as frases com qualquer tempo composto do indicativo. Considere o contexto e também as referências temporais.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Eu (sair) <input type="text" id="jt5-1" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> para caminhar, mas começou a chover.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Até 2030, Mariana já (participar) <input type="text" id="jt5-2" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> de dez maratonas internacionais.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Meus colegas (ouvir) <input type="text" id="jt5-3" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> podcasts brasileiros quase todos os dias.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Quando chegamos ao cinema, o filme já (começar) <input type="text" id="jt5-4" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Os vendedores já (vender) <input type="text" id="jt5-5" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> todas as passagens antes de a promoção acabar.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Alguém (ver) <input type="text" id="jt5-6" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> o Bruno nos últimos dias? Eu não!</div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>Até o final do mês, os estudantes acreditam que (concluir) <input type="text" id="jt5-7" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> o curso de português.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span>Os clientes disseram que (preferir) <input type="text" id="jt5-8" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> receber a informação completa no momento da compra.</div></div>
+  <button class="check-btn" onclick="checkGap()">✓ Conferir respostas</button>
+  <div id="gap-result" class="result-msg"></div>
+  <p style="font-size:13.5px;color:#888;margin-top:18px;">Se você acredita que ainda precisa de mais informações sobre as características e os usos de cada tempo, assista a estes vídeos: <a href="https://www.youtube.com/watch?v=bQNLWBGmSGM" target="_blank" rel="noopener">pretérito perfeito composto</a> · <a href="https://www.youtube.com/watch?v=MG0Vlx1vhBA" target="_blank" rel="noopener">pretérito mais-que-perfeito composto</a> · <a href="https://www.youtube.com/watch?v=5lEyuTueh10" target="_blank" rel="noopener">futuro composto e futuro do pretérito composto</a>.</p>
+</section>
+<section>
+  <div class="sec-label">Escreva a sua notícia</div>
+  <div class="pcard" style="max-width:420px;margin:0 auto 14px;"><img src="https://images.pexels.com/photos/7034734/pexels-photo-7034734.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mulher escrevendo em um caderno diante de um laptop" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Agora é a sua vez de escrever a notícia <span class="gl">(Now it’s your turn to write the news)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div class="grammar-box">Com o seu par, escolha <b>uma</b> das manchetes e explore o contexto ao máximo: imagine projeções para o futuro, possibilidades não realizadas no passado, o que tem sido feito sobre a situação etc. Considere também a intervenção de possíveis personagens (cientistas, advogados, diretor…). Pense se título e manchete serão os mesmos e se haverá subtítulo.<br><br>
+  <b>Atenção:</b> cada tempo composto do indicativo deve aparecer em pelo menos uma ocasião. Na próxima aula, entregue o seu texto à professora e conte para a turma a notícia que você criou. <b>Desafio:</b> que tal apresentá-la sem ler?</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Qual manchete vocês escolheram?</div><div style="margin-top:8px;"><select class="inl" id="jt6-1"><option value="">—</option><option value="Cientistas têm alertado sobre o aumento da temperatura global.">Cientistas têm alertado sobre o aumento da temperatura global.</option><option value="OSCAR: ao que parece, não tinham finalizado o roteiro antes de as filmagens começarem.">OSCAR: ao que parece, não tinham finalizado o roteiro antes de as filmagens começarem.</option><option value="O réu teria jurado inocência e chorado durante o mais longo julgamento da história.">O réu teria jurado inocência e chorado durante o mais longo julgamento da história.</option><option value="A missão espacial terá alcançado Marte até 2030.">A missão espacial terá alcançado Marte até 2030.</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Anotações: projeções, hipóteses, personagens, título e subtítulo.</div><textarea id="jt6-2" rows="4" style="width:100%;" placeholder="Anotações…"></textarea></div>
+  <div class="q"><div class="q-text"><span class="q-num">3.</span>Escreva aqui a sua notícia.</div><textarea id="jt6-3" rows="12" style="width:100%;min-height:280px;" placeholder="Manchete… Subtítulo… Texto da notícia…" oninput="wc('jt6-3','jt6-wc');recCheck()"></textarea><div id="jt6-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="jt6-chk" class="expr-list"></div></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Jornal do tempo: presente, passado e futuro” (BPHUB). Notícia elaborada para fins didáticos. Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+function renderResult(id,ok,total,html){var res=document.getElementById(id),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+total+' corretas!':ok+' de '+total+' corretas — modelo:')+'</div>'+html;res.style.display='block';}
+function runSet(prefix,items,mode,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(prefix+(i+1)),raw=el.value,v=mode==='sel'?raw:norm(raw),filled=raw.trim().length>0,ok=filled&&a.keys.some(function(k){return v===k;});
+    el.classList.toggle('correct',ok);el.classList.toggle('wrong',filled&&!ok);
+    if(ok)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  renderResult(rid,ok_n,items.length,html);
+}
+function checkNot(){var h='A missão espacial terá alcançado Marte até 2030.';var s='Com mais de uma década de preparação, a missão interplanetária já ultrapassou os marcos previstos e deve atingir o solo marciano nos próximos meses.';
+ var a=document.getElementById('jt2-1'),b=document.getElementById('jt2-2');
+ var items=[{el:a,k:h,show:'<b>Manchete:</b> “'+h+'”'},{el:b,k:s,show:'<b>Subtítulo:</b> “'+s+'”'}],ok=0,html='';
+ items.forEach(function(x,i){var good=x.el.value===x.k;x.el.classList.toggle('correct',good);x.el.classList.toggle('wrong',!!x.el.value&&!good);if(good)ok++;html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(good?'✓':'✗')+' '+x.show+'</div>';});
+ renderResult('not-result',ok,2,html);}
+var TP=[
+ {keys:['futuro composto'],show:'<b>terá alcançado</b> → futuro composto'},
+ {keys:['futuro do pretérito composto'],show:'<b>teria percorrido</b> → futuro do pretérito composto'},
+ {keys:['pretérito mais-que-perfeito composto'],show:'<b>tinha cumprido</b> → pretérito mais-que-perfeito composto'},
+ {keys:['futuro composto'],show:'<b>terá alcançado</b> → futuro composto'},
+ {keys:['pretérito perfeito composto'],show:'<b>tem contado</b> → pretérito perfeito composto'}];
+function checkTp(){runSet('jt3-',TP,'sel','tp-result');}
+var MAT=[[1,1,1,1],[0,1,1,0],[1,0,0,0],[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+function checkMat(){
+  var ok=0,html='';var names=['pret. perfeito','pret. mais-que-perfeito','futuro','futuro do pretérito'];
+  MAT.forEach(function(row,r){var good=true;row.forEach(function(v,c){var cb=document.getElementById('m'+r+'c'+c);if(cb.checked!==!!v)good=false;});
+    document.getElementById('mrow'+r).style.background=good?'#F3FBF5':'#FBF0EC';if(good)ok++;
+    var exp=row.map(function(v,c){return v?names[c]:null;}).filter(Boolean).join(', ');
+    html+='<div style="margin-bottom:8px;"><strong>'+(r+1)+'.</strong> '+(good?'✓':'✗')+' '+document.getElementById('mrow'+r).cells[0].innerHTML+' → <b>'+exp+'</b></div>';});
+  renderResult('mat-result',ok,MAT.length,html);}
+var GP=[
+ {keys:['teria saido'],show:'Eu <b>teria saído</b> para caminhar, mas começou a chover.'},
+ {keys:['tera participado'],show:'Até 2030, Mariana já <b>terá participado</b> de dez maratonas internacionais.'},
+ {keys:['tem ouvido'],show:'Meus colegas <b>têm ouvido</b> podcasts brasileiros quase todos os dias. (plural: <i>têm</i>, com acento)'},
+ {keys:['tinha comecado'],show:'Quando chegamos ao cinema, o filme já <b>tinha começado</b>.'},
+ {keys:['tinham vendido'],show:'Os vendedores já <b>tinham vendido</b> todas as passagens…'},
+ {keys:['tem visto'],show:'Alguém <b>tem visto</b> o Bruno nos últimos dias? Eu não!'},
+ {keys:['terao concluido'],show:'…os estudantes acreditam que <b>terão concluído</b> o curso de português.'},
+ {keys:['teriam preferido'],show:'Os clientes disseram que <b>teriam preferido</b> receber a informação completa…'}];
+function checkGap(){runSet('jt5-',GP,'txt','gap-result');}
+function recCheck(){
+  var t=' '+norm(document.getElementById('jt6-3').value)+' ';
+  var P=' [a-z]+(ado|ido|to|so|cho)(?= )';
+  var defs=[['pretérito perfeito composto (tem/têm + particípio)',new RegExp(' (tenho|tem|temos|tem) '+'[a-z]+(ado|ido|to|so)(?= )','g')],['pretérito mais-que-perfeito composto (tinha + particípio)',new RegExp(' (tinha|tinhas|tinhamos|tinham)'+P,'g')],['futuro composto (terá + particípio)',new RegExp(' (terei|teras|tera|teremos|terao)'+P,'g')],['futuro do pretérito composto (teria + particípio)',new RegExp(' (teria|terias|teriamos|teriam)'+P,'g')]];
+  var html='';defs.forEach(function(d){var n=(t.match(d[1])||[]).length;html+='<span class="'+(n>=1?'on':'')+'">'+(n>=1?'✓ ':'○ ')+d[0]+': '+n+' / 1</span><br>';});
+  document.getElementById('jt6-chk').innerHTML=html;
+}
+recCheck();
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['jt0-1', 'jt0-2', 'jt0-3', 'jt0-4', 'jt0-5', 'jt0-6', 'jt1-1', 'jt2-1', 'jt2-2', 'jt2-3', 'jt3-1', 'jt3-2', 'jt3-3', 'jt3-4', 'jt3-5', 'jt4-1', 'jt5-1', 'jt5-2', 'jt5-3', 'jt5-4', 'jt5-5', 'jt5-6', 'jt5-7', 'jt5-8', 'jt6-1', 'jt6-2', 'jt6-3'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
