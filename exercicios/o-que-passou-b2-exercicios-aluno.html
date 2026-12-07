@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O que passou... passou mesmo? — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">O que passou… passou mesmo? <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">pretérito perfeito e relações de trabalho</em></h1>
+  <div class="hero-sub">Sequência de reciclagem: o pretérito perfeito simples (regular e irregular) aplicado ao tema das características de personalidade, dos colegas de trabalho e dos chefes tóxicos.</div>
+  <div class="hero-tags"><span class="hero-tag">Pretérito perfeito simples</span><span class="hero-tag">Características de personalidade</span><span class="hero-tag">Chefes tóxicos</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/3860819/pexels-photo-3860819.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Grupo de colegas sorrindo e conversando em um escritório" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Como era a sua relação com os colegas? <span class="gl">(What was your relationship with your colleagues like?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Por que retomar o pretérito perfeito simples?</div>
+  <div class="grammar-box" style="line-height:1.9;">
+    <b>1.</b> É um dos tempos verbais mais utilizados em português.<br>
+    <b>2.</b> Apresenta uma grande quantidade de verbos irregulares.<br>
+    <b>3.</b> Pode ser empregado junto a outros tempos verbais, como o pretérito imperfeito do indicativo ou do subjuntivo.<br>
+    <b>4.</b> Registra um fato pontual, já concluído e sem relação com o presente.<br>
+    <b>5.</b> Determina padrões de conjugação de outros tempos verbais, como o imperfeito e o futuro do subjuntivo.<br>
+    <b>6.</b> Pode ser combinado com referências temporais que vão desde “faz 5 segundos” a “no século passado”.</div>
+</section>
+<section>
+  <div class="sec-label">Bora começar!</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Você já teve alguma experiência trabalhando em equipe, mesmo na escola ou na universidade? Como era a sua relação com os demais colegas?</div><textarea id="ps0-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>O que você fazia? E de que maneira a sua função se relacionava com a de outras pessoas?</div><textarea id="ps0-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Você acredita que o ambiente de trabalho seja um espaço apropriado para fazer amizades? Por quê?</div><textarea id="ps0-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Na sua opinião, o que poderia fazer de um colega de trabalho um bom amigo?</div><textarea id="ps0-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Vida pessoal e profissional: é possível (e necessário) separar as duas coisas? Por quê?</div><textarea id="ps0-5" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Características de personalidade</div>
+  <p style="font-size:14.5px;">Pense comigo: quem tem <b>empatia</b> é <b>empático(a)</b>… Transforme as demais palavras.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>proatividade</b> → <input type="text" id="ps1-1" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>pontualidade</b> → <input type="text" id="ps1-2" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>responsabilidade</b> → <input type="text" id="ps1-3" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>flexibilidade</b> → <input type="text" id="ps1-4" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>empatia</b> → <input type="text" id="ps1-5" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>resiliência</b> → <input type="text" id="ps1-6" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><b>criatividade</b> → <input type="text" id="ps1-7" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span><b>comprometimento</b> → <input type="text" id="ps1-8" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">9.</span><b>organização</b> → <input type="text" id="ps1-9" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+  <button class="check-btn" onclick="checkAd()">✓ Conferir respostas</button>
+  <div id="ad-result" class="result-msg"></div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Quais são as 6 características de personalidade que você gosta que os seus colegas de trabalho tenham? Use <i>Ele tem…</i> e <i>Ele é…</i>.</div><textarea id="ps2-1" rows="3" style="width:100%;" placeholder="Eu gosto de colegas que… Ele tem… Ele é…"></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Pensemos: e no caso de um chefe? Quais seriam as melhores características?</div><textarea id="ps2-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Chefes tóxicos</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Você já ouviu falar em chefes tóxicos? O que você sabe sobre eles?</div><textarea id="ps3-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Você já teve alguma experiência com chefe(s) tóxico(s) ou conhece alguém que já teve essa experiência? Fale um pouco sobre isso.</div><textarea id="ps3-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <p style="font-size:14.5px;margin-top:14px;">Você vai assistir duas vezes a um vídeo sobre um tipo de chefe em particular. Em seguida, responda às questões com as suas palavras.</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/z27mK5Md15U" title="O que fazer quando seu chefe é tóxico? | David Braga, headhunter" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “O que fazer quando seu chefe é tóxico? | David Braga, headhunter”, Cortes do Fala Luiz, YouTube.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Qual é o perfil do chefe abordado no vídeo? Descreva-o.</div><textarea id="ps4-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Quais são as consequências de um ambiente de trabalho tóxico para os funcionários?</div><textarea id="ps4-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Atualmente, como as empresas estão reagindo a esse tipo de liderança? O que você pensa sobre isso?</div><textarea id="ps4-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Atualmente, como os profissionais podem reagir a esse tipo de liderança? O que você pensa sobre isso?</div><textarea id="ps4-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugt',this,'💡 Conferir respostas','🙈 Esconder respostas')">💡 Conferir respostas</button>
+  <div id="sugt" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis (acrescente a sua opinião pessoal):</div>
+  <p><b>1.</b> O entrevistado se refere a chefes tóxicos, que podem ser autoritários, abusivos e desrespeitosos com os funcionários.</p>
+  <p><b>2.</b> Segundo o entrevistado, ao desvalorizar as pessoas e o trabalho da equipe, o chefe cria um ambiente negativo. Isso tem um grande impacto sobre os resultados e o faturamento da empresa.</p>
+  <p><b>3.</b> Atualmente, as empresas com uma visão mais estratégica estão identificando esse tipo de liderança e eliminando essas pessoas de seus quadros de funcionários.</p>
+  <p><b>4.</b> Os profissionais também podem se recusar a viver essa experiência: identificar esse tipo de liderança, propor o diálogo e, caso não haja mudanças, buscar ambientes mais favoráveis.</p></div>
+</section>
+<section>
+  <div class="sec-label">Quatro depoimentos</div>
+  <div class="pcard" style="max-width:420px;margin:0 auto 14px;"><img src="https://images.pexels.com/photos/6615223/pexels-photo-6615223.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Homem cansado diante de uma mesa de trabalho, à noite" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Você se identifica com alguma destas histórias? <span class="gl">(Do you identify with any of these stories?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div style="background:#F2F0E3;border-radius:14px;padding:16px;max-width:700px;font-size:14px;line-height:1.7;">
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;"><b>Lucas, 40, analista de sistemas</b><br>“Trabalhei durante dois anos em uma agência. No começo, meu chefe parecia simpático, mas depois começou a me sobrecarregar com tarefas que não eram minhas. Ele nunca elogiou meu trabalho e criticou até os pequenos detalhes. No final, eu pedi demissão por causa do estresse constante.”</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;"><b>Mariana, 32, designer</b><br>“No meu emprego anterior, meu chefe tratava a equipe com muita grosseria. Ele gritou com um colega na frente de todos e criou um clima de medo. Várias pessoas saíram da empresa em menos de seis meses. Eu fiquei, mas me arrependi.”</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;"><b>Thiago, 35, vendedor</b><br>“Durante o estágio, eu sofri muito com meu supervisor. Ele desconfiou das minhas capacidades e ignorou minhas ideias. Um dia, ele me culpou por algo que não fiz. Foi aí que eu percebi que precisava procurar outro trabalho.”</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;"><b>Ana, 28, recepcionista</b><br>“Trabalhei em uma loja onde o próprio gerente espalhava boatos sobre os funcionários e controlava tudo de forma excessiva. Ele até impediu que eu conversasse com colegas durante o expediente. Aquilo afetou minha saúde mental. Quando eu encontrei outra oportunidade, fui sem olhar para trás.”</div>
+  </div>
+  <p style="font-size:12.5px;color:#999;">[Depoimentos elaborados para fins didáticos]</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Você se identifica com alguma dessas pessoas? Por quê?</div><textarea id="ps5-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <div class="grammar-box"><b>Repare:</b> para relatar um fato já ocorrido, utilizamos o passado (ou pretérito). O <b>pretérito perfeito simples</b> pode ser uma boa opção nesses casos. Mas, atenção: muitas vezes ele pode ser <b>combinado com outros tempos verbais</b>! Observe:<br><br>
+  “Trabalhei <span class="gl" style="font-style:normal;">(perfeito)</span> em uma loja onde o próprio gerente <b>espalhava</b> <span class="gl" style="font-style:normal;">(imperfeito)</span> boatos sobre os funcionários e <b>controlava</b> <span class="gl" style="font-style:normal;">(imperfeito)</span> tudo de forma excessiva. Ele até <b>impediu</b> <span class="gl" style="font-style:normal;">(perfeito)</span> que eu <b>conversasse</b> <span class="gl" style="font-style:normal;">(imperfeito do subjuntivo)</span> com colegas durante o expediente. Aquilo <b>afetou</b> <span class="gl" style="font-style:normal;">(perfeito)</span> minha saúde mental.”</div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Agora é a sua vez! Selecione um dos depoimentos, revise-o e indique que verbos e tempos verbais aparecem ali. Compartilhe com os colegas.</div><textarea id="ps5-2" rows="4" style="width:100%;" placeholder="Depoimento de… Verbos no pretérito perfeito: … Verbos no pretérito imperfeito: …"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Vamos conjugar!</div>
+  <p style="font-size:13.5px;color:#888;">Leia os relatos e conjugue os verbos destacados no pretérito perfeito.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Eu <b>(comprar)</b> <input type="text" id="ps6-1" style="width:110px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> o curso na semana passada e <b>(aprender)</b> <input type="text" id="ps6-2" style="width:110px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> muito mais do que esperava. A equipe <b>(ser)</b> <input type="text" id="ps6-3" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> super atenciosa e <b>(responder)</b> <input type="text" id="ps6-4" style="width:110px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> todas as minhas dúvidas.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Meu chefe me <b>(ensinar)</b> <input type="text" id="ps6-5" style="width:110px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> a dividir melhor meu tempo entre meu trabalho e minha vida pessoal. Eu <b>(curtir)</b> <input type="text" id="ps6-6" style="width:100px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> muito os anos em que <b>(atender)</b> <input type="text" id="ps6-7" style="width:100px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> naquela loja.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Eu <b>(contratar)</b> <input type="text" id="ps6-8" style="width:110px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> a consultoria em março e <b>(obter)</b> <input type="text" id="ps6-9" style="width:100px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> resultados excelentes. Eles <b>(analisar)</b> <input type="text" id="ps6-10" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> meu caso com muito cuidado e me <b>(dar)</b> <input type="text" id="ps6-11" style="width:100px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> ótimas orientações.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Nós <b>(ser)</b> <input type="text" id="ps6-12" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> amigos há muitos anos. Infelizmente, <b>(brigar)</b> <input type="text" id="ps6-13" style="width:100px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> e <b>(esquecer-se)</b> <input type="text" id="ps6-14" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> totalmente um do outro. Sérgio <b>(ser)</b> <input type="text" id="ps6-15" style="width:90px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> uma pessoa muito importante para mim.</div></div>
+  <button class="check-btn" onclick="checkPf()">✓ Conferir respostas</button>
+  <div id="pf-result" class="result-msg"></div>
+  <div class="grammar-box" style="margin-top:14px;"><b>Observe:</b><br>
+  <b>Verbos regulares:</b> comprar, brigar, responder, aprender, curtir…<br>
+  <b>Verbos irregulares:</b> ser, obter, dar…</div>
+  <p style="font-size:13.5px;color:#888;margin-top:22px;">Você se lembra de como se conjugam esses e outros verbos irregulares? Diga como se conjugam no pretérito perfeito simples.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>IR</b> – você: <input type="text" id="ps7-1" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>DORMIR</b> – eu: <input type="text" id="ps7-2" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>FAZER</b> – nós: <input type="text" id="ps7-3" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>LIMPAR</b> – nós: <input type="text" id="ps7-4" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>DIVIDIR</b> – eles: <input type="text" id="ps7-5" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>SABER</b> – eu: <input type="text" id="ps7-6" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><b>DESCER</b> – ele: <input type="text" id="ps7-7" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span><b>SAIR</b> – você: <input type="text" id="ps7-8" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">9.</span><b>PROPOR</b> – ela: <input type="text" id="ps7-9" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">10.</span><b>TER</b> – a gente: <input type="text" id="ps7-10" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+  <button class="check-btn" onclick="checkCj()">✓ Conferir respostas</button>
+  <div id="cj-result" class="result-msg"></div>
+  <p style="font-size:13.5px;color:#888;margin-top:22px;">Classifique estes verbos no pretérito perfeito: regulares ou irregulares?</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>ir</b></div><div style="margin-top:8px;"><select class="inl" id="ps8-1"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>fazer</b></div><div style="margin-top:8px;"><select class="inl" id="ps8-2"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>limpar</b></div><div style="margin-top:8px;"><select class="inl" id="ps8-3"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>dividir</b></div><div style="margin-top:8px;"><select class="inl" id="ps8-4"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>saber</b></div><div style="margin-top:8px;"><select class="inl" id="ps8-5"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>descer</b></div><div style="margin-top:8px;"><select class="inl" id="ps8-6"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><b>propor</b></div><div style="margin-top:8px;"><select class="inl" id="ps8-7"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span><b>ter</b></div><div style="margin-top:8px;"><select class="inl" id="ps8-8"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+  <button class="check-btn" onclick="checkRg()">✓ Conferir respostas</button>
+  <div id="rg-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">E para terminar… chega mais!</div>
+  <div class="grammar-box">Agora que já falamos sobre as características de personalidade associadas ao trabalho e exploramos o uso do pretérito perfeito simples por meio de breves relatos pessoais (depoimentos), é hora de colocar tudo isso em prática! Assistam duas vezes ao vídeo e coloquem-se no lugar de um dos personagens mencionados: <b>o padre Fábio de Melo</b>, <b>o gerente de uma cafeteria em Joinville</b> ou <b>o bispo de Santa Catarina</b>. Façam um depoimento de aproximadamente <b>100 palavras</b> apresentando a sua versão dos fatos. Nele, relatem o ocorrido, dando destaque aos fatos, ao comportamento dos envolvidos e ao que tudo isso diz sobre eles. <b>O pretérito perfeito vai te ajudar!</b> Ao final, compartilhem o depoimento com os colegas.<br><br>
+  <b>Atenção:</b> este é um exercício de língua. Use apenas os fatos apresentados no vídeo e não acrescente acusações.</div>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/iLwe8lz1kNo" title="Padre Fábio de Melo é denunciado ao Vaticano: o que acontece agora?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Padre Fábio de Melo é denunciado ao Vaticano: o que acontece agora?”, Metrópoles, YouTube.</p>
+  <div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui o seu depoimento (cerca de 100 palavras).</div><textarea id="ps9-1" rows="8" style="width:100%;min-height:200px;" placeholder="Eu fui… Naquele dia, cheguei… Percebi que…" oninput="wc('ps9-1','ps9-wc');recCheck()"></textarea><div id="ps9-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="ps9-chk" class="expr-list"></div></div>
+  <p style="text-align:center;font-family:'Trirong',serif;font-size:20px;margin-top:22px;">…e fui!</p>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “O que passou… passou mesmo?” (BPHUB) e nos vídeos do canal Cortes do Fala Luiz e do Metrópoles (YouTube). Depoimentos elaborados para fins didáticos. Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:…]/g,'').replace(/\s+/g,' ').trim();}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+function renderResult(id,ok,total,html){var res=document.getElementById(id),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+total+' corretas!':ok+' de '+total+' corretas — modelo:')+'</div>'+html;res.style.display='block';}
+function runSet(prefix,items,mode,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(prefix+(i+1)),raw=el.value,v=mode==='sel'?raw:norm(raw),filled=raw.trim().length>0,ok=filled&&a.keys.some(function(k){return v===k;});
+    el.classList.toggle('correct',ok);el.classList.toggle('wrong',filled&&!ok);
+    if(ok)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  renderResult(rid,ok_n,items.length,html);
+}
+function ad(n,a,k){return {keys:k,show:n+' → <b>'+a+'</b>'};}
+var AD=[ad('proatividade','proativo(a)',['proativo','proativa','proativo a','proativo(a)','proativo/a']),ad('pontualidade','pontual',['pontual']),ad('responsabilidade','responsável',['responsavel']),ad('flexibilidade','flexível',['flexivel']),ad('empatia','empático(a)',['empatico','empatica','empatico a','empatico(a)','empatico/a']),ad('resiliência','resiliente',['resiliente']),ad('criatividade','criativo(a)',['criativo','criativa','criativo a','criativo(a)','criativo/a']),ad('comprometimento','comprometido(a)',['comprometido','comprometida','comprometido a','comprometido(a)','comprometido/a']),ad('organização','organizado(a)',['organizado','organizada','organizado a','organizado(a)','organizado/a'])];
+function checkAd(){runSet('ps1-',AD,'txt','ad-result');}
+var PF=[['comprei'],['aprendi'],['foi'],['respondeu'],['ensinou'],['curti'],['atendi'],['contratei'],['obtive'],['analisaram'],['deram'],['fomos'],['brigamos'],['nos esquecemos','esquecemo-nos'],['foi']].map(function(k){return {keys:k,show:'<b>'+k[0]+'</b>'};});
+function checkPf(){runSet('ps6-',PF,'txt','pf-result');}
+var CJ=[['foi','ir – você'],['dormi','dormir – eu'],['fizemos','fazer – nós'],['limpamos','limpar – nós'],['dividiram','dividir – eles'],['soube','saber – eu'],['desceu','descer – ele'],['saiu','sair – você'],['propos','propor – ela (propôs)'],['teve','ter – a gente']].map(function(p){return {keys:[p[0]],show:p[1]+' → <b>'+(p[0]=='propos'?'propôs':p[0])+'</b>'};});
+function checkCj(){runSet('ps7-',CJ,'txt','cj-result');}
+var RG=[['ir','irregular'],['fazer','irregular'],['limpar','regular'],['dividir','regular'],['saber','irregular'],['descer','regular'],['propor','irregular'],['ter','irregular']].map(function(p){return {keys:[p[1]],show:'<b>'+p[0]+'</b> → '+p[1]};});
+function checkRg(){runSet('ps8-',RG,'sel','rg-result');}
+function recCheck(){
+  var t=' '+norm(document.getElementById('ps9-1').value)+' ';
+  var all=t.match(/ [a-z]+(ei|ou|eu|iu|aram|eram|iram|emos|imos|oube|ez|eve|ois|ez)(?= )/g)||[];
+  var stop=[' meu',' seu',' eu',' ou',' teu',' judeu',' deus',' ceu',' mau',' pois',' mas',' vez',' voz',' luz'];
+  var n=all.filter(function(x){return stop.indexOf(x)<0;}).length;
+  document.getElementById('ps9-chk').innerHTML='<span class="'+(n>=5?'on':'')+'">'+(n>=5?'✓ ':'○ ')+'verbos no pretérito perfeito (fui, relatei, percebi, chegaram…): '+n+' / 5</span>';
+}
+recCheck();
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['ps0-1', 'ps0-2', 'ps0-3', 'ps0-4', 'ps0-5', 'ps1-1', 'ps1-2', 'ps1-3', 'ps1-4', 'ps1-5', 'ps1-6', 'ps1-7', 'ps1-8', 'ps1-9', 'ps2-1', 'ps2-2', 'ps3-1', 'ps3-2', 'ps4-1', 'ps4-2', 'ps4-3', 'ps4-4', 'ps5-1', 'ps5-2', 'ps6-1', 'ps6-2', 'ps6-3', 'ps6-4', 'ps6-5', 'ps6-6', 'ps6-7', 'ps6-8', 'ps6-9', 'ps6-10', 'ps6-11', 'ps6-12', 'ps6-13', 'ps6-14', 'ps6-15', 'ps7-1', 'ps7-2', 'ps7-3', 'ps7-4', 'ps7-5', 'ps7-6', 'ps7-7', 'ps7-8', 'ps7-9', 'ps7-10', 'ps8-1', 'ps8-2', 'ps8-3', 'ps8-4', 'ps8-5', 'ps8-6', 'ps8-7', 'ps8-8', 'ps9-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
