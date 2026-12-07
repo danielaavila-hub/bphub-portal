@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recordar é viver! — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">Recordar é viver! <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">saudade e orações reduzidas</em></h1>
+  <div class="hero-sub">A palavra “saudade”, a forma como os brasileiros lidam com ela e as orações reduzidas de infinitivo, gerúndio e particípio.</div>
+  <div class="hero-tags"><span class="hero-tag">Saudade</span><span class="hero-tag">Lembranças</span><span class="hero-tag">Orações reduzidas</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/307915/pexels-photo-307915.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mulher olhando pela janela sob a luz do fim da tarde" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Do que você sente saudade? <span class="gl">(What do you miss?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Para começar, converse com um colega</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Você já ouviu dizer que “Recordar é viver”? O que você acha que isso significa?</div><textarea id="rv0-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Você concorda com isso? Justifique.</div><textarea id="rv0-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Em que contextos essa frase poderia ser utilizada?</div><textarea id="rv0-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Qual é a lembrança mais marcante que você tem com a sua família ou os seus amigos?</div><textarea id="rv0-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">E continue…</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>E a palavra “saudade”, você já ouviu falar? O que ela significa?</div><textarea id="rv1-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Você sente saudade de alguma etapa da sua vida? Fale um pouco sobre ela.</div><textarea id="rv1-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Qual é o cheiro ou o sabor que te leva de volta a um momento especial? E que momento é esse?</div><textarea id="rv1-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Dado cultural</div>
+  <div class="grammar-box">Dizem que <b>saudade</b> é uma das palavras mais especiais da língua portuguesa. De maneira geral, ela representa um sentimento gerado pela distância de algo, de alguém ou de um momento importante de nossas vidas. Ela também pode ser entendida como uma mistura de tristeza, por essa mesma distância, mas também de alegria, pela importância do que foi vivido. É interessante notar que o termo “saudade” carece de uma tradução exata ou literal em várias outras línguas. Isso revela o modo singular como as culturas marcadas pela língua portuguesa lidam com suas memórias, sentimentos e vínculos afetivos.</div>
+  <p style="font-size:12.5px;color:#999;">[Texto elaborado para fins didáticos]</p>
+  <p style="font-size:14.5px;"><b>Este é o Joel!</b> Ele é mestrando em Estudos Culturais em uma universidade brasileira. A pesquisa dele gira em torno do modo como os brasileiros lidam com a saudade e da influência dela na produção cultural do país.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O que você acha que ele poderia encontrar em sua pesquisa?</div><textarea id="rv2-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Você conhece produções musicais ou literárias que façam alguma referência à saudade? Faça uma pesquisa rápida e compartilhe o resultado com os seus colegas.</div><textarea id="rv2-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">A pesquisa do Joel</div>
+  <p style="font-size:14.5px;">Como ferramenta para obter dados, Joel compartilhou um formulário com um grupo de pessoas entre 18 e 55 anos, para que respondessem à questão: <b>“Como você reage à saudade de alguém?”</b> Conheça algumas das respostas.</p>
+  <div style="background:#F2F0E3;border-radius:14px;padding:16px;max-width:620px;font-size:14px;line-height:1.7;">
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;">“<b>Escutando</b> músicas que me fazem lembrar da pessoa, às vezes chorando, às vezes sorrindo, sempre me sinto mais perto dela.”</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;">“Costumo escrever cartas <b>nunca enviadas</b>, colocando ali tudo o que estou sentindo.”</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;">“Gosto de visitar lugares que frequentávamos juntos. Isso traz uma sensação boa… <b>de a pessoa ainda estar</b> por perto.”</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;margin-bottom:8px;">“<b>Rezar e pedir</b> a Deus para cuidar da pessoa onde quer que ela esteja.”</div>
+    <div style="background:white;border-radius:10px;padding:10px 14px;"><b>“Tomada</b> por essa emoção, prefiro transformar a saudade em arte! Isso me ajuda a manter o vínculo vivo em mim.”</div>
+  </div>
+  <p style="font-size:12.5px;color:#999;">[Depoimentos elaborados para fins didáticos]</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Qual é a sua opinião sobre o comportamento das pessoas quando sentem saudade de alguém?</div><div style="margin-top:8px;"><select class="inl" id="rv3-1"><option value="">—</option><option value="Nada fora do normal">Nada fora do normal</option><option value="Parece com o modo como eu me comporto">Parece com o modo como eu me comporto</option><option value="Diferente do modo como eu me comporto">Diferente do modo como eu me comporto</option><option value="Pouco ou muito sensível">Pouco ou muito sensível</option><option value="Outra possibilidade">Outra possibilidade</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Explique a sua escolha. Se escolheu “outra possibilidade”, qual seria?</div><textarea id="rv3-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Você reparou nas orações destacadas?</div>
+  <p style="font-size:14.5px;">Encontre-as nos depoimentos e relacione cada oração destacada à forma desenvolvida correspondente.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><i>Escutando músicas que me fazem lembrar da pessoa…</i></div><div style="margin-top:8px;"><select class="inl" id="rv4-1" style="width:100%;max-width:100%;"><option value="">—</option><option value="Depois de ter sido tomada pela emoção, prefiro…">Depois de ter sido tomada pela emoção, prefiro…</option><option value="…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.">…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.</option><option value="Eu escuto músicas que me fazem lembrar da pessoa…">Eu escuto músicas que me fazem lembrar da pessoa…</option><option value="Eu rezo e peço a Deus para cuidar da pessoa…">Eu rezo e peço a Deus para cuidar da pessoa…</option><option value="Costumo escrever cartas que nunca foram enviadas…">Costumo escrever cartas que nunca foram enviadas…</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><i>Costumo escrever cartas nunca enviadas…</i></div><div style="margin-top:8px;"><select class="inl" id="rv4-2" style="width:100%;max-width:100%;"><option value="">—</option><option value="Depois de ter sido tomada pela emoção, prefiro…">Depois de ter sido tomada pela emoção, prefiro…</option><option value="…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.">…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.</option><option value="Eu escuto músicas que me fazem lembrar da pessoa…">Eu escuto músicas que me fazem lembrar da pessoa…</option><option value="Eu rezo e peço a Deus para cuidar da pessoa…">Eu rezo e peço a Deus para cuidar da pessoa…</option><option value="Costumo escrever cartas que nunca foram enviadas…">Costumo escrever cartas que nunca foram enviadas…</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><i>…Isso traz uma sensação boa… de a pessoa ainda estar por perto.</i></div><div style="margin-top:8px;"><select class="inl" id="rv4-3" style="width:100%;max-width:100%;"><option value="">—</option><option value="Depois de ter sido tomada pela emoção, prefiro…">Depois de ter sido tomada pela emoção, prefiro…</option><option value="…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.">…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.</option><option value="Eu escuto músicas que me fazem lembrar da pessoa…">Eu escuto músicas que me fazem lembrar da pessoa…</option><option value="Eu rezo e peço a Deus para cuidar da pessoa…">Eu rezo e peço a Deus para cuidar da pessoa…</option><option value="Costumo escrever cartas que nunca foram enviadas…">Costumo escrever cartas que nunca foram enviadas…</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><i>Rezar e pedir a Deus para cuidar da pessoa…</i></div><div style="margin-top:8px;"><select class="inl" id="rv4-4" style="width:100%;max-width:100%;"><option value="">—</option><option value="Depois de ter sido tomada pela emoção, prefiro…">Depois de ter sido tomada pela emoção, prefiro…</option><option value="…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.">…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.</option><option value="Eu escuto músicas que me fazem lembrar da pessoa…">Eu escuto músicas que me fazem lembrar da pessoa…</option><option value="Eu rezo e peço a Deus para cuidar da pessoa…">Eu rezo e peço a Deus para cuidar da pessoa…</option><option value="Costumo escrever cartas que nunca foram enviadas…">Costumo escrever cartas que nunca foram enviadas…</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><i>Tomada por essa emoção, prefiro…</i></div><div style="margin-top:8px;"><select class="inl" id="rv4-5" style="width:100%;max-width:100%;"><option value="">—</option><option value="Depois de ter sido tomada pela emoção, prefiro…">Depois de ter sido tomada pela emoção, prefiro…</option><option value="…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.">…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.</option><option value="Eu escuto músicas que me fazem lembrar da pessoa…">Eu escuto músicas que me fazem lembrar da pessoa…</option><option value="Eu rezo e peço a Deus para cuidar da pessoa…">Eu rezo e peço a Deus para cuidar da pessoa…</option><option value="Costumo escrever cartas que nunca foram enviadas…">Costumo escrever cartas que nunca foram enviadas…</option></select></div></div>
+  <button class="check-btn" onclick="checkRd()">✓ Conferir respostas</button>
+  <div id="rd-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Orações reduzidas</div>
+  <p style="font-size:14.5px;">Veja novos exemplos em que isso também acontece e observe as 3 formas verbais: <b>infinitivo</b>, <b>gerúndio</b> e <b>particípio</b>.</p>
+  <table class="grammar" style="margin-bottom:16px;">
+    <tr><th>Forma</th><th>Oração reduzida</th><th>Oração desenvolvida</th></tr>
+    <tr><td rowspan="2"><b>infinitivo</b></td><td>Preciso estudar <b>para passar</b> na prova.</td><td>Preciso estudar <b>para que eu passe</b> na prova.</td></tr>
+    <tr><td>É importante <b>manter</b> a calma!</td><td>É importante <b>que se mantenha</b> a calma!</td></tr>
+    <tr><td rowspan="2"><b>gerúndio</b></td><td><b>Caminhando</b> pela praia, lembrei do que aconteceu.</td><td><b>Enquanto caminhava</b> pela praia, lembrei do que aconteceu.</td></tr>
+    <tr><td><b>Lendo</b> cartas antigas, senti a saudade apertar.</td><td><b>Enquanto eu lia</b> cartas antigas, senti a saudade apertar.</td></tr>
+    <tr><td rowspan="2"><b>particípio</b></td><td><b>Cansado</b> da viagem, decidiu descansar.</td><td><b>Como estava cansado</b> da viagem, decidiu descansar.</td></tr>
+    <tr><td><b>Ferido</b>, o soldado foi atendido imediatamente.</td><td><b>Como havia sido ferido</b>, o soldado foi atendido imediatamente.</td></tr>
+  </table>
+  <div class="grammar-box">A essa estratégia de uso da língua chamamos de <b>oração reduzida</b> (de infinitivo, gerúndio ou particípio). Ela pode ser utilizada quando desejamos ser <b>mais concisos</b> e dar <b>maior fluidez</b> ao texto. <span class="gl">(Reduced clauses make the sentence shorter and smoother.)</span></div>
+  <p style="font-size:13.5px;color:#888;">Qual é a forma verbal da oração reduzida em destaque?</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>Para passar</b> na prova, preciso estudar.</div><div style="margin-top:8px;"><select class="inl" id="rv5-1"><option value="">—</option><option value="infinitivo">infinitivo</option><option value="gerúndio">gerúndio</option><option value="particípio">particípio</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>É importante <b>manter</b> a calma!</div><div style="margin-top:8px;"><select class="inl" id="rv5-2"><option value="">—</option><option value="infinitivo">infinitivo</option><option value="gerúndio">gerúndio</option><option value="particípio">particípio</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>Caminhando</b> pela praia, lembrei do que aconteceu.</div><div style="margin-top:8px;"><select class="inl" id="rv5-3"><option value="">—</option><option value="infinitivo">infinitivo</option><option value="gerúndio">gerúndio</option><option value="particípio">particípio</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>Lendo</b> cartas antigas, senti a saudade apertar.</div><div style="margin-top:8px;"><select class="inl" id="rv5-4"><option value="">—</option><option value="infinitivo">infinitivo</option><option value="gerúndio">gerúndio</option><option value="particípio">particípio</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>Cansado</b> da viagem, decidiu descansar.</div><div style="margin-top:8px;"><select class="inl" id="rv5-5"><option value="">—</option><option value="infinitivo">infinitivo</option><option value="gerúndio">gerúndio</option><option value="particípio">particípio</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>Ferido</b>, o soldado foi atendido imediatamente.</div><div style="margin-top:8px;"><select class="inl" id="rv5-6"><option value="">—</option><option value="infinitivo">infinitivo</option><option value="gerúndio">gerúndio</option><option value="particípio">particípio</option></select></div></div>
+  <button class="check-btn" onclick="checkFm()">✓ Conferir respostas</button>
+  <div id="fm-result" class="result-msg"></div>
+  <p style="font-size:13.5px;color:#888;margin-top:22px;">Agora, escolha a oração reduzida que corresponde à oração desenvolvida.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><i>Enquanto eu esperava o ônibus, lembrei da minha avó.</i></div><div style="margin-top:8px;"><select class="inl" id="rv6-1" style="width:100%;max-width:100%;"><option value="">—</option><option value="Esperando o ônibus, lembrei da minha avó.">Esperando o ônibus, lembrei da minha avó.</option><option value="Esperado o ônibus, lembrei da minha avó.">Esperado o ônibus, lembrei da minha avó.</option><option value="Esperar o ônibus, lembrei da minha avó.">Esperar o ônibus, lembrei da minha avó.</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><i>Como estava emocionada, ela não conseguiu falar.</i></div><div style="margin-top:8px;"><select class="inl" id="rv6-2" style="width:100%;max-width:100%;"><option value="">—</option><option value="Emocionada, ela não conseguiu falar.">Emocionada, ela não conseguiu falar.</option><option value="Emocionando, ela não conseguiu falar.">Emocionando, ela não conseguiu falar.</option><option value="Emocionar, ela não conseguiu falar.">Emocionar, ela não conseguiu falar.</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><i>É importante que a gente mantenha o contato.</i></div><div style="margin-top:8px;"><select class="inl" id="rv6-3" style="width:100%;max-width:100%;"><option value="">—</option><option value="É importante manter o contato.">É importante manter o contato.</option><option value="É importante mantendo o contato.">É importante mantendo o contato.</option><option value="É importante mantido o contato.">É importante mantido o contato.</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><i>Preciso trabalhar para que eu pague as contas.</i></div><div style="margin-top:8px;"><select class="inl" id="rv6-4" style="width:100%;max-width:100%;"><option value="">—</option><option value="Preciso trabalhar para pagar as contas.">Preciso trabalhar para pagar as contas.</option><option value="Preciso trabalhar para pagando as contas.">Preciso trabalhar para pagando as contas.</option><option value="Preciso trabalhar para pago as contas.">Preciso trabalhar para pago as contas.</option></select></div></div>
+  <button class="check-btn" onclick="checkRr()">✓ Conferir respostas</button>
+  <div id="rr-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Desafio: participe da pesquisa do Joel</div>
+  <div class="pcard" style="max-width:420px;margin:0 auto 14px;"><img src="https://images.pexels.com/photos/5207627/pexels-photo-5207627.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cartas antigas e fotografias sobre uma mesa de madeira" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">cartas, fotos, lembranças… <span class="gl">(letters, photos, memories…)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div class="grammar-box">Que tal participar da pesquisa do Joel respondendo à pergunta <b>“Como você reage à saudade de alguém?”</b>? Formule a sua resposta usando <b>uma ou mais orações reduzidas</b> e compartilhe com os seus colegas.</div>
+  <div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui a sua resposta para a pesquisa.</div><textarea id="rv7-1" rows="5" style="width:100%;" placeholder="Quando sinto saudade, costumo… Olhando fotos antigas… Para me sentir mais perto…" oninput="wc('rv7-1','rv7-wc');recCheck()"></textarea><div id="rv7-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="rv7-chk" class="expr-list"></div></div>
+</section>
+<section>
+  <div class="sec-label">Para além das reações: TOP 5 da saudade</div>
+  <div class="grammar-box">Façamos um <b>TOP 5 da saudade</b>! Quando você pensa no seu país e em tudo o que ele representa (amigos e familiares, lugares, hábitos…), quais seriam os <b>5 elementos campeões da saudade</b>? Faça o seu ranking e compartilhe com o seu grupo. Não se esqueça de contar um pouco sobre cada um dos 5 elementos e dizer por que ele faz (ou faria) tanta falta na sua vida.</div>
+  <div class="q"><div class="q-text"><span class="q-num">2.</span>Escreva aqui o seu TOP 5 da saudade.</div><textarea id="rv8-1" rows="10" style="width:100%;min-height:240px;" placeholder="1º… 2º… 3º… 4º… 5º…" oninput="wc('rv8-1','rv8-wc')"></textarea><div id="rv8-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div></div>
+  <p style="text-align:center;font-family:'Trirong',serif;font-size:20px;margin-top:22px;">Ai, que saudade que dá!</p>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Recordar é viver!” (BPHUB). Texto e depoimentos elaborados para fins didáticos. Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:…]/g,'').replace(/\s+/g,' ').trim();}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+function renderResult(id,ok,total,html){var res=document.getElementById(id),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+total+' corretas!':ok+' de '+total+' corretas — modelo:')+'</div>'+html;res.style.display='block';}
+function runSet(prefix,items,mode,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(prefix+(i+1)),raw=el.value,v=mode==='sel'?raw:norm(raw),filled=raw.trim().length>0,ok=filled&&a.keys.some(function(k){return v===k;});
+    el.classList.toggle('correct',ok);el.classList.toggle('wrong',filled&&!ok);
+    if(ok)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  renderResult(rid,ok_n,items.length,html);
+}
+var RD=[
+ ['Escutando músicas que me fazem lembrar da pessoa…','Eu escuto músicas que me fazem lembrar da pessoa…'],
+ ['Costumo escrever cartas nunca enviadas…','Costumo escrever cartas que nunca foram enviadas…'],
+ ['…Isso traz uma sensação boa… de a pessoa ainda estar por perto.','…Isso traz uma sensação boa… como se a pessoa ainda estivesse por perto.'],
+ ['Rezar e pedir a Deus para cuidar da pessoa…','Eu rezo e peço a Deus para cuidar da pessoa…'],
+ ['Tomada por essa emoção, prefiro…','Depois de ter sido tomada pela emoção, prefiro…']].map(function(p){return {keys:[p[1]],show:'<i>'+p[0]+'</i> → <b>'+p[1]+'</b>'};});
+function checkRd(){runSet('rv4-',RD,'sel','rd-result');}
+var FM=[['Para passar','infinitivo'],['manter','infinitivo'],['Caminhando','gerúndio'],['Lendo','gerúndio'],['Cansado','particípio'],['Ferido','particípio']].map(function(p){return {keys:[p[1]],show:'<b>'+p[0]+'</b> → '+p[1]};});
+function checkFm(){runSet('rv5-',FM,'sel','fm-result');}
+var RR=[
+ {keys:['Esperando o ônibus, lembrei da minha avó.'],show:'<b>Esperando</b> o ônibus, lembrei da minha avó. (gerúndio)'},
+ {keys:['Emocionada, ela não conseguiu falar.'],show:'<b>Emocionada</b>, ela não conseguiu falar. (particípio)'},
+ {keys:['É importante manter o contato.'],show:'É importante <b>manter</b> o contato. (infinitivo)'},
+ {keys:['Preciso trabalhar para pagar as contas.'],show:'Preciso trabalhar para <b>pagar</b> as contas. (infinitivo)'}];
+function checkRr(){runSet('rv6-',RR,'sel','rr-result');}
+function recCheck(){
+  var t=' '+norm(document.getElementById('rv7-1').value)+' ';
+  var n=(t.match(/ [a-z]+(ando|endo|indo|ondo)(?= )/g)||[]).length+(t.match(/ (para|de|ao|sem|antes de|depois de|apos) [a-z]+(ar|er|ir|or)(?= )/g)||[]).length+(t.match(/^ [a-z]+(ado|ada|ido|ida)(?= )/g)||[]).length;
+  document.getElementById('rv7-chk').innerHTML='<span class="'+(n>=1?'on':'')+'">'+(n>=1?'✓ ':'○ ')+'orações reduzidas (olhando…, para me sentir…, ao ver…): '+n+' / 1</span>';
+}
+recCheck();
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['rv0-1', 'rv0-2', 'rv0-3', 'rv0-4', 'rv1-1', 'rv1-2', 'rv1-3', 'rv2-1', 'rv2-2', 'rv3-1', 'rv3-2', 'rv4-1', 'rv4-2', 'rv4-3', 'rv4-4', 'rv4-5', 'rv5-1', 'rv5-2', 'rv5-3', 'rv5-4', 'rv5-5', 'rv5-6', 'rv6-1', 'rv6-2', 'rv6-3', 'rv6-4', 'rv7-1', 'rv8-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
