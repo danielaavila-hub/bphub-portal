@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Se cuida! — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">Se cuida! <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">hábitos saudáveis e nominais nus</em></h1>
+  <div class="hero-sub">Alimentação e estilo de vida saudável, vocabulário de hábitos e o uso de plural e nominal nu em frases sobre comida.</div>
+  <div class="hero-tags"><span class="hero-tag">Alimentação saudável</span><span class="hero-tag">Hábitos</span><span class="hero-tag">Nominal nu</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/14227485/pexels-photo-14227485.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Barraca de feira com frutas e legumes frescos" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">O que você levaria da feira para casa? <span class="gl">(What would you take home from the market?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Vamos conversar um pouco?</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Como você define um estilo de vida saudável no seu país? Quais elementos (como alimentação, exercícios, descanso) você considera essenciais?</div><textarea id="sc0-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Quais hábitos você pratica diariamente para manter o bem-estar? Em que aspectos a rotina de cuidar da saúde no Brasil difere daquela do seu país de origem? Como podemos aprender uns com os outros nesse sentido?</div><textarea id="sc0-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Como você define uma alimentação saudável? Quais são os alimentos ou práticas que sempre fazem parte dessa definição?</div><textarea id="sc0-3" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Quais são os pratos ou ingredientes mais tradicionais que você considera saudáveis? No Brasil, por exemplo, feijão, arroz, salada e carne formam um prato considerado completo. E no seu país?</div><textarea id="sc0-4" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Você percebe a influência de alimentos de outras culturas na sua dieta? Quais produtos ou tendências alimentares internacionais já fizeram parte da sua rotina?</div><textarea id="sc0-5" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Entrevista sobre alimentação</div>
+  <p style="font-size:14.5px;">Assista à entrevista e responda às perguntas. Ao final, participe do quiz proposto pela apresentadora!</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/Ltt6si2U39I" title="Comida de verdade 1: O que é alimentação saudável?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Comida de verdade 1: O que é alimentação saudável?”, canal Panelinha, YouTube.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O que é comida de verdade?</div><textarea id="sc1-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>O que são alimentos de verdade?</div><textarea id="sc1-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>O que são alimentos de mentira?</div><textarea id="sc1-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Por que devemos seguir padrões alimentares?</div><textarea id="sc1-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugs',this,'💡 Conferir respostas','🙈 Esconder respostas')">💡 Conferir respostas</button>
+  <div id="sugs" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis (há diferentes maneiras de elaborar a sua resposta):</div>
+  <p><b>1.</b> Comida de verdade é aquela que inclui alimentos de verdade. Em geral, é a comida que preparamos em casa.</p>
+  <p><b>2.</b> Alimentos de verdade são aqueles que não são industrializados.</p>
+  <p><b>3.</b> Alimentos de mentira são aqueles que contêm substâncias de uso industrial.</p>
+  <p><b>4.</b> Porque os padrões alimentares combinam os nutrientes necessários a cada população.</p></div>
+</section>
+<section>
+  <div class="sec-label">Vocabulário: alimentação e saúde</div>
+  <p style="font-size:14.5px;">Veja algumas palavras e expressões que podem ser usadas quando falamos de alimentação e saúde:</p>
+  <div class="pcards" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+<div class="grammar-box" style="margin:0;padding:14px 16px;text-align:center;"><b>grãos</b></div><div class="grammar-box" style="margin:0;padding:14px 16px;text-align:center;"><b>fibras</b></div><div class="grammar-box" style="margin:0;padding:14px 16px;text-align:center;"><b>vitaminas</b></div><div class="grammar-box" style="margin:0;padding:14px 16px;text-align:center;"><b>sais minerais</b></div><div class="grammar-box" style="margin:0;padding:14px 16px;text-align:center;"><b>aumento da saciedade</b></div><div class="grammar-box" style="margin:0;padding:14px 16px;text-align:center;"><b>alimentos in natura</b></div><div class="grammar-box" style="margin:0;padding:14px 16px;text-align:center;"><b>aditivos químicos</b></div><div class="grammar-box" style="margin:0;padding:14px 16px;text-align:center;"><b>alimentos processados</b></div>
+  </div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Em pares, pesquise e depois compartilhe com a turma <b>mais 8 palavras</b> que podem estar relacionadas ao tema de saúde e estilo de vida saudável.</div><textarea id="sc2-1" rows="2" style="width:100%;" placeholder="Escreva as palavras que você encontrou…"></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Escolha <b>pelo menos 6</b> dessas palavras e diga como elas estão relacionadas à saúde.</div><textarea id="sc2-2" rows="4" style="width:100%;" placeholder="Ex.: As fibras ajudam…"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Expressões para falar de hábitos saudáveis</div>
+  <p style="font-size:13.5px;color:#888;">Escolha o verbo adequado para completar cada expressão.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><select class="inl" id="sc3-1"><option value="">—</option><option value="adotar">adotar</option><option value="manter">manter</option><option value="incluir">incluir</option><option value="fazer">fazer</option><option value="priorizar">priorizar</option><option value="evitar">evitar</option><option value="preparar">preparar</option><option value="reduzir">reduzir</option><option value="aumentar">aumentar</option></select> hábitos saudáveis</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><select class="inl" id="sc3-2"><option value="">—</option><option value="adotar">adotar</option><option value="manter">manter</option><option value="incluir">incluir</option><option value="fazer">fazer</option><option value="priorizar">priorizar</option><option value="evitar">evitar</option><option value="preparar">preparar</option><option value="reduzir">reduzir</option><option value="aumentar">aumentar</option></select> uma dieta equilibrada</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><select class="inl" id="sc3-3"><option value="">—</option><option value="adotar">adotar</option><option value="manter">manter</option><option value="incluir">incluir</option><option value="fazer">fazer</option><option value="priorizar">priorizar</option><option value="evitar">evitar</option><option value="preparar">preparar</option><option value="reduzir">reduzir</option><option value="aumentar">aumentar</option></select> grãos integrais na alimentação</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><select class="inl" id="sc3-4"><option value="">—</option><option value="adotar">adotar</option><option value="manter">manter</option><option value="incluir">incluir</option><option value="fazer">fazer</option><option value="priorizar">priorizar</option><option value="evitar">evitar</option><option value="preparar">preparar</option><option value="reduzir">reduzir</option><option value="aumentar">aumentar</option></select> escolhas alimentares conscientes</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><select class="inl" id="sc3-5"><option value="">—</option><option value="adotar">adotar</option><option value="manter">manter</option><option value="incluir">incluir</option><option value="fazer">fazer</option><option value="priorizar">priorizar</option><option value="evitar">evitar</option><option value="preparar">preparar</option><option value="reduzir">reduzir</option><option value="aumentar">aumentar</option></select> alimentos naturais e frescos</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><select class="inl" id="sc3-6"><option value="">—</option><option value="adotar">adotar</option><option value="manter">manter</option><option value="incluir">incluir</option><option value="fazer">fazer</option><option value="priorizar">priorizar</option><option value="evitar">evitar</option><option value="preparar">preparar</option><option value="reduzir">reduzir</option><option value="aumentar">aumentar</option></select> alimentos industrializados</div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><select class="inl" id="sc3-7"><option value="">—</option><option value="adotar">adotar</option><option value="manter">manter</option><option value="incluir">incluir</option><option value="fazer">fazer</option><option value="priorizar">priorizar</option><option value="evitar">evitar</option><option value="preparar">preparar</option><option value="reduzir">reduzir</option><option value="aumentar">aumentar</option></select> refeições caseiras</div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span><select class="inl" id="sc3-8"><option value="">—</option><option value="adotar">adotar</option><option value="manter">manter</option><option value="incluir">incluir</option><option value="fazer">fazer</option><option value="priorizar">priorizar</option><option value="evitar">evitar</option><option value="preparar">preparar</option><option value="reduzir">reduzir</option><option value="aumentar">aumentar</option></select> o consumo de açúcar</div></div>
+<div class="q"><div class="q-text"><span class="q-num">9.</span><select class="inl" id="sc3-9"><option value="">—</option><option value="adotar">adotar</option><option value="manter">manter</option><option value="incluir">incluir</option><option value="fazer">fazer</option><option value="priorizar">priorizar</option><option value="evitar">evitar</option><option value="preparar">preparar</option><option value="reduzir">reduzir</option><option value="aumentar">aumentar</option></select> a ingestão de fibras</div></div>
+  <button class="check-btn" onclick="checkVb()">✓ Conferir respostas</button>
+  <div id="vb-result" class="result-msg"></div>
+<div class="q"><div class="q-text"><span class="q-num">10.</span>Em pares, usem as expressões acima e as palavras que vocês pesquisaram para descrever seus hábitos alimentares e como vocês desejam (ou não) mudá-los.</div><textarea id="sc3-10" rows="4" style="width:100%;" placeholder="Eu costumo… Quero… Preciso reduzir…"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Nominal nu</div>
+  <div class="pcard" style="max-width:420px;margin:0 auto 14px;"><img src="https://images.pexels.com/photos/7420514/pexels-photo-7420514.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tigelas com diferentes grãos integrais" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Esse é o André. Ele está tentando adotar hábitos mais saudáveis… <span class="gl">(This is André. He is trying to adopt healthier habits…)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div class="grammar-box" style="line-height:1.9;">
+    <b>1.</b> Hoje fui à feira e comprei <b>maçã</b>, <b>pêra</b> e <b>abacaxi</b>. Preciso incluir mais frutas na minha dieta!<br>
+    <b>2.</b> Também comprei <b>bananas</b>. Olha… na minha casa, não deixo faltar!
+  </div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Repare que os termos destacados em <b>1</b> aparecem no <b>singular</b>, enquanto em <b>2</b>, no <b>plural</b>. Por que você acha que ocorre essa variação? Você acredita que André comprou mais de uma unidade de cada fruta?</div><textarea id="sc4-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <div class="grammar-box"><b>O que é um nominal nu?</b> É uma expressão que funciona como um nome, mas aparece <b>sem artigos</b> como <i>o, a, um, uma</i>. Pode vir no singular ou no plural.</div>
+  <table class="grammar" style="margin-bottom:16px;">
+    <tr><th>Tipo</th><th>Exemplo</th><th>Interpretação</th></tr>
+    <tr><td><b>Singular nu</b></td><td>Comprei <b>abacaxi</b> na feira.</td><td>A quantidade é indeterminada: pode ser meio abacaxi, um ou mais de um.</td></tr>
+    <tr><td><b>Plural nu</b></td><td>Comprei <b>pêras</b> na feira.</td><td>A quantidade também é indeterminada, mas não foi apenas uma pêra.</td></tr>
+    <tr><td><b>Nomes massivos</b> (incontáveis)</td><td>Comprei <b>carnes</b> no supermercado.</td><td>O plural significa “tipos”: mais de um tipo de carne.</td></tr>
+  </table>
+  <div class="grammar-box"><b>E para o sentido genérico?</b> Podemos usar:<br>
+  <b>1.</b> o singular nu: <i>Banana tem potássio.</i><br>
+  <b>2.</b> o plural nu: <i>Bananas têm potássio.</i><br>
+  <b>3.</b> o nome com artigo, no singular ou no plural: <i>A banana tem potássio. / As bananas têm potássio.</i><br>
+  <b>4.</b> com nomes massivos, com ou sem artigo: <i>Leite é rico em cálcio. / O leite é rico em cálcio.</i><br>
+  <span style="font-size:13px;color:#777;">Ex.: Comi abacate com açúcar no lanche. (quantidade indeterminada: comi meio abacate, um ou mais de um)</span></div>
+  <p style="font-size:14.5px;"><b>Agora, veja as frases e escolha a interpretação em relação à quantidade:</b></p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>A loja vende queijos.</div><div style="margin-top:8px;"><select class="inl" id="sc5-1"><option value="">—</option><option value="Quantidade indefinida">Quantidade indefinida</option><option value="Mais de uma unidade">Mais de uma unidade</option><option value="Mais de um tipo">Mais de um tipo</option><option value="Sentido genérico">Sentido genérico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Meu nutricionista sugeriu o consumo de laranja no almoço.</div><div style="margin-top:8px;"><select class="inl" id="sc5-2"><option value="">—</option><option value="Quantidade indefinida">Quantidade indefinida</option><option value="Mais de uma unidade">Mais de uma unidade</option><option value="Mais de um tipo">Mais de um tipo</option><option value="Sentido genérico">Sentido genérico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>As frutas são ricas em vitaminas e fibras.</div><div style="margin-top:8px;"><select class="inl" id="sc5-3"><option value="">—</option><option value="Quantidade indefinida">Quantidade indefinida</option><option value="Mais de uma unidade">Mais de uma unidade</option><option value="Mais de um tipo">Mais de um tipo</option><option value="Sentido genérico">Sentido genérico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>A alface é a minha verdura preferida.</div><div style="margin-top:8px;"><select class="inl" id="sc5-4"><option value="">—</option><option value="Quantidade indefinida">Quantidade indefinida</option><option value="Mais de uma unidade">Mais de uma unidade</option><option value="Mais de um tipo">Mais de um tipo</option><option value="Sentido genérico">Sentido genérico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Café é uma bebida saudável, mas que deve ser consumida com moderação.</div><div style="margin-top:8px;"><select class="inl" id="sc5-5"><option value="">—</option><option value="Quantidade indefinida">Quantidade indefinida</option><option value="Mais de uma unidade">Mais de uma unidade</option><option value="Mais de um tipo">Mais de um tipo</option><option value="Sentido genérico">Sentido genérico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Tem abacaxi na geladeira.</div><div style="margin-top:8px;"><select class="inl" id="sc5-6"><option value="">—</option><option value="Quantidade indefinida">Quantidade indefinida</option><option value="Mais de uma unidade">Mais de uma unidade</option><option value="Mais de um tipo">Mais de um tipo</option><option value="Sentido genérico">Sentido genérico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>Coloquei as maçãs em cima da mesa.</div><div style="margin-top:8px;"><select class="inl" id="sc5-7"><option value="">—</option><option value="Quantidade indefinida">Quantidade indefinida</option><option value="Mais de uma unidade">Mais de uma unidade</option><option value="Mais de um tipo">Mais de um tipo</option><option value="Sentido genérico">Sentido genérico</option></select></div></div>
+  <button class="check-btn" onclick="checkInt()">✓ Conferir respostas</button>
+  <div id="int-result" class="result-msg"></div>
+  <p style="font-size:13.5px;color:#888;margin-top:22px;">Agora escolha a forma adequada.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Comprei <select class="inl" id="sc6-1"><option value="">—</option><option value="abacaxi">abacaxi</option><option value="abacaxis">abacaxis</option></select> na feira. Não sei se levei meio, um ou mais.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Na feira, comprei <select class="inl" id="sc6-2"><option value="">—</option><option value="banana">banana</option><option value="bananas">bananas</option></select>: levei uma dúzia.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><select class="inl" id="sc6-3"><option value="">—</option><option value="Leite">Leite</option><option value="Leites">Leites</option></select> é rico em cálcio.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>A loja vende <select class="inl" id="sc6-4"><option value="">—</option><option value="queijo">queijo</option><option value="queijos">queijos</option></select>: há de vários tipos.</div></div>
+  <button class="check-btn" onclick="checkNu()">✓ Conferir respostas</button>
+  <div id="nu-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Agora, vamos praticar um pouco mais!</div>
+  <div class="pcard" style="max-width:420px;margin:0 auto 14px;"><img src="https://images.pexels.com/photos/4050078/pexels-photo-4050078.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mulher preparando uma salada de legumes" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Uma campanha para cuidar de si <span class="gl">(A campaign to take care of yourself)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div class="grammar-box">Em grupos, elaborem um <b>cartaz digital</b> promovendo hábitos saudáveis. Vocês devem explorar textos e imagens, focando no objetivo da campanha escolhida (ex.: consumir alimentos <i>in natura</i>, comprar frutas da estação etc.).<br><br>
+  Depois de preparar o cartaz, apresentem-no nos moldes de uma campanha. Por isso, expor seus argumentos e convencer os demais é importante. <b>Todos os integrantes do grupo devem participar!</b><br><br>
+  E não esqueçam: <b>os nominais nus podem ajudar!</b></div>
+  <div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui o texto da sua campanha.</div><textarea id="sc7-1" rows="10" style="width:100%;min-height:240px;" placeholder="Campanha: … Fruta faz bem… Evite… Prepare refeições caseiras…" oninput="wc('sc7-1','sc7-wc');recCheck()"></textarea><div id="sc7-wc" style="font-size:12.5px;color:#999;margin-top:6px;"></div><div id="sc7-chk" class="expr-list"></div></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Se cuida!” (BPHUB) e no vídeo “Comida de verdade 1: O que é alimentação saudável?”, canal Panelinha (YouTube). Fotos: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[íi]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();}
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function wc(tid,cid){var t=document.getElementById(tid).value.trim();var n=t?t.split(/\s+/).length:0;document.getElementById(cid).textContent=n+' palavras';}
+function renderResult(id,ok,total,html){var res=document.getElementById(id),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+total+' corretas!':ok+' de '+total+' corretas — modelo:')+'</div>'+html;res.style.display='block';}
+function runSet(prefix,items,mode,rid){
+  var html='',ok_n=0;
+  items.forEach(function(a,i){
+    var el=document.getElementById(prefix+(i+1)),raw=el.value,v=mode==='sel'?raw:norm(raw),filled=raw.trim().length>0,ok=filled&&a.keys.some(function(k){return v===k;});
+    el.classList.toggle('correct',ok);el.classList.toggle('wrong',filled&&!ok);
+    if(ok)ok_n++;
+    html+='<div style="margin-bottom:8px;"><strong>'+(i+1)+'.</strong> '+(ok?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+a.show+'</div>';
+  });
+  renderResult(rid,ok_n,items.length,html);
+}
+var VB=[
+ {keys:['adotar','manter'],show:'<b>adotar</b> (ou manter) hábitos saudáveis'},
+ {keys:['manter','adotar'],show:'<b>manter</b> (ou adotar) uma dieta equilibrada'},
+ {keys:['incluir'],show:'<b>incluir</b> grãos integrais na alimentação'},
+ {keys:['fazer'],show:'<b>fazer</b> escolhas alimentares conscientes'},
+ {keys:['priorizar'],show:'<b>priorizar</b> alimentos naturais e frescos'},
+ {keys:['evitar','reduzir'],show:'<b>evitar</b> alimentos industrializados'},
+ {keys:['preparar'],show:'<b>preparar</b> refeições caseiras'},
+ {keys:['reduzir','evitar'],show:'<b>reduzir</b> o consumo de açúcar'},
+ {keys:['aumentar'],show:'<b>aumentar</b> a ingestão de fibras'}];
+function checkVb(){runSet('sc3-',VB,'sel','vb-result');}
+var INT=[
+ {keys:['Mais de um tipo'],show:'A loja vende queijos. → <b>mais de um tipo</b> de queijo.'},
+ {keys:['Quantidade indefinida'],show:'…consumo de laranja → <b>quantidade indefinida</b> (menos de uma laranja ou mais).'},
+ {keys:['Sentido genérico'],show:'As frutas são ricas… → <b>sentido genérico</b> (nome contável).'},
+ {keys:['Sentido genérico'],show:'A alface é a minha verdura preferida. → <b>sentido genérico</b> (nome massivo).'},
+ {keys:['Sentido genérico'],show:'Café é uma bebida saudável… → <b>sentido genérico</b> (nome massivo).'},
+ {keys:['Quantidade indefinida'],show:'Tem abacaxi na geladeira. → <b>quantidade indefinida</b>.'},
+ {keys:['Mais de uma unidade'],show:'Coloquei as maçãs… → <b>mais de uma unidade</b> (não pode ser só uma maçã).'}];
+function checkInt(){runSet('sc5-',INT,'sel','int-result');}
+var NU=[
+ {keys:['abacaxi'],show:'Comprei <b>abacaxi</b>… (singular nu: quantidade indeterminada)'},
+ {keys:['bananas'],show:'Comprei <b>bananas</b>… (plural nu: mais de uma)'},
+ {keys:['Leite'],show:'<b>Leite</b> é rico em cálcio. (nome massivo, sentido genérico)'},
+ {keys:['queijos'],show:'A loja vende <b>queijos</b>… (plural de nome massivo = tipos)'}];
+function checkNu(){runSet('sc6-',NU,'sel','nu-result');}
+function recCheck(){
+  var t=' '+norm(document.getElementById('sc7-1').value)+' ';
+  var n=(t.match(/ (adote|adotar|adotem|mantenha|manter|inclua|incluir|priorize|priorizar|evite|evitar|reduza|reduzir|prepare|preparar|aumente|aumentar) /g)||[]).length;
+  document.getElementById('sc7-chk').innerHTML='<span class="'+(n>=3?'on':'')+'">'+(n>=3?'✓ ':'○ ')+'expressões de hábitos saudáveis (evitar, incluir, priorizar…): '+n+' / 3</span>';
+}
+recCheck();
+
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['sc0-1', 'sc0-2', 'sc0-3', 'sc0-4', 'sc0-5', 'sc1-1', 'sc1-2', 'sc1-3', 'sc1-4', 'sc2-1', 'sc2-2', 'sc3-1', 'sc3-2', 'sc3-3', 'sc3-4', 'sc3-5', 'sc3-6', 'sc3-7', 'sc3-8', 'sc3-9', 'sc3-10', 'sc4-1', 'sc5-1', 'sc5-2', 'sc5-3', 'sc5-4', 'sc5-5', 'sc5-6', 'sc5-7', 'sc6-1', 'sc6-2', 'sc6-3', 'sc6-4', 'sc7-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
