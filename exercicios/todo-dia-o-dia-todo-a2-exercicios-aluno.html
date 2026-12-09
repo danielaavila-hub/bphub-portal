@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo dia × o dia todo — A2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #265B8B; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../a2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">A2</span>
+    <span class="badge badge-type">Gramática + Leitura</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">Todo dia × o dia todo <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">how often × how long</em></h1>
+  <div class="hero-sub">Learn the difference between <i>todo dia</i> (it repeats) and <i>o dia todo</i> (from beginning to end), and practice it with a text about a street vendor on Copacabana beach.</div>
+  <div class="hero-tags"><span class="hero-tag">todo / toda</span><span class="hero-tag">Expressões de tempo</span><span class="hero-tag">Rotina</span><span class="hero-tag">Leitura</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/12271543/pexels-photo-12271543.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vista aérea da praia de Copacabana, no Rio de Janeiro" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Copacabana, Rio de Janeiro <span class="gl">(Copacabana, Rio de Janeiro)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+  <div class="grammar-box" style="line-height:1.8;"><b>Nota cultural</b><br>Nas praias do Rio de Janeiro, o mate gelado e o biscoito Globo são clássicos. Os vendedores ambulantes andam na areia carregando galões de mate nos ombros e gritam: “Olha o mate!”. Para muitos cariocas, um dia de praia não está completo sem esse lanche.</div>
+</section>
+<section>
+  <div class="sec-label">Language note — todo dia × o dia todo</div>
+  <table style="width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;">
+    <tr><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"></th><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Meaning</th><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Think of it as…</th><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Example</th></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>todo dia</b></td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">every day</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">it <b>repeats</b>: Monday, Tuesday, Wednesday… (= <i>todos os dias</i>)</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><i>Eu tomo café <b>todo dia</b>.</i></td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>o dia todo</b></td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">all day long</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>one</b> day, from beginning to end (= <i>o dia inteiro</i>)</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><i>Ontem eu trabalhei <b>o dia todo</b>.</i></td></tr>
+  </table>
+  <div class="grammar-box" style="line-height:1.8;"><b>Quick tip:</b><br>• <b>No article</b>, with <i>todo/toda</i> <b>before</b> the noun → repetition (<i>how often?</i>)<br>• <b>Article (o/a)</b> + noun + <i>todo/toda</i> <b>after</b> it → the whole period (<i>how long?</i>)</div>
+  <p style="font-size:14.5px;margin-top:14px;">The same contrast works with other time words. <i>Todo/toda</i> agrees with the noun:</p>
+  <table style="width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;">
+    <tr><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">How often?</th><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">How long?</th></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">toda semana</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">a semana toda</td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">toda manhã</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">a manhã toda</td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">toda noite</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">a noite toda</td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">todo mês</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">o mês todo</td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">todo fim de semana</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">o fim de semana todo</td></tr>
+  </table>
+  <p style="font-size:13.5px;">⚠️ Grammar books also list <i>todo o dia</i> = “the whole day”. When spoken, though, it sounds almost the same as <i>todo dia</i>, so Brazilians usually say <b>o dia todo</b> for “all day”.</p>
+</section>
+<section>
+  <div class="sec-label">Vocabulário</div>
+  <table style="width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;">
+    <tr><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Português</th><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">English</th></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">o vendedor ambulante</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">street vendor</td></tr><tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">a areia</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">sand</td></tr><tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">o galão</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">large container, jug</td></tr><tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">o saco</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">bag</td></tr><tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">pesado</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">hard, heavy</td></tr><tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">cheio / cheia</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">full, crowded</td></tr><tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">cansado / cansada</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">tired</td></tr><tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">o protetor (solar)</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">sunscreen</td></tr><tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">descansar</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">to rest</td></tr>
+  </table>
+</section>
+<section>
+  <div class="sec-label">Texto — “Olha o mate!”</div>
+  <div style="background:#F2F0E3;border-radius:14px;padding:16px 20px;max-width:760px;font-size:14.5px;line-height:1.8;">
+  Meu nome é Robson, tenho 42 anos e sou vendedor de mate na praia de Copacabana, no Rio de Janeiro. Moro em São Gonçalo, uma cidade perto do Rio. <b>Todo dia</b>, eu acordo às cinco da manhã e pego o ônibus para Copacabana. Na praia, eu ando na areia <b>o dia todo</b> com dois galões de mate e um saco de biscoito Globo. É um trabalho pesado, mas eu adoro.<br><br>
+  No verão, eu trabalho <b>todo fim de semana</b>, porque a praia fica cheia. No ano passado, choveu <b>a semana toda</b> no Carnaval e eu quase não vendi nada. Foi difícil!<br><br>
+  <b>Toda noite</b>, eu volto para casa cansado. Minha esposa diz: “Robson, você fica no sol <b>o dia todo</b>! Você precisa usar protetor!” E eu uso, claro. <b>Toda segunda-feira</b> eu descanso: fico em casa <b>a manhã toda</b> e só saio à tarde.</div>
+  <p style="font-size:12.5px;color:#999;">[Texto elaborado para fins didáticos]</p>
+</section>
+<section>
+  <div class="sec-label">Exercise 1 — Read the text and answer the questions</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Onde o Robson trabalha? <i>(Where does Robson work?)</i></div><textarea id="td1-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>O Robson trabalha só de manhã? <i>(Does Robson work only in the morning?)</i></div><textarea id="td1-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Quando ele descansa? <i>(When does he rest?)</i></div><textarea id="td1-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Por que o Carnaval do ano passado foi difícil? <i>(Why was last year’s Carnival difficult?)</i></div><textarea id="td1-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('s1',this,'💡 Check answers','🙈 Hide answers')">💡 Check answers</button>
+  <div id="s1" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis:</div><p>1. Na praia de Copacabana, no Rio de Janeiro. · 2. Não, ele trabalha o dia todo. · 3. Toda segunda-feira. · 4. Porque choveu a semana toda e ele quase não vendeu nada.</p></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 2 — Find 8 time expressions with todo/toda in the text</div>
+  <p style="font-size:14.5px;">Write each one in the correct column.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>How often? (it repeats)</div><textarea id="td2-1" rows="3" style="width:100%;" placeholder="Write the expressions here..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>How long? (from beginning to end)</div><textarea id="td2-2" rows="3" style="width:100%;" placeholder="Write the expressions here..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('s2',this,'💡 Check answers','🙈 Hide answers')">💡 Check answers</button>
+  <div id="s2" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Answers:</div><p><b>How often:</b> todo dia · todo fim de semana · toda noite · toda segunda-feira.</p><p><b>How long:</b> o dia todo (2x) · a semana toda · a manhã toda.</p></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 3 — Choose the correct option</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O bebê chorou <select class="inl" id="td3-1"><option value="">—</option><option value="toda noite">toda noite</option><option value="a noite toda">a noite toda</option></select> e ninguém dormiu.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Eu ligo para a minha mãe <select class="inl" id="td3-2"><option value="">—</option><option value="toda noite">toda noite</option><option value="a noite toda">a noite toda</option></select>, depois do jantar.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Domingo passado, a Ana ficou no sofá <select class="inl" id="td3-3"><option value="">—</option><option value="todo dia">todo dia</option><option value="o dia todo">o dia todo</option></select> e assistiu a cinco filmes.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>O mercado da esquina abre <select class="inl" id="td3-4"><option value="">—</option><option value="todo dia">todo dia</option><option value="o dia todo">o dia todo</option></select>, inclusive sábado e domingo.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Nas férias, as crianças brincaram na piscina <select class="inl" id="td3-5"><option value="">—</option><option value="toda tarde">toda tarde</option><option value="a tarde toda">a tarde toda</option></select> e dormiram cedo.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>O Pedro lê o jornal <select class="inl" id="td3-6"><option value="">—</option><option value="todo dia">todo dia</option><option value="o dia todo">o dia todo</option></select>, no café da manhã.</div></div>
+  <button class="check-btn" onclick="checkE3()">✓ Check answers</button>
+  <div id="e3-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 4 — Complete the sentences</div>
+  <p style="font-size:14.5px;">Read each situation. Use the word in parentheses to complete the sentence with the correct expression. Pay attention to <i>todo/toda</i>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Em Florianópolis, choveu de segunda a domingo, sem parar. Choveu <input type="text" id="td4-1" style="width:210px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">. <i>(semana)</i></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>A Carla vai à academia na primeira semana, na segunda, na terceira e na quarta semana do mês. Ela vai à academia <input type="text" id="td4-2" style="width:210px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">. <i>(semana)</i></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>O Lucas estudou para a prova das oito da manhã até o meio-dia. Ele estudou <input type="text" id="td4-3" style="width:210px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">. <i>(manhã)</i></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>A Marta paga o aluguel no dia 5 de janeiro, de fevereiro, de março… Ela paga o aluguel <input type="text" id="td4-4" style="width:210px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">. <i>(mês)</i></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>O avô do Caio dorme depois do almoço na segunda, na terça, na quarta… Ele dorme <input type="text" id="td4-5" style="width:210px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">. <i>(tarde)</i></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Na viagem a Salvador, a família ficou no hotel de sexta a domingo, por causa da chuva. Eles ficaram no hotel <input type="text" id="td4-6" style="width:210px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">. <i>(fim de semana)</i></div></div>
+  <button class="check-btn" onclick="checkE4()">✓ Check answers</button>
+  <div id="e4-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 5 — Write one sentence in Portuguese for each situation</div>
+  <p style="font-size:14.5px;">Use a different time word in each sentence.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Something in your routine that happens every week.</div><textarea id="td5-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>A day you stayed at home all day: where were you, and why?</div><textarea id="td5-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Something that happens every night in your house.</div><textarea id="td5-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>A time it rained (or was very hot) the whole day or the whole weekend.</div><textarea id="td5-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('s5',this,'💡 Check answers','🙈 Hide answers')">💡 Check answers</button>
+  <div id="s5" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Exemplos (respostas pessoais):</div><p>1. Eu jogo futebol com meus amigos toda semana. · 2. Sábado passado, eu fiquei em casa o dia todo, porque estava doente. · 3. Toda noite, meu marido lê um livro antes de dormir. · 4. No meu aniversário, choveu o dia todo.</p></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material BPHUB. Texto elaborado para fins didáticos. Foto: Pexels.</p>
+
+</div>
+
+<script>
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function show(rid,ok,total,html){var res=document.getElementById(rid),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+total+' correct!':ok+' of '+total+' correct — model:')+'</div>'+html;res.style.display='block';}
+function mk(i,g,t){return '<div style="margin-bottom:8px;"><strong>'+i+'.</strong> '+(g?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+t+'</div>';}
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');}
+function chk(pre,K,rid,cmp){var ok=0,h='';K.forEach(function(k,i){var el=document.getElementById(pre+(i+1)),g=cmp(el.value,k);el.classList.toggle('correct',g);el.classList.toggle('wrong',!!el.value&&!g);if(g)ok++;h+=mk(i+1,g,'<b>'+k+'</b>');});show(rid,ok,K.length,h);}
+function checkE3(){chk('td3-',['a noite toda','toda noite','o dia todo','todo dia','a tarde toda','todo dia'],'e3-result',function(a,b){return a===b;});}
+function checkE4(){chk('td4-',['a semana toda','toda semana','a manhã toda','todo mês','toda tarde','o fim de semana todo'],'e4-result',function(a,b){return norm(a)===norm(b);});}
+</script>
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['td1-1', 'td1-2', 'td1-3', 'td1-4', 'td2-1', 'td2-2', 'td3-1', 'td3-2', 'td3-3', 'td3-4', 'td3-5', 'td3-6', 'td4-1', 'td4-2', 'td4-3', 'td4-4', 'td4-5', 'td4-6', 'td5-1', 'td5-2', 'td5-3', 'td5-4'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
