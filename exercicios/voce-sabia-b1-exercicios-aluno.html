@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Você sabia? — B1 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #967E63; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b1/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B1</span>
+    <span class="badge badge-type">Cultura + Acentuação</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">Você sabia? <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">Semana de Arte Moderna, citações e acentuação</em></h1>
+  <div class="hero-sub">Learn about the 1922 Modern Art Week, practice expressions to cite sources (<i>segundo, como afirma, de acordo com</i>) and review the rules of written accents in Portuguese.</div>
+  <div class="hero-tags"><span class="hero-tag">Semana de Arte Moderna</span><span class="hero-tag">Expressões de citação</span><span class="hero-tag">Regras de acentuação</span><span class="hero-tag">Compreensão leitora e auditiva</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/17907844/pexels-photo-17907844.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Visitantes em uma galeria de arte olhando quadros" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Uma revolução na arte brasileira <span class="gl">(A revolution in Brazilian art)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Antes de assistir</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Você já ouviu falar sobre a Semana de Arte Moderna? O que você sabe a respeito?</div><textarea id="vs0-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>E no seu país, qual movimento artístico marcou a sua história?</div><textarea id="vs0-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <p style="font-size:14.5px;margin-top:14px;">Watch the video and answer the questions.</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/vI6lvpa5DJE" title="Você sabe o que foi a semana de arte moderna de 1922?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Você sabe o que foi a semana de arte moderna de 1922?”, ARTEQUEACONTECE, YouTube.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Em que ano a Semana de Arte Moderna aconteceu?</div><textarea id="vs1-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Que reações ela causou?</div><textarea id="vs1-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>A Semana de Arte Moderna deu início a qual movimento artístico no Brasil?</div><textarea id="vs1-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>O que a arte desse período valorizava?</div><textarea id="vs1-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Qual tela se tornou símbolo desse movimento artístico?</div><textarea id="vs1-5" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugv',this,'💡 Check answers','🙈 Hide answers')">💡 Check answers</button>
+  <div id="sugv" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis:</div><p><b>1.</b> Em 1922. · <b>2.</b> Espanto e repúdio. · <b>3.</b> Ao Modernismo.</p><p><b>4.</b> O que era genuinamente brasileiro, em um momento no qual a Europa ainda era uma grande referência em muitos assuntos.</p><p><b>5.</b> Abaporu.</p></div>
+</section>
+<section>
+  <div class="sec-label">Leia sobre a Semana de 22</div>
+  <div style="background:#F2F0E3;border-radius:14px;padding:16px 20px;max-width:760px;font-size:14.5px;line-height:1.8;">
+  A Semana de Arte Moderna aconteceu em fevereiro de 1922, no Teatro Municipal de São Paulo, marcando o início de uma nova fase na cultura brasileira. O evento foi organizado por um grupo de jovens artistas e intelectuais que queriam romper com as tradições artísticas que predominavam até então e criar uma arte mais alinhada com a realidade brasileira.<br><br>
+  Na época, o Brasil já vivia um momento de grandes transformações sociais e políticas, com a urbanização e a industrialização crescendo rapidamente. Esse cenário influenciou diretamente os artistas, que começaram a buscar formas de expressão que refletissem essas mudanças. Entre os principais nomes da Semana, destacam-se Mário de Andrade, Oswald de Andrade, Tarsila do Amaral e Anita Malfatti.<br><br>
+  <b>Segundo</b> Oswald de Andrade, autor do Manifesto Pau-Brasil (1924), o Brasil precisava de uma arte genuinamente brasileira, baseada nas riquezas culturais do país e sem depender das influências europeias.<br><br>
+  Durante a Semana de Arte Moderna, os artistas apresentaram obras que rompiam com as convenções da arte clássica. Eles experimentaram novas técnicas, formas e linguagens, muitas vezes causando choque no público. Anita Malfatti, por exemplo, já havia sido criticada, em 1917, pelo escritor Monteiro Lobato por pinturas que fugiam dos padrões tradicionais.<br><br>
+  Os artistas também se dedicaram à música, à literatura e ao teatro, defendendo a liberdade de criação e a valorização dos elementos da cultura popular brasileira. <b>Como afirmou</b> Mário de Andrade, o movimento garantiu o direito permanente à pesquisa estética, a atualização da inteligência artística brasileira e a estabilização de uma consciência criadora nacional.<br><br>
+  A Semana de Arte Moderna foi um marco não apenas por introduzir novas formas de arte, mas também por provocar um debate sobre a identidade cultural do Brasil. <b>De acordo com</b> os historiadores, o modernismo abriu portas para uma reflexão profunda sobre o que significa ser brasileiro.</div>
+  <p style="font-size:12.5px;color:#999;">[Texto elaborado para fins didáticos]</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Qual foi o objetivo da Semana de Arte Moderna?</div><textarea id="vs2-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>O que Oswald de Andrade defendia em seu manifesto?</div><textarea id="vs2-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Por que a Semana de Arte Moderna foi um marco?</div><textarea id="vs2-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('sugt',this,'💡 Check answers','🙈 Hide answers')">💡 Check answers</button>
+  <div id="sugt" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis:</div><p><b>1.</b> O objetivo era romper com as tradições artísticas que predominavam até então e criar uma arte mais alinhada com a realidade brasileira.</p><p><b>2.</b> Ele defendia a criação de uma arte genuinamente brasileira.</p><p><b>3.</b> Foi um marco porque introduziu novas formas de arte e provocou um debate sobre a identidade cultural do Brasil.</p></div>
+</section>
+<section>
+  <div class="sec-label">Você notou? Expressões para citar</div>
+  <div class="grammar-box" style="line-height:1.9;">No texto, foram usadas algumas expressões para citar fontes:<br>
+  • <b>Segundo</b> Oswald de Andrade, o Brasil precisava de uma arte genuinamente brasileira.<br>
+  • <b>Como afirmou</b> Mário de Andrade, o movimento garantiu o direito permanente à pesquisa estética.<br>
+  • <b>De acordo com</b> os historiadores, o modernismo abriu portas para uma reflexão profunda…</div>
+  <p style="font-size:14.5px;margin-top:14px;"><b>Sua vez!</b> Pense em um grande acontecimento na história do seu país. Use as expressões <b>Segundo… / Como afirma… / De acordo com…</b> para contar o que dizem os especialistas sobre o evento. Faça uma breve pesquisa se for necessário. O que mais você pode contar sobre esse evento?</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva o seu texto.</div><textarea id="vs3-1" rows="5" style="width:100%;" placeholder="Segundo… / Como afirma… / De acordo com…"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">E as palavras acentuadas?</div>
+  <p style="font-size:14.5px;">Você observou que todas as palavras destacadas no texto original são acentuadas? De acordo com a posição da <b>sílaba tônica</b>, separe-as em 4 grupos: <b>oxítonas · paroxítonas · proparoxítonas · monossílabos tônicos</b> (palavras com apenas uma sílaba). Se necessário, revise a classificação das palavras <a href="https://youtu.be/2fo7MiHDJrQ" target="_blank" rel="noopener">neste vídeo</a>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>país</b> <select class="inl" id="vs4-1"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>artísticas</b> <select class="inl" id="vs4-2"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>início</b> <select class="inl" id="vs4-3"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>já</b> <select class="inl" id="vs4-4"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>época</b> <select class="inl" id="vs4-5"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>também</b> <select class="inl" id="vs4-6"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><b>cenário</b> <select class="inl" id="vs4-7"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span><b>políticas</b> <select class="inl" id="vs4-8"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">9.</span><b>até</b> <select class="inl" id="vs4-9"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">10.</span><b>influência</b> <select class="inl" id="vs4-10"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">11.</span><b>únicas</b> <select class="inl" id="vs4-11"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">12.</span><b>clássica</b> <select class="inl" id="vs4-12"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">13.</span><b>ingênua</b> <select class="inl" id="vs4-13"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">14.</span><b>técnicas</b> <select class="inl" id="vs4-14"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">15.</span><b>público</b> <select class="inl" id="vs4-15"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">16.</span><b>após</b> <select class="inl" id="vs4-16"><option value="">—</option><option value="oxítona">oxítona</option><option value="paroxítona">paroxítona</option><option value="proparoxítona">proparoxítona</option><option value="monossílabo tônico">monossílabo tônico</option></select></div></div>
+  <button class="check-btn" onclick="checkCl()">✓ Check answers</button>
+  <div id="cl-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Como acentuamos as palavras?</div>
+  <p style="font-size:14.5px;">Acentuamos as palavras de acordo com as <b>sílabas tônicas</b>. Veja algumas regras:</p>
+  <div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:14px;min-width:520px;">
+  <tr style="background:#F2F0E3;"><th style="padding:8px 12px;">Tipo</th><th style="padding:8px 12px;">Regra</th><th style="padding:8px 12px;">Exemplos</th></tr>
+  <tr><td style="padding:8px 12px;"><b>Monossílabos tônicos</b></td><td style="padding:8px 12px;">São sempre acentuados (com a, e, o: á/é/ó…).</td><td style="padding:8px 12px;">céu, pá, já, nó</td></tr>
+  <tr style="background:#FAF7F0;"><td style="padding:8px 12px;"><b>Oxítonas</b></td><td style="padding:8px 12px;">São acentuadas quando terminam em <b>a(s), e(s), o(s), em, ens</b>.</td><td style="padding:8px 12px;">está, sofá, café, avô</td></tr>
+  <tr><td style="padding:8px 12px;"><b>Paroxítonas</b></td><td style="padding:8px 12px;">São acentuadas quando terminam em <b>i(s), u(s), um, uns, l, n, r, x, ps</b>.</td><td style="padding:8px 12px;">câncer, difícil, móvel, tórax</td></tr>
+  <tr style="background:#FAF7F0;"><td style="padding:8px 12px;"><b>Proparoxítonas</b></td><td style="padding:8px 12px;">São sempre acentuadas.</td><td style="padding:8px 12px;">música, política, público, árvore</td></tr></table></div>
+  <p style="font-size:12.5px;color:#999;margin-top:6px;">Em uma próxima sequência, falaremos sobre a relação entre os encontros vocálicos e as regras de acentuação.</p>
+  <p style="font-size:14.5px;margin-top:18px;"><b>Agora é com você!</b> Escreva cada palavra com o acento correto, se necessário.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Na <input type="text" id="vs5-1" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">, os artistas modernistas buscavam romper com as tradições da Europa.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>As obras apresentadas durante a Semana causaram grande <input type="text" id="vs5-2" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> no <input type="text" id="vs5-3" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> conservador.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Anita Malfatti enfrentou duras <input type="text" id="vs5-4" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> por suas obras, <input type="text" id="vs5-5" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> que elas rompiam com o estilo <input type="text" id="vs5-6" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Oswald de Andrade, em seu Manifesto Pau-Brasil, <input type="text" id="vs5-7" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> defendia uma arte ingênua e nacional.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>O <input type="text" id="vs5-8" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> da Semana de Arte Moderna ficou chocado com as inovações nas <input type="text" id="vs5-9" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> <input type="text" id="vs5-10" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><input type="text" id="vs5-11" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> disso, segundo Mário de Andrade, o Brasil precisava realizar a <input type="text" id="vs5-12" style="width:120px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> tarefa de debater sua realidade cultural.</div></div>
+  <button class="check-btn" onclick="checkAc()">✓ Check answers</button>
+  <div id="ac-result" class="result-msg"></div>
+  <p style="font-size:12.5px;color:#999;">Neste exercício, os acentos contam: <i>ja</i> e <i>já</i> não são a mesma resposta.</p>
+</section>
+<section>
+  <div class="sec-label">Para terminar</div>
+  <div class="grammar-box">Para um pouco mais de prática, escolha uma <b>obra de arte moderna</b>, brasileira ou do seu país.<br>
+  1. Organizem-se em duplas e comparem as obras que vocês escolheram; decidam sobre qual vocês irão falar.<br>
+  2. Reflitam sobre os elementos principais da obra: <b>Qual é o seu contexto histórico? Que mensagem ou conceito ela tenta transmitir?</b><br>
+  3. Escrevam um <b>parágrafo explicativo</b> sobre ela, com uma escrita didática e formal, usando <b>expressões de citação</b>.<br>
+  4. Verifiquem a acentuação das palavras e apresentem o texto para a turma.</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui o seu parágrafo.</div><textarea id="vs6-1" rows="6" style="width:100%;" placeholder="A obra… foi pintada por… Segundo… De acordo com…"></textarea></div>
+  <p style="text-align:center;font-family:'Trirong',serif;font-size:19px;margin-top:22px;">Tupi or not tupi, that is the question!</p>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Você sabia?” (BPHUB) e no vídeo “Você sabe o que foi a semana de arte moderna de 1922?”, ARTEQUEACONTECE (YouTube). Texto elaborado para fins didáticos. Foto: Pexels.</p>
+
+</div>
+
+<script>
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function show(rid,ok,total,html){var res=document.getElementById(rid),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+total+' correct!':ok+' of '+total+' correct — model:')+'</div>'+html;res.style.display='block';}
+function mk(i,g,t){return '<div style="margin-bottom:8px;"><strong>'+i+'.</strong> '+(g?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+t+'</div>';}
+var CW=['país','artísticas','início','já','época','também','cenário','políticas','até','influência','únicas','clássica','ingênua','técnicas','público','após'];
+var CK=['oxítona','proparoxítona','paroxítona','monossílabo tônico','proparoxítona','oxítona','paroxítona','proparoxítona','oxítona','paroxítona','proparoxítona','proparoxítona','paroxítona','proparoxítona','proparoxítona','oxítona'];
+function checkCl(){var ok=0,h='';CK.forEach(function(k,i){var el=document.getElementById('vs4-'+(i+1)),g=el.value===k;el.classList.toggle('correct',g);el.classList.toggle('wrong',!!el.value&&!g);if(g)ok++;h+=mk(i+1,g,CW[i]+' → <b>'+k+'</b>');});show('cl-result',ok,CK.length,h);}
+var AK=['época','polêmica','público','críticas','já','clássico','já','público','técnicas','artísticas','Além','difícil'];
+function checkAc(){var ok=0,h='';AK.forEach(function(k,i){var el=document.getElementById('vs5-'+(i+1)),v=(el.value||'').trim().normalize('NFC'),g=!!v&&v.toLowerCase()===k.toLowerCase();el.classList.toggle('correct',g);el.classList.toggle('wrong',!!v&&!g);if(g)ok++;h+=mk(i+1,g,'<b>'+k+'</b>');});show('ac-result',ok,AK.length,h);}
+</script>
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['vs0-1', 'vs0-2', 'vs1-1', 'vs1-2', 'vs1-3', 'vs1-4', 'vs1-5', 'vs2-1', 'vs2-2', 'vs2-3', 'vs3-1', 'vs4-1', 'vs4-2', 'vs4-3', 'vs4-4', 'vs4-5', 'vs4-6', 'vs4-7', 'vs4-8', 'vs4-9', 'vs4-10', 'vs4-11', 'vs4-12', 'vs4-13', 'vs4-14', 'vs4-15', 'vs4-16', 'vs5-1', 'vs5-2', 'vs5-3', 'vs5-4', 'vs5-5', 'vs5-6', 'vs5-7', 'vs5-8', 'vs5-9', 'vs5-10', 'vs5-11', 'vs5-12', 'vs6-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
