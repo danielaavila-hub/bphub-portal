@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De onde você é? — A1 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #4E551D; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../a1/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">A1</span>
+    <span class="badge badge-type">Gramática + Vocabulário</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">De onde você é? <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">say where people are from</em></h1>
+  <div class="hero-sub">Learn the names of countries, continents and oceans, and use <i>de + article</i> (do, da, dos, das) to say where people are from.</div>
+  <div class="hero-tags"><span class="hero-tag">Países e continentes</span><span class="hero-tag">de + artigo</span><span class="hero-tag">Procedência</span><span class="hero-tag">20 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/31067412/pexels-photo-31067412.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mapa da América do Sul" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">A América do Sul <span class="gl">(South America)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 1 — A América do Sul</div>
+  <p style="font-size:14.5px;">Which of these countries are in South America? Choose the correct option.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>O Chile</b> <select class="inl" id="do1-1"><option value="">—</option><option value="South America">South America</option><option value="Not in South America">Not in South America</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>A Bolívia</b> <select class="inl" id="do1-2"><option value="">—</option><option value="South America">South America</option><option value="Not in South America">Not in South America</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>O Brasil</b> <select class="inl" id="do1-3"><option value="">—</option><option value="South America">South America</option><option value="Not in South America">Not in South America</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>O Peru</b> <select class="inl" id="do1-4"><option value="">—</option><option value="South America">South America</option><option value="Not in South America">Not in South America</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>A Venezuela</b> <select class="inl" id="do1-5"><option value="">—</option><option value="South America">South America</option><option value="Not in South America">Not in South America</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>O Uruguai</b> <select class="inl" id="do1-6"><option value="">—</option><option value="South America">South America</option><option value="Not in South America">Not in South America</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><b>O Japão</b> <select class="inl" id="do1-7"><option value="">—</option><option value="South America">South America</option><option value="Not in South America">Not in South America</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span><b>A Inglaterra</b> <select class="inl" id="do1-8"><option value="">—</option><option value="South America">South America</option><option value="Not in South America">Not in South America</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">9.</span><b>Os Estados Unidos</b> <select class="inl" id="do1-9"><option value="">—</option><option value="South America">South America</option><option value="Not in South America">Not in South America</option></select></div></div>
+  <button class="check-btn" onclick="checkE1()">✓ Check answers</button>
+  <div id="e1-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 2 — Countries and articles</div>
+  <p style="font-size:14.5px;">Countries usually take the definite article. Choose the correct article for each country.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><select class="inl" id="do2-1"><option value="">—</option><option value="o">o</option><option value="a">a</option><option value="os">os</option><option value="as">as</option></select> <b>Chile</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><select class="inl" id="do2-2"><option value="">—</option><option value="o">o</option><option value="a">a</option><option value="os">os</option><option value="as">as</option></select> <b>Bolívia</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><select class="inl" id="do2-3"><option value="">—</option><option value="o">o</option><option value="a">a</option><option value="os">os</option><option value="as">as</option></select> <b>Brasil</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><select class="inl" id="do2-4"><option value="">—</option><option value="o">o</option><option value="a">a</option><option value="os">os</option><option value="as">as</option></select> <b>Peru</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><select class="inl" id="do2-5"><option value="">—</option><option value="o">o</option><option value="a">a</option><option value="os">os</option><option value="as">as</option></select> <b>Venezuela</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><select class="inl" id="do2-6"><option value="">—</option><option value="o">o</option><option value="a">a</option><option value="os">os</option><option value="as">as</option></select> <b>Uruguai</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><select class="inl" id="do2-7"><option value="">—</option><option value="o">o</option><option value="a">a</option><option value="os">os</option><option value="as">as</option></select> <b>Japão</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span><select class="inl" id="do2-8"><option value="">—</option><option value="o">o</option><option value="a">a</option><option value="os">os</option><option value="as">as</option></select> <b>Inglaterra</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">9.</span><select class="inl" id="do2-9"><option value="">—</option><option value="o">o</option><option value="a">a</option><option value="os">os</option><option value="as">as</option></select> <b>Estados Unidos</b></div></div>
+  <button class="check-btn" onclick="checkE2()">✓ Check answers</button>
+  <div id="e2-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">De + artigo</div>
+  <p style="font-size:14.5px;">What if you want to say where people come from?</p>
+  <div class="grammar-box" style="line-height:1.9;"><b>José é do Uruguai.</b> <i>(José is from Uruguay.)</i><br>Whenever you find <b>de + article</b>, they join together:<br><b>DE + O = DO</b> &nbsp;·&nbsp; <b>DE + A = DA</b> &nbsp;·&nbsp; <b>DE + OS = DOS</b> &nbsp;·&nbsp; <b>DE + AS = DAS</b><br><br>Eu sou <b>do</b> Japão. &nbsp;·&nbsp; Ana é <b>da</b> América Latina. &nbsp;·&nbsp; John é <b>dos</b> Estados Unidos.</div>
+</section>
+<section>
+  <div class="sec-label">Exercise 3 — Try some examples yourself!</div>
+  <p style="font-size:14.5px;">Choose <b>do, da, dos</b> or <b>das</b>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Alejandro é <select class="inl" id="do3-1"><option value="">—</option><option value="do">do</option><option value="da">da</option><option value="dos">dos</option><option value="das">das</option></select> Peru. <span class="gl" style="color:#999;font-size:13px;">(Alejandro is from Peru.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Ana é <select class="inl" id="do3-2"><option value="">—</option><option value="do">do</option><option value="da">da</option><option value="dos">dos</option><option value="das">das</option></select> Chile. <span class="gl" style="color:#999;font-size:13px;">(Ana is from Chile.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Bia é <select class="inl" id="do3-3"><option value="">—</option><option value="do">do</option><option value="da">da</option><option value="dos">dos</option><option value="das">das</option></select> Venezuela. <span class="gl" style="color:#999;font-size:13px;">(Bia is from Venezuela.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Carla é <select class="inl" id="do3-4"><option value="">—</option><option value="do">do</option><option value="da">da</option><option value="dos">dos</option><option value="das">das</option></select> Brasil. <span class="gl" style="color:#999;font-size:13px;">(Carla is from Brazil.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>John é <select class="inl" id="do3-5"><option value="">—</option><option value="do">do</option><option value="da">da</option><option value="dos">dos</option><option value="das">das</option></select> Estados Unidos. <span class="gl" style="color:#999;font-size:13px;">(John is from the United States.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Eu sou <select class="inl" id="do3-6"><option value="">—</option><option value="do">do</option><option value="da">da</option><option value="dos">dos</option><option value="das">das</option></select> Japão. <span class="gl" style="color:#999;font-size:13px;">(I am from Japan.)</span></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>Ana é <select class="inl" id="do3-7"><option value="">—</option><option value="do">do</option><option value="da">da</option><option value="dos">dos</option><option value="das">das</option></select> América Latina. <span class="gl" style="color:#999;font-size:13px;">(Ana is from Latin America.)</span></div></div>
+  <button class="check-btn" onclick="checkE3()">✓ Check answers</button>
+  <div id="e3-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 4 — A América do Sul (text)</div>
+  <div class="grammar-box" style="line-height:1.8;">Please read the text and note: <b>continent names are feminine</b>, while <b>ocean names are masculine</b>.</div>
+  <div style="background:#F2F0E3;border-radius:14px;padding:16px 20px;max-width:760px;font-size:14.5px;line-height:1.8;margin-top:12px;">
+  <b>A América do Sul</b><br>A América do Sul é um continente. Tem dois oceanos: o Atlântico e o Pacífico e 12 países na América do Sul. As pessoas falam espanhol, português, francês e inglês. O continente americano também tem a América do Norte e a América Central.</div>
+  <p style="font-size:12.5px;color:#999;">[Texto elaborado para fins didáticos]</p>
+  <p style="font-size:14.5px;">True or false?</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>A América do Sul é um continente. <select class="inl" id="do4-1"><option value="">—</option><option value="True">True</option><option value="False">False</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>A América do Sul tem três oceanos. <select class="inl" id="do4-2"><option value="">—</option><option value="True">True</option><option value="False">False</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Na América do Sul tem 12 países. <select class="inl" id="do4-3"><option value="">—</option><option value="True">True</option><option value="False">False</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>As pessoas falam só espanhol e português. <select class="inl" id="do4-4"><option value="">—</option><option value="True">True</option><option value="False">False</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>O continente americano também tem a América do Norte e a América Central. <select class="inl" id="do4-5"><option value="">—</option><option value="True">True</option><option value="False">False</option></select></div></div>
+  <button class="check-btn" onclick="checkE4()">✓ Check answers</button>
+  <div id="e4-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 5 — Os continentes e os oceanos</div>
+  <p style="font-size:14.5px;">The continents are: <b>a América do Sul · a América do Norte · a América Central · a Europa · a Ásia · a África · a Oceania</b>. Choose <b>o</b> or <b>a</b>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><select class="inl" id="do5-1"><option value="">—</option><option value="o">o</option><option value="a">a</option></select> <b>Europa</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><select class="inl" id="do5-2"><option value="">—</option><option value="o">o</option><option value="a">a</option></select> <b>Ásia</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><select class="inl" id="do5-3"><option value="">—</option><option value="o">o</option><option value="a">a</option></select> <b>África</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><select class="inl" id="do5-4"><option value="">—</option><option value="o">o</option><option value="a">a</option></select> <b>Oceania</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><select class="inl" id="do5-5"><option value="">—</option><option value="o">o</option><option value="a">a</option></select> <b>Atlântico</b></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><select class="inl" id="do5-6"><option value="">—</option><option value="o">o</option><option value="a">a</option></select> <b>Pacífico</b></div></div>
+  <button class="check-btn" onclick="checkE5()">✓ Check answers</button>
+  <div id="e5-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 6 — Exceptions</div>
+  <div class="grammar-box" style="line-height:1.8;"><b>Note that…</b><br>• Countries usually take the definite article. But there are exceptions. Ex.: <b>Portugal</b> and <b>Israel</b> (de Portugal, de Israel).<br>• Cities usually do not take the article. But there are exceptions. Ex.: <b>o Rio de Janeiro</b> and <b>o Recife</b> (do Rio de Janeiro, do Recife).</div>
+  <p style="font-size:14.5px;margin-top:12px;">Choose <b>de, do</b> or <b>da</b>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Ana é <select class="inl" id="do6-1"><option value="">—</option><option value="de">de</option><option value="do">do</option><option value="da">da</option></select> Portugal.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Dan é <select class="inl" id="do6-2"><option value="">—</option><option value="de">de</option><option value="do">do</option><option value="da">da</option></select> Israel.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Rafa é <select class="inl" id="do6-3"><option value="">—</option><option value="de">de</option><option value="do">do</option><option value="da">da</option></select> Rio de Janeiro.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Bia é <select class="inl" id="do6-4"><option value="">—</option><option value="de">de</option><option value="do">do</option><option value="da">da</option></select> Recife.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Marc é <select class="inl" id="do6-5"><option value="">—</option><option value="de">de</option><option value="do">do</option><option value="da">da</option></select> Paris.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Kenji é <select class="inl" id="do6-6"><option value="">—</option><option value="de">de</option><option value="do">do</option><option value="da">da</option></select> Tóquio.</div></div>
+  <button class="check-btn" onclick="checkE6()">✓ Check answers</button>
+  <div id="e6-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 7 — Your turn!</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>What about you? Where are you from? <i>Eu sou do(a)…</i></div><textarea id="do7-1" rows="1" style="width:100%;" placeholder="Eu sou do(a)..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Think of 5 famous people. Where are they from? <i>Ele(a) é…</i></div><textarea id="do7-2" rows="5" style="width:100%;" placeholder="Ele é... / Ela é..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Now think of 5 brands. Where are they from? <i>… é…</i></div><textarea id="do7-3" rows="5" style="width:100%;" placeholder="A Coca-Cola é dos Estados Unidos. ..."></textarea></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “De onde você é?” (BPHUB). Texto elaborado para fins didáticos. Foto: Pexels.</p>
+
+</div>
+
+<script>
+function show(rid,ok,total,html){var res=document.getElementById(rid),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+total+' correct!':ok+' of '+total+' correct — model:')+'</div>'+html;res.style.display='block';}
+function mk(i,g,t){return '<div style="margin-bottom:8px;"><strong>'+i+'.</strong> '+(g?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+t+'</div>';}
+function chk(pre,K,lab,rid){var ok=0,h='';K.forEach(function(k,i){var el=document.getElementById(pre+(i+1)),g=el.value===k;el.classList.toggle('correct',g);el.classList.toggle('wrong',!!el.value&&!g);if(g)ok++;h+=mk(i+1,g,lab[i]+' → <b>'+k+'</b>');});show(rid,ok,K.length,h);}
+var CN=['O Chile','A Bolívia','O Brasil','O Peru','A Venezuela','O Uruguai','O Japão','A Inglaterra','Os Estados Unidos'];
+function checkE1(){chk('do1-',['South America','South America','South America','South America','South America','South America','Not in South America','Not in South America','Not in South America'],CN,'e1-result');}
+function checkE2(){chk('do2-',['o','a','o','o','a','o','o','a','os'],['Chile','Bolívia','Brasil','Peru','Venezuela','Uruguai','Japão','Inglaterra','Estados Unidos'],'e2-result');}
+function checkE3(){chk('do3-',['do','do','da','do','dos','do','da'],['Alejandro é do Peru','Ana é do Chile','Bia é da Venezuela','Carla é do Brasil','John é dos Estados Unidos','Eu sou do Japão','Ana é da América Latina'],'e3-result');}
+function checkE4(){chk('do4-',['True','False','True','False','True'],['A América do Sul é um continente','Tem dois oceanos','Tem 12 países','Falam também francês e inglês','O continente americano também tem…'],'e4-result');}
+function checkE5(){chk('do5-',['a','a','a','a','o','o'],['a Europa','a Ásia','a África','a Oceania','o Atlântico','o Pacífico'],'e5-result');}
+function checkE6(){chk('do6-',['de','de','do','do','de','de'],['de Portugal','de Israel','do Rio de Janeiro','do Recife','de Paris','de Tóquio'],'e6-result');}
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['do1-1', 'do1-2', 'do1-3', 'do1-4', 'do1-5', 'do1-6', 'do1-7', 'do1-8', 'do1-9', 'do2-1', 'do2-2', 'do2-3', 'do2-4', 'do2-5', 'do2-6', 'do2-7', 'do2-8', 'do2-9', 'do3-1', 'do3-2', 'do3-3', 'do3-4', 'do3-5', 'do3-6', 'do3-7', 'do4-1', 'do4-2', 'do4-3', 'do4-4', 'do4-5', 'do5-1', 'do5-2', 'do5-3', 'do5-4', 'do5-5', 'do5-6', 'do6-1', 'do6-2', 'do6-3', 'do6-4', 'do6-5', 'do6-6', 'do7-1', 'do7-2', 'do7-3'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
