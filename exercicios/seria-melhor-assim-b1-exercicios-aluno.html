@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seria melhor assim… — B1 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #967E63; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b1/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B1</span>
+    <span class="badge badge-type">Gramática + Leitura</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">Seria melhor assim… <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">pedidos e orientações com cortesia</em></h1>
+  <div class="hero-sub">Make polite requests and give gentle advice with <i>poder, dever, precisar</i> + infinitive and the conditional (futuro do pretérito), starting from a phone call between two housemates.</div>
+  <div class="hero-tags"><span class="hero-tag">Poderia · deveria · precisaria</span><span class="hero-tag">Futuro do pretérito</span><span class="hero-tag">Pedidos e orientações</span><span class="hero-tag">Compreensão leitora e produção oral</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/7516236/pexels-photo-7516236.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mulher conversando ao telefone celular" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Você poderia me ajudar? <span class="gl">(Could you help me?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Para começar…</div>
+  <p style="font-size:14.5px;">Pensemos um pouco sobre o uso que damos ao telefone celular. Em duplas, vocês terão 2 minutos para responder às próximas perguntas. São 7 no total, então explorem o tema e controlem seu tempo. O mais importante é não deixar essa conversa morrer na praia!</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O que você prefere: mandar mensagem ou ligar/fazer uma ligação? Por quê?</div><textarea id="sa0-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Quando o tema é mensagem: você prefere texto ou áudio? Por quê?</div><textarea id="sa0-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Sobre a pessoa com quem você mais se comunica: quem é ela? Quais são os assuntos principais: são pessoais ou profissionais?</div><textarea id="sa0-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Sobre hábitos: quantas horas por dia você utiliza seu celular?</div><textarea id="sa0-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Sobre consumo: você faz compras através do seu celular? Qual foi a última compra que você fez?</div><textarea id="sa0-5" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Sobre consumo: na sua opinião, que tipo de coisas devemos comprar apenas pessoalmente?</div><textarea id="sa0-6" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>E finalmente: você está satisfeito com o uso dado ao seu celular diariamente?</div><textarea id="sa0-7" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Um telefonema</div>
+  <p style="font-size:14.5px;">Ana Maria e Matheus moram juntos há 5 meses e dividem as tarefas de casa. Leia o diálogo entre eles e descubra o motivo da conversa.</p>
+  <div style="background:#F2F0E3;border-radius:14px;padding:16px 20px;max-width:700px;font-size:14.5px;line-height:1.8;">
+  <b>Ana Maria:</b> Alô!<br><b>Matheus:</b> Oi, amor. Tudo bem?<br><b>Ana Maria:</b> Tudo sim, e você?<br><b>Matheus:</b> Também, tudo certo.<br>
+  <b>Ana Maria:</b> Amor, hoje termino meu plantão um pouco mais tarde. Você <b>poderia</b> passar no mercado e comprar algumas coisas que já estão fazendo falta em casa?<br>
+  <b>Matheus:</b> Claro, pode falar.<br>
+  <b>Ana Maria:</b> Estamos sem leite e queijo para o café da manhã… huuum, acho que também faltam pães e ovos.<br>
+  <b>Matheus:</b> Tá, eu posso passar. Mais alguma coisa?<br>
+  <b>Ana Maria:</b> Acho que você também <b>deveria</b> levar a Capitu pra passear. Eu saí com ela bem cedinho hoje.<br>
+  <b>Matheus:</b> Coitadinha, eu levo, sim. Fica tranquila!<br>
+  <b>Ana Maria:</b> Ah! Você <b>precisa</b> verificar se a gente já pagou a conta da internet. É urgente! Recebi uma mensagem hoje no celular. Será que esquecemos essa conta?<br>
+  <b>Matheus:</b> Não lembro… mas eu vejo isso.<br>
+  <b>Ana Maria:</b> Obrigada! Nos vemos em umas 3 horas então.<br><b>Matheus:</b> Tá, beijo!<br><b>Ana Maria:</b> Um beijo, tchau tchau!</div>
+  <p style="font-size:12.5px;color:#999;">[Texto elaborado para fins didáticos]</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Com que objetivo(s) Ana Maria liga para Matheus?</div><textarea id="sa1-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Que expressões eles utilizam para iniciar e finalizar sua conversa telefônica?</div><textarea id="sa1-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Que tarefas Matheus deve realizar, segundo Ana Maria?</div><textarea id="sa1-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Que estruturas ela utiliza para fazer seus pedidos ou dar suas orientações a Matheus?</div><textarea id="sa1-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+  <button class="check-btn" onclick="toggleBox('suga1',this,'💡 Check answers','🙈 Hide answers')">💡 Check answers</button>
+  <div id="suga1" class="result-msg good"><div style="font-weight:700;margin-bottom:10px;">Respostas possíveis:</div><p><b>1.</b> Ana Maria pretende informar Matheus de sua demora e fazer alguns pedidos.</p><p><b>2.</b> Alô (ao iniciar); beijo, tchau (ao finalizar).</p><p><b>3.</b> Ele deve comprar algumas coisas, levar Capitu para passear e verificar o pagamento da conta de internet.</p><p><b>4.</b> Ela diz: <i>você poderia passar… você (também) deveria levar… você precisa verificar…</i></p></div>
+</section>
+<section>
+  <div class="sec-label">Você reparou?</div>
+  <div class="grammar-box" style="line-height:1.8;">Na frase <i>“Você <b>poderia passar</b> no mercado e comprar algumas coisas que já estão fazendo falta em casa?”</i>, Ana Maria faz um <b>pedido</b> ao seu companheiro, o qual poderia ser entendido da seguinte maneira: <i>“Passe no mercado e compre algumas coisas…”</i><br><br>
+  O uso de <b>poder + verbo</b> transforma em pedido/instrução <b>cortês</b> o que poderia ser entendido como uma <b>ordem</b>. Assim também acontece com <b>dever + verbo</b> e <b>precisar + verbo</b>.<br><br>
+  Além disso… o uso de um tempo especial (<b>futuro do pretérito</b>) ajuda a “polir” o pedido/as instruções:<br>
+  poder passar → <b>poderia</b> passar · dever levar → <b>deveria</b> levar · precisar verificar → <b>precisaria</b> verificar</div>
+  <div class="grammar-box" style="margin-top:14px;"><b>Veja outros exemplos:</b><br>
+  1) Julinho, você <b>poderia</b> trazer um sonho da padaria, por favor? Estou com vontade de comer um doce hoje!<br>
+  2) Anita, você não <b>deveria</b> viajar sozinha a esta hora. A estrada pode ser perigosa.<br>
+  3) Marcela, acho que, neste caso, você <b>precisaria</b> recorrer à direção do instituto.<br><br>
+  <b>Uma opção um pouco mais informal: o pretérito imperfeito.</b><br>
+  1) Julinho, você <b>podia</b> trazer um sonho da padaria, por favor?<br>2) Anita, você não <b>devia</b> viajar sozinha a esta hora.<br>3) Marcela, acho que, neste caso, você <b>precisava</b> recorrer à direção do instituto.</div>
+  <p style="font-size:14.5px;margin-top:18px;"><b>Practice:</b> rewrite each verb in the conditional (more polite) and in the imperfeito (more informal).</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>você <b>poder</b> → <input type="text" id="sa2-1" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (futuro do pretérito)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>você <b>dever</b> → <input type="text" id="sa2-2" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (futuro do pretérito)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>você <b>precisar</b> → <input type="text" id="sa2-3" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (futuro do pretérito)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>você <b>poder</b> → <input type="text" id="sa2-4" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (pretérito imperfeito)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>você <b>dever</b> → <input type="text" id="sa2-5" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (pretérito imperfeito)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>você <b>precisar</b> → <input type="text" id="sa2-6" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (pretérito imperfeito)</div></div>
+  <button class="check-btn" onclick="checkPo()">✓ Check answers</button>
+  <div id="po-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Futuro do pretérito</div>
+  <div class="grammar-box"><b>Regulares:</b> os verbos em -AR, -ER e -IR recebem as <b>mesmas terminações</b>: <b>-ia, -ia, -íamos, -iam</b>.<div style="overflow-x:auto;margin-top:10px;"><table style="border-collapse:collapse;font-size:14px;min-width:420px;"><tr style="background:#F2F0E3;"><th style="padding:6px 12px;"></th><th style="padding:6px 12px;">LIGAR</th><th style="padding:6px 12px;">ATENDER</th><th style="padding:6px 12px;">DECIDIR</th></tr><tr style=""><td style="padding:6px 12px;">eu</td><td style="padding:6px 12px;">ligaria</td><td style="padding:6px 12px;">atenderia</td><td style="padding:6px 12px;">decidiria</td></tr><tr style="background:#FAF7F0;"><td style="padding:6px 12px;">ele(a) / você</td><td style="padding:6px 12px;">ligaria</td><td style="padding:6px 12px;">atenderia</td><td style="padding:6px 12px;">decidiria</td></tr><tr style=""><td style="padding:6px 12px;">nós</td><td style="padding:6px 12px;">ligaríamos</td><td style="padding:6px 12px;">atenderíamos</td><td style="padding:6px 12px;">decidiríamos</td></tr><tr style="background:#FAF7F0;"><td style="padding:6px 12px;">eles(as) / vocês</td><td style="padding:6px 12px;">ligariam</td><td style="padding:6px 12px;">atenderiam</td><td style="padding:6px 12px;">decidiriam</td></tr></table></div><p style="margin-top:8px;"><b>Atenção aos acentos em NÓS:</b> …íamos</p></div>
+  <div class="grammar-box" style="margin-top:14px;"><b>Atenção aos irregulares…</b> eles também recebem as mesmas terminações!<div style="overflow-x:auto;margin-top:10px;"><table style="border-collapse:collapse;font-size:14px;min-width:420px;"><tr style="background:#F2F0E3;"><th style="padding:6px 12px;"></th><th style="padding:6px 12px;">FAZER</th><th style="padding:6px 12px;">DIZER</th><th style="padding:6px 12px;">TRAZER</th></tr><tr style=""><td style="padding:6px 12px;">eu</td><td style="padding:6px 12px;">faria</td><td style="padding:6px 12px;">diria</td><td style="padding:6px 12px;">traria</td></tr><tr style="background:#FAF7F0;"><td style="padding:6px 12px;">ele(a) / você</td><td style="padding:6px 12px;">faria</td><td style="padding:6px 12px;">diria</td><td style="padding:6px 12px;">traria</td></tr><tr style=""><td style="padding:6px 12px;">nós</td><td style="padding:6px 12px;">faríamos</td><td style="padding:6px 12px;">diríamos</td><td style="padding:6px 12px;">traríamos</td></tr><tr style="background:#FAF7F0;"><td style="padding:6px 12px;">eles(as) / vocês</td><td style="padding:6px 12px;">fariam</td><td style="padding:6px 12px;">diriam</td><td style="padding:6px 12px;">trariam</td></tr></table></div></div>
+  <div class="grammar-box" style="margin-top:14px;"><b>Outros exemplos:</b> Vocês <b>fariam</b> isso por mim? · Eu não <b>gostaria</b> de estar no seu lugar. · <b>Seria</b> melhor desligar seu celular durante as aulas de Português.</div>
+  <p style="font-size:14.5px;margin-top:18px;"><b>Practice:</b> conjugate the verb in the futuro do pretérito.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>ligar</b> — eu: <input type="text" id="sa3-1" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>atender</b> — ele: <input type="text" id="sa3-2" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>decidir</b> — nós: <input type="text" id="sa3-3" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>fazer</b> — eles: <input type="text" id="sa3-4" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>dizer</b> — você: <input type="text" id="sa3-5" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>trazer</b> — nós: <input type="text" id="sa3-6" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"></div></div>
+  <button class="check-btn" onclick="checkFp()">✓ Check answers</button>
+  <div id="fp-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Hora de formar frases!</div>
+  <p style="font-size:14.5px;">Utilizando as estruturas que você acabou de aprender, forme algumas frases, como nos exemplos:</p>
+  <div class="grammar-box">1) Marcelo, você <b>poderia / deveria / precisaria</b> trabalhar um pouco menos.<br>2) Marcelo, você <b>poderia / deveria / precisaria</b> ser mais organizado.</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Agora é a sua vez! Pense em quatro pessoas (um colega, uma amiga, o faxineiro, a noiva…), invente uma situação para cada uma e escreva um pedido ou uma orientação para cada.</div><textarea id="sa4-1" rows="5" style="width:100%;" placeholder="Caio, você poderia… / Joana, você deveria… / …"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Para terminar…</div>
+  <div class="grammar-box">Voltem ao tema abordado no início desta sequência: <b>nossas preferências e hábitos quanto ao uso do celular</b>. Em pares, pensem em que aspectos você e seu colega poderiam melhorar (tempo de uso, finalidades, redes de contato etc.). Em seguida, para fazer-lhe qualquer pedido ou oferecer uma orientação, utilize as estruturas: <b>poder / dever / precisar + infinitivo</b>. Ao final, compartilhe com seus colegas e/ou professor.</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui os seus pedidos e orientações.</div><textarea id="sa5-1" rows="5" style="width:100%;" placeholder="Você poderia usar menos o celular à noite… / Você deveria…"></textarea></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Seria melhor assim…” (BPHUB). Texto elaborado para fins didáticos. Foto: Pexels.</p>
+
+</div>
+
+<script>
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[í]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:…]/g,'').replace(/\s+/g,' ').trim();}
+function show(rid,ok,total,html){var res=document.getElementById(rid),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+total+' correct!':ok+' of '+total+' correct — model:')+'</div>'+html;res.style.display='block';}
+function mark(i,g,txt){return '<div style="margin-bottom:8px;"><strong>'+i+'.</strong> '+(g?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+txt+'</div>';}
+function txtSet(prefix,keys,rid){var ok=0,html='';keys.forEach(function(k,i){var el=document.getElementById(prefix+(i+1)),v=norm(el.value),g=!!v&&k.indexOf(v)>=0;el.classList.toggle('correct',g);el.classList.toggle('wrong',!!v&&!g);if(g)ok++;html+=mark(i+1,g,'<b>'+k[0]+'</b>');});show(rid,ok,keys.length,html);}
+function checkPo(){txtSet('sa2-',[['poderia'],['deveria'],['precisaria'],['podia'],['devia'],['precisava']],'po-result');}
+function checkFp(){txtSet('sa3-',[['ligaria'],['atenderia'],['decidiriamos'],['fariam'],['diria'],['trariamos']],'fp-result');}
+</script>
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['sa0-1', 'sa0-2', 'sa0-3', 'sa0-4', 'sa0-5', 'sa0-6', 'sa0-7', 'sa1-1', 'sa1-2', 'sa1-3', 'sa1-4', 'sa2-1', 'sa2-2', 'sa2-3', 'sa2-4', 'sa2-5', 'sa2-6', 'sa3-1', 'sa3-2', 'sa3-3', 'sa3-4', 'sa3-5', 'sa3-6', 'sa4-1', 'sa5-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
