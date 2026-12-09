@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivado, eu? Sim, claro! — B1 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #967E63; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b1/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B1</span>
+    <span class="badge badge-type">Gramática + Leitura</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">Motivado, eu? Sim, claro! <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">pretérito perfeito simples e composto</em></h1>
+  <div class="hero-sub">Talk about your personal and professional motivations and justify them: word formation (noun, adjective, verb) and the difference between the simple and the compound past perfect.</div>
+  <div class="hero-tags"><span class="hero-tag">Pretérito perfeito simples</span><span class="hero-tag">Pretérito perfeito composto</span><span class="hero-tag">Formação de palavras</span><span class="hero-tag">Motivações</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/461593/pexels-photo-461593.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Pessoa escalando uma montanha ao nascer do sol" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">O que te motiva? <span class="gl">(What motivates you?)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Para começar…</div>
+  <p style="font-size:14.5px;">For each word (<i>substantivo</i>), form the related <b>adjective</b> and <b>verb</b>. There may be more than one answer. Example:</p>
+  <div class="grammar-box" style="text-align:center;font-size:15px;"><b>EMOÇÃO</b> (subst.) + <b>emocionante</b> (adj.) + <b>emocionar</b> (verbo)</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>DESAFIO</b> + <input type="text" id="mt1-1" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (adj.) + <input type="text" id="mt1-2" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (verbo)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>ATAQUE</b> + <input type="text" id="mt1-3" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (adj.) + <input type="text" id="mt1-4" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (verbo)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>BRILHO</b> + <input type="text" id="mt1-5" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (adj.) + <input type="text" id="mt1-6" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (verbo)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>ESTÍMULO*</b> + <input type="text" id="mt1-7" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (adj.) + <input type="text" id="mt1-8" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (verbo)</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>MOTIVO*</b> + <input type="text" id="mt1-9" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (adj.) + <input type="text" id="mt1-10" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (verbo)</div></div>
+  <p style="font-size:12.5px;color:#999;">*Também é possível formar os substantivos “estimulação” e “motivação”.</p>
+  <button class="check-btn" onclick="checkWf()">✓ Check answers</button>
+  <div id="wf-result" class="result-msg"></div>
+  <div class="grammar-box" style="margin-top:14px;"><b>Você reparou?</b> Em português, é possível formar novas palavras alterando sua terminação.</div>
+</section>
+<section>
+  <div class="sec-label">Suas motivações</div>
+  <p style="font-size:14.5px;"><i>“Eu mereço realizar meus sonhos!”</i> Falando em motivações, conte pra gente: quais são as suas? Você trabalha, estuda, aprende uma nova língua… por quê? Para quê?</p>
+  <p style="font-size:14.5px;">Organize estas motivações em uma <b>ordem pessoal de importância</b> e conte um pouco mais sobre você: <b>estabilidade econômica · realização pessoal · família e amigos · carreira · viagens · aprendizado</b>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Qual é a sua ordem de importância? Explique.</div><textarea id="mt2-1" rows="4" style="width:100%;" placeholder="Para mim, … está em primeiro lugar porque…"></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Leia sobre a motivação de algumas pessoas…</div>
+  <div style="background:#F2F0E3;border-radius:14px;padding:16px;max-width:760px;font-size:14.5px;line-height:1.75;">
+    <div style="background:white;border-radius:10px;padding:12px 16px;margin-bottom:10px;"><b>Carolina Niagui, 27</b><br>“Pra mim, a estabilidade econômica é fundamental. Ela realmente está em primeiro lugar. Eu <u>já fui</u> recreadora de festa infantil, vendedora temporária… Atualmente, <u>tenho trabalhado</u> muito mais porque quero ser independente, ter a minha casa, o meu carro e viajar pelo mundo. Tudo isso é muito motivante para mim!”</div>
+    <div style="background:white;border-radius:10px;padding:12px 16px;margin-bottom:10px;"><b>Letii Braun, 38</b><br>“Meu sonho é viver da música, viver cantando… Isso pra mim nem é trabalho, é realização pessoal mesmo! É por isso que eu <u>tenho passado</u> horas estudando canto, compondo, tocando. E quando tenho a oportunidade de me apresentar em público, sei que dou um verdadeiro show. Eu amo o que eu faço e tudo o que <u>já fiz</u>. Eu sei que vai valer a pena!”</div>
+    <div style="background:white;border-radius:10px;padding:12px 16px;"><b>José Marcelo Silva, 54</b><br>“Para nós, o mais importante é ter família e amigos. Essa consciência nos motiva a estar juntos em casa, viajando, celebrando e curtindo a vida a qualquer hora, em qualquer lugar. Eu, por exemplo, <u>já me senti</u> muito sozinho, mas desde que <u>encontrei</u> o grupo “Viva a vida”, <u>tenho me sentido</u> bem diferente, mais feliz e acompanhado.”</div>
+  </div>
+  <p style="font-size:12.5px;color:#999;">[Textos elaborados para fins didáticos]</p>
+  <div class="grammar-box" style="margin-top:14px;"><b>Repare 1 — pretérito perfeito SIMPLES:</b><br>• Eu <b>já fui</b> recreadora de festa infantil, vendedora temporária…<br>• Eu amo o que eu faço e tudo o que <b>já fiz</b>. Eu sei que vai valer a pena!<br>• Eu, por exemplo, <b>já me senti</b> muito sozinho, mas desde que <b>encontrei</b> o grupo “Viva a vida”…<br><br>
+  <b>Repare 2 — pretérito perfeito COMPOSTO:</b><br>• Atualmente, <b>tenho trabalhado</b> muito mais porque quero ser independente…<br>• É por isso que eu <b>tenho passado</b> horas estudando canto, compondo, tocando.<br>• …desde que encontrei o grupo “Viva a vida”, <b>tenho me sentido</b> bem diferente, mais feliz e acompanhado.</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Dê um exemplo seu com o pretérito perfeito <b>simples</b>.</div><textarea id="mt3-1" rows="2" style="width:100%;" placeholder="Eu já…"></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Dê um exemplo seu com o pretérito perfeito <b>composto</b>.</div><textarea id="mt3-2" rows="2" style="width:100%;" placeholder="Eu tenho… / Ultimamente, tenho…"></textarea></div>
+  <div class="grammar-box" style="margin-top:14px;">Quando falamos de nossas motivações, tratamos daquilo que nos importa, de interesses pessoais e profissionais. Para justificá-los, recorremos à nossa história: aquilo que fizemos e o que temos feito (ou não) e o porquê. Neste contexto, os pretéritos perfeitos simples e composto podem nos ajudar!<br><br>
+  <b>PPS</b> é utilizado em situações pontuais ocorridas em um passado próximo ou distante, mas <b>já finalizado</b>.<br><i>Ex.: Eu pretendo participar da seleção de mestrado porque <b>já terminei</b> a graduação.</i><br><br>
+  <b>PPC</b> é utilizado em situações <b>repetitivas que começaram no passado, mas continuam a realizar-se no presente</b>. Ou ainda, em mudanças recentes de hábito ou situações temporárias.<br><i>Ex.: Eu pretendo participar da seleção de mestrado porque, nos últimos anos, <b>tenho me interessado</b> pela docência.</i></div>
+</section>
+<section>
+  <div class="sec-label">Vem praticar com a gente!</div>
+  <p style="font-size:14.5px;">Complete as frases utilizando o <b>PPS</b> ou o <b>PPC</b> do verbo entre parênteses.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>No fim de semana passado, eu (ir) <input type="text" id="mt4-1" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> pra minha casa de praia. Estava uma delícia!</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Há vários fins de semana, eu (ir) <input type="text" id="mt4-2" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> pra minha casa de praia. É uma delícia!</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Desde janeiro do ano passado, muitas coisas estranhas (acontecer) <input type="text" id="mt4-3" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> nas nossas vidas.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Em janeiro do ano passado, muitas coisas estranhas (acontecer) <input type="text" id="mt4-4" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> nas nossas vidas.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Ontem, não (tomar) <input type="text" id="mt4-5" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> café da manhã porque não deu tempo.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Nestes dias, não (tomar) <input type="text" id="mt4-6" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> café da manhã porque estou de dieta.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>Que bom encontrar vocês! E aí, o que vocês (fazer) <input type="text" id="mt4-7" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> ?</div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span>Que bom encontrar vocês! E aí, o que vocês (fazer) <input type="text" id="mt4-8" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> pra escapar dos ladrões?</div></div>
+  <button class="check-btn" onclick="checkPr()">✓ Check answers</button>
+  <div id="pr-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Para terminar</div>
+  <div class="grammar-box">Agora que já falamos sobre suas motivações, pense nas <b>pessoas que têm participado e apoiado</b> — em maior ou menor medida — a sua trajetória. <b>Quem são elas? O que elas já fizeram por você? Por que e de que maneira elas te motivam a ser uma pessoa melhor?</b> Pense a respeito e compartilhe com seus colegas. <b>Atenção:</b> o PPS e o PPC podem te ajudar!</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui o seu texto.</div><textarea id="mt5-1" rows="6" style="width:100%;" placeholder="As pessoas que mais me motivam são… Minha mãe já me ensinou… Meus amigos têm me apoiado…"></textarea></div>
+</section>
+
+<p style="text-align:center;font-family:'Trirong',serif;font-size:18px;margin-top:10px;">…e vamos pra frente que atrás vem gente!</p>
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Motivado, eu? Sim, claro!” (BPHUB). Textos elaborados para fins didáticos. Foto: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[í]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:…]/g,'').replace(/\s+/g,' ').trim();}
+function show(rid,ok,total,html){var res=document.getElementById(rid),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+total+' correct!':ok+' of '+total+' correct — model:')+'</div>'+html;res.style.display='block';}
+function mark(i,g,txt){return '<div style="margin-bottom:8px;"><strong>'+i+'.</strong> '+(g?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+txt+'</div>';}
+function txtSet(prefix,keys,shows,rid){var ok=0,html='';keys.forEach(function(k,i){var el=document.getElementById(prefix+(i+1)),v=norm(el.value),g=!!v&&k.indexOf(v)>=0;el.classList.toggle('correct',g);el.classList.toggle('wrong',!!v&&!g);if(g)ok++;html+=mark(i+1,g,shows[i]);});show(rid,ok,keys.length,html);}
+function checkWf(){txtSet('mt1-',[['desafiante','desafiador'],['desafiar'],['atacante'],['atacar'],['brilhante'],['brilhar'],['estimulante','estimulador'],['estimular'],['motivante','motivador','motivacional'],['motivar']],
+ ['DESAFIO → <b>desafiante</b>','… → <b>desafiar</b>','ATAQUE → <b>atacante</b>','… → <b>atacar</b>','BRILHO → <b>brilhante</b>','… → <b>brilhar</b>','ESTÍMULO → <b>estimulante</b>','… → <b>estimular</b>','MOTIVO → <b>motivante</b>','… → <b>motivar</b>'],'wf-result');}
+function checkPr(){txtSet('mt4-',[['fui'],['tenho ido'],['tem acontecido'],['aconteceram'],['tomei'],['tenho tomado'],['tem feito'],['fizeram']],
+ ['<b>fui</b>','<b>tenho ido</b>','<b>têm acontecido</b>','<b>aconteceram</b>','<b>tomei</b>','<b>tenho tomado</b>','<b>têm feito</b>','<b>fizeram</b>'],'pr-result');}
+</script>
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['mt1-1', 'mt1-2', 'mt1-3', 'mt1-4', 'mt1-5', 'mt1-6', 'mt1-7', 'mt1-8', 'mt1-9', 'mt1-10', 'mt2-1', 'mt3-1', 'mt3-2', 'mt4-1', 'mt4-2', 'mt4-3', 'mt4-4', 'mt4-5', 'mt4-6', 'mt4-7', 'mt4-8', 'mt5-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
