@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Um grande mistério! — B1 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #967E63; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b1/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B1</span>
+    <span class="badge badge-type">Gramática + Vídeo</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1 style="font-size:clamp(34px,6.2vw,62px);line-height:1.1;">Um grande mistério! <em style="display:block;font-size:clamp(24px,3.6vw,40px);margin-top:10px;line-height:1.2;">pretérito mais-que-perfeito composto</em></h1>
+  <div class="hero-sub">Tell a mystery story and order the events with the past perfect (<i>tinha + particípio</i>), starting from the legend of the Chupa-cabras, one of Latin America’s most mysterious tales.</div>
+  <div class="hero-tags"><span class="hero-tag">Mais-que-perfeito composto</span><span class="hero-tag">Particípios</span><span class="hero-tag">Mistérios e lendas</span><span class="hero-tag">Produção oral</span><span class="hero-tag">60 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:520px;margin:0 auto 8px;"><img src="https://images.pexels.com/photos/1909572/pexels-photo-1909572.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Floresta coberta de neblina" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-t">Um grande mistério… <span class="gl">(A great mystery…)</span></div><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Papo sobre histórias de suspense</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Você gosta de histórias cheias de suspense e mistério?</div><textarea id="mi0-1" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Em que tipo de formato você as consome com maior frequência: contos, romances, séries, filmes…?</div><textarea id="mi0-2" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Na sua opinião, podem haver mistérios sem solução na vida real? Dê exemplos.</div><textarea id="mi0-3" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Para você, a melhor das histórias de suspense e mistério é…?</div><textarea id="mi0-4" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Para você, a pior das histórias de suspense e mistério é…?</div><textarea id="mi0-5" rows="2" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">A lenda do Chupa-cabras</div>
+  <p style="font-size:14.5px;">Watch the video twice, about one of the most mysterious stories in Latin America. Then answer <b>V (verdadeiro)</b> or <b>F (falso)</b>.</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/BcVLCUv-Xs8" title="A lenda do chupa-cabra - Parte 2 | INEXPLICÁVEL: AMÉRICA LATINA COM JOHN LEGUIZAMO | HISTORY" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “A lenda do chupa-cabra – Parte 2 | Inexplicável: América Latina com John Leguizamo”, Canal History Brasil, YouTube.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O ser que tinha atacado os animais no Peru também comeu sua carne. <select class="inl" id="mi1-1"><option value="">—</option><option value="V">V</option><option value="F">F</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>O primeiro entrevistado afirma que algumas pessoas tinham conseguido ver o animal. <select class="inl" id="mi1-2"><option value="">—</option><option value="V">V</option><option value="F">F</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Antes de ser catalogado como um animal desconhecido, algumas investigações científicas sobre o “Chupa-cabras” já tinham sido realizadas. <select class="inl" id="mi1-3"><option value="">—</option><option value="V">V</option><option value="F">F</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>No Chile, mais de 30 ovelhas tinham atacado o “Chupa-cabras”. <select class="inl" id="mi1-4"><option value="">—</option><option value="V">V</option><option value="F">F</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Antes de chegar ao sul do Brasil, o animal tinha passado por somente 2 países latino-americanos. <select class="inl" id="mi1-5"><option value="">—</option><option value="V">V</option><option value="F">F</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Ao final do vídeo, fica claro que a ciência ainda não tinha definido do que se tratava exatamente o fenômeno “Chupa-cabras”. <select class="inl" id="mi1-6"><option value="">—</option><option value="V">V</option><option value="F">F</option></select></div></div>
+  <button class="check-btn" onclick="checkVf()">✓ Check answers</button>
+  <div id="vf-result" class="result-msg"></div>
+  <p style="font-size:12.5px;color:#999;">Gabarito baseado no seu material de aula. Se alguma resposta divergir do vídeo, avise sua professora.</p>
+</section>
+<section>
+  <div class="sec-label">Repare!</div>
+  <div class="grammar-box" style="line-height:1.9;">• O primeiro entrevistado afirma que algumas pessoas <b>tinham conseguido</b> ver o animal.<br>• O ser que <b>tinha atacado</b> os animais no Peru não comeu sua carne.<br>• Ao final do vídeo, fica claro que a ciência ainda não <b>tinha definido</b> do que se tratava exatamente o fenômeno.<br>• Antes de chegar ao sul do Brasil, o animal <b>tinha passado</b> por vários países latino-americanos.<br><br>
+  <b>O que indicam os verbos destacados?</b> Esse tempo verbal introduz um <b>passado que é anterior a outro</b>.</div>
+  <p style="font-size:14.5px;margin-top:14px;">Qual seria a <b>ordem dos acontecimentos</b> em cada sentença? Which happened first?</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><i>O ser tinha atacado os animais no Peru, mas não comeu sua carne.</i><br>O que aconteceu primeiro? <select class="inl" id="mi2-1"><option value="">—</option><option value="atacar">atacar</option><option value="comer">comer</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><i>Antes de chegar ao sul do Brasil, o animal tinha passado por vários países.</i><br>O que aconteceu primeiro? <select class="inl" id="mi2-2"><option value="">—</option><option value="passar por vários países">passar por vários países</option><option value="chegar ao Brasil">chegar ao Brasil</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><i>Algumas pessoas tinham conseguido ver o animal quando as entrevistas foram gravadas.</i><br>O que aconteceu primeiro? <select class="inl" id="mi2-3"><option value="">—</option><option value="conseguir ver o animal">conseguir ver o animal</option><option value="gravar as entrevistas">gravar as entrevistas</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><i>A ciência ainda não tinha definido o fenômeno quando o vídeo terminou.</i><br>O que aconteceu primeiro? <select class="inl" id="mi2-4"><option value="">—</option><option value="definir o fenômeno">definir o fenômeno</option><option value="terminar o vídeo">terminar o vídeo</option></select></div></div>
+  <button class="check-btn" onclick="checkOr()">✓ Check answers</button>
+  <div id="or-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Pretérito mais-que-perfeito composto</div>
+  <div class="grammar-box"><b>TER (pretérito imperfeito) + PARTICÍPIO</b>
+  <div style="overflow-x:auto;margin-top:10px;"><table style="border-collapse:collapse;font-size:14px;min-width:460px;">
+  <tr style="background:#F2F0E3;"><th style="padding:7px 12px;">eu</th><th style="padding:7px 12px;">ele(a) / você</th><th style="padding:7px 12px;">nós</th><th style="padding:7px 12px;">eles(as) / vocês</th></tr>
+  <tr><td style="padding:7px 12px;">tinha</td><td style="padding:7px 12px;">tinha</td><td style="padding:7px 12px;">tínhamos</td><td style="padding:7px 12px;">tinham</td></tr></table></div>
+  + tentado · defendido · conseguido · sido…<br><br>
+  <b>Palavras que ajudam:</b> já… · quando… · em 2004… · antes de…<br><br>
+  <b>Em situações mais formais</b>, podemos observar <b>HAVER (imperfeito) + particípio</b>: havia, havia, havíamos, haviam + comprado · vendido · retribuído · tido…</div>
+  <div class="grammar-box" style="margin-top:14px;line-height:1.9;"><b>Veja mais alguns exemplos:</b><br>• Antes de começar a especialização, eu <b>havia concluído</b> o meu mestrado.<br>• Quando meus filhos chegaram da escola, eu já <b>tinha feito</b> o nosso almoço.<br>• Em 2006, eu já <b>havia estado</b> na França.<br>• José estava feliz porque <b>tinha começado</b> um novo relacionamento, mas eles já terminaram, você acredita?<br>• Na última vez que nos vimos, você já <b>tinha cortado</b> o seu cabelo? Não tinha reparado!</div>
+  <div class="grammar-box" style="margin-top:14px;"><b>Particípios irregulares:</b> escrever → <b>escrito</b> · fazer → <b>feito</b> · abrir → <b>aberto</b> · ver → <b>visto</b> · (des)cobrir → <b>(des)coberto</b></div>
+  <p style="font-size:14.5px;margin-top:18px;"><b>Bora praticar tudinho!</b> Complete com o <b>pretérito mais-que-perfeito composto</b> (ter + particípio).</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Quando meu chefe pediu o relatório, eu já <b>(terminar)</b> <input type="text" id="mi3-1" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> tudinho!</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Ainda eram 9 da manhã, e toda a família já <b>(limpar)</b> <input type="text" id="mi3-2" style="width:160px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> a casa. Dividir tarefas é, realmente, a melhor solução.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Em 1500, quando os portugueses chegaram ao Brasil, os povos originários já <b>(construir)</b> <input type="text" id="mi3-3" style="width:170px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> uma boa parte da história desse país.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Meu Deus, que loucura! Eu nunca <b>(ver)</b> <input type="text" id="mi3-4" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> algo assim!</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Quando o filme terminou, nós ainda não <b>(descobrir)</b> <input type="text" id="mi3-5" style="width:180px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> quem <b>(matar)</b> <input type="text" id="mi3-6" style="width:140px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> a personagem principal.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Eu voltei para a mesa e meus amigos já <b>(pagar)</b> <input type="text" id="mi3-7" style="width:150px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> a conta.</div></div>
+  <button class="check-btn" onclick="checkMq()">✓ Check answers</button>
+  <div id="mq-result" class="result-msg"></div>
+  <p style="font-size:12.5px;color:#999;">Aceitamos também a forma formal com <i>haver</i> (<i>havia terminado</i>…).</p>
+</section>
+<section>
+  <div class="sec-label">Dois particípios</div>
+  <div class="grammar-box">Alguns verbos possuem <b>duas formas no particípio</b>: uma regular e outra irregular. A <b>regular</b> é usada com <b>ter e haver</b>; a <b>irregular</b>, com <b>ser e estar</b>.<br><br>
+  • Naquela ocasião, todos os convidados <b>tinham aceitado</b> o convite e confirmado presença. / O convite não <b>foi aceito</b> pelo embaixador.<br>
+  • Vocês acreditam que, depois de tudo, já <b>tinham soltado</b> o suspeito? / O suspeito <b>foi solto</b> às 19h.</div>
+  <p style="font-size:14.5px;margin-top:14px;">Classifique cada forma: <b>regular</b> ou <b>irregular</b>? (aceitar, morrer, limpar, pagar, soltar)</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>aceitado</b> <select class="inl" id="mi4-1"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>morrido</b> <select class="inl" id="mi4-2"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>limpado</b> <select class="inl" id="mi4-3"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>pagado</b> <select class="inl" id="mi4-4"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>soltado</b> <select class="inl" id="mi4-5"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>aceito</b> <select class="inl" id="mi4-6"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span><b>morto</b> <select class="inl" id="mi4-7"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span><b>limpo</b> <select class="inl" id="mi4-8"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">9.</span><b>pago</b> <select class="inl" id="mi4-9"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">10.</span><b>solto</b> <select class="inl" id="mi4-10"><option value="">—</option><option value="regular">regular</option><option value="irregular">irregular</option></select></div></div>
+  <button class="check-btn" onclick="checkPt()">✓ Check answers</button>
+  <div id="pt-result" class="result-msg"></div>
+  <p style="font-size:14.5px;margin-top:18px;">Agora escolha o particípio correto de <b>aceitar</b> e <b>soltar</b>:</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Naquela ocasião, todos os convidados tinham <input type="text" id="mi5-1" style="width:110px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> o convite.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>O convite não foi <input type="text" id="mi5-2" style="width:110px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> pelo embaixador.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Vocês acreditam que já tinham <input type="text" id="mi5-3" style="width:110px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> o suspeito?</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>O suspeito foi <input type="text" id="mi5-4" style="width:110px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> às 19h.</div></div>
+  <button class="check-btn" onclick="checkDp()">✓ Check answers</button>
+  <div id="dp-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Para terminar…</div>
+  <div class="grammar-box">Assim como o “Chupa-cabras”, muitas outras histórias terminam sem uma solução clara. Muitas delas, inclusive, misturam elementos reais e fantásticos, o que gera ainda mais especulação e muitas <i>fake news</i>.<br><br>
+  Pense em <b>lendas urbanas</b> da sua região ou país de origem, notícias recentes, personagens misteriosos, possíveis crimes não solucionados pela polícia local, mas que renderam muitas (e boas) discussões. <b>Produza um breve relato</b> sobre ele e compartilhe com seu grupo ou professor(a). No momento de organizar os fatos, lembre-se de que o <b>pretérito mais-que-perfeito composto</b> pode te ajudar!</div>
+  <div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva aqui o seu relato.</div><textarea id="mi6-1" rows="7" style="width:100%;min-height:170px;" placeholder="Dizem que… Antes disso, as pessoas já tinham… Ninguém tinha visto…" oninput="recCheck()"></textarea><div id="mi6-chk" class="expr-list"></div></div>
+  <p style="text-align:center;font-family:'Trirong',serif;font-size:20px;margin-top:22px;">Mistééééério!!!</p>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na aula “Um grande mistério!” (BPHUB) e no vídeo “A lenda do chupa-cabra”, Canal History Brasil (YouTube). Foto: Pexels.</p>
+
+</div>
+
+<script>
+function norm(s){return (s||'').toLowerCase().trim().replace(/[áàãâ]/g,'a').replace(/[éê]/g,'e').replace(/[í]/g,'i').replace(/[óôõ]/g,'o').replace(/[ú]/g,'u').replace(/ç/g,'c').replace(/[.,!?;:…]/g,'').replace(/\s+/g,' ').trim();}
+function show(rid,ok,total,html){var res=document.getElementById(rid),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+total+' correct!':ok+' of '+total+' correct — model:')+'</div>'+html;res.style.display='block';}
+function mk(i,g,t){return '<div style="margin-bottom:8px;"><strong>'+i+'.</strong> '+(g?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+t+'</div>';}
+function txtSet(prefix,keys,rid){var ok=0,h='';keys.forEach(function(k,i){var el=document.getElementById(prefix+(i+1)),v=norm(el.value),kk=k.map(norm),g=!!v&&kk.indexOf(v)>=0;el.classList.toggle('correct',g);el.classList.toggle('wrong',!!v&&!g);if(g)ok++;h+=mk(i+1,g,'<b>'+k[0]+'</b>');});show(rid,ok,keys.length,h);}
+function selSet(prefix,keys,rid,fmt){var ok=0,h='';keys.forEach(function(k,i){var el=document.getElementById(prefix+(i+1)),g=el.value===k;el.classList.toggle('correct',g);el.classList.toggle('wrong',!!el.value&&!g);if(g)ok++;h+=mk(i+1,g,fmt?fmt(i,k):'<b>'+k+'</b>');});show(rid,ok,keys.length,h);}
+function checkVf(){selSet('mi1-',['F','V','V','F','F','V'],'vf-result');}
+function checkOr(){selSet('mi2-',['atacar','passar por vários países','conseguir ver o animal','definir o fenômeno'],'or-result');}
+function checkMq(){txtSet('mi3-',[['tinha terminado','havia terminado'],['tinha limpado','havia limpado'],['tinham construido','haviam construido'],['tinha visto','havia visto'],['tinhamos descoberto','havíamos descoberto'],['tinha matado','havia matado'],['tinham pago','haviam pago']],'mq-result');}
+function checkPt(){selSet('mi4-',['regular','regular','regular','regular','regular','irregular','irregular','irregular','irregular','irregular'],'pt-result',function(i,k){return ['aceitado','morrido','limpado','pagado','soltado','aceito','morto','limpo','pago','solto'][i]+' → <b>'+k+'</b>';});}
+function checkDp(){txtSet('mi5-',[['aceitado'],['aceito'],['soltado'],['solto']],'dp-result');}
+function recCheck(){var t=' '+norm(document.getElementById('mi6-1').value)+' ';
+  var n=(t.match(/ (tinha|tinham|tinhamos|havia|haviam|haviamos) (se |me |nos )?[a-z]+(ado|ido|to|rto|bo|ito) /g)||[]).length;
+  document.getElementById('mi6-chk').innerHTML='<span class="'+(n>=3?'on':'')+'">'+(n>=3?'✓ ':'○ ')+'mais-que-perfeito composto (tinha visto, havia chegado…): '+n+' / 3</span>';}
+recCheck();
+</script>
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['mi0-1', 'mi0-2', 'mi0-3', 'mi0-4', 'mi0-5', 'mi1-1', 'mi1-2', 'mi1-3', 'mi1-4', 'mi1-5', 'mi1-6', 'mi2-1', 'mi2-2', 'mi2-3', 'mi2-4', 'mi3-1', 'mi3-2', 'mi3-3', 'mi3-4', 'mi3-5', 'mi3-6', 'mi3-7', 'mi4-1', 'mi4-2', 'mi4-3', 'mi4-4', 'mi4-5', 'mi4-6', 'mi4-7', 'mi4-8', 'mi4-9', 'mi4-10', 'mi5-1', 'mi5-2', 'mi5-3', 'mi5-4', 'mi6-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
