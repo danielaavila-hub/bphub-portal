@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O que é isto? — A1 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #4E551D; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../a1/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">A1</span>
+    <span class="badge badge-type">Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1>O que é isto? <em>isto · isso · aquilo</em></h1>
+  <div class="hero-sub">Learn to ask and say what things are with <i>isto, isso</i> and <i>aquilo</i>, and to say where they are with <i>aqui, aí, ali</i> and <i>lá</i>.</div>
+  <div class="hero-tags"><span class="hero-tag">Demonstrativos invariáveis</span><span class="hero-tag">Advérbios de lugar</span><span class="hero-tag">Objetos da sala de aula</span><span class="hero-tag">40 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="pcard" style="max-width:none;margin:0 0 20px;"><img style="aspect-ratio:16/9" src="https://images.pexels.com/photos/5445610/pexels-photo-5445610.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Material escolar sobre uma mesa" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><div class="pc-b"><div class="pc-cr">Foto: Pexels</div></div></div>
+</section>
+<section>
+  <div class="sec-label">Grammar note</div>
+  <p style="font-size:14.5px;">Read this before doing the exercises.</p>
+  <div class="grammar-box" style="line-height:1.9;"><b>isto · isso · aquilo</b> are <b>invariable</b> demonstratives: they do not change for gender or number. We use them to ask or say <b>what</b> something is.<br>
+  <table style="width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;">
+    <tr><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Demonstrativo</th><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Where is it?</th><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Location word</th></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>isto</b></td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">near the speaker (eu)</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">aqui</td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>isso</b></td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">near the person you speak to (você)</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">aí</td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>aquilo</b></td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">far from both of you</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">ali · lá</td></tr>
+  </table>
+  <b>Singular and plural:</b> the demonstrative stays the same; only the verb changes.<br>
+  <i>Isto <b>é</b> um livro.</i> · <i>Isto <b>são</b> livros.</i> · <i>Aquilo <b>é</b> uma escola.</i> · <i>Aquilo <b>são</b> canetas.</i></div>
+  <div class="grammar-box" style="line-height:1.9;"><b>Asking and answering</b><br>
+  — O que <b>é isto</b>? — <b>Isso</b> é uma caneta. <span class="gl">(The answer changes the point of view: for the person who answers, the object is near “you”.)</span><br>
+  — O que <b>é isso</b>? — <b>Isto</b> é um caderno.<br>
+  — O que <b>é aquilo</b>? — <b>Aquilo</b> é uma escola.</div>
+  <div class="grammar-box" style="line-height:1.9;"><b>🗣️ How Brazilians actually speak:</b> in everyday speech, many people use <b>isso</b> for objects near both speaker and listener, and <b>aquilo</b> for far things. Knowing all three helps you understand and write well.</div>
+</section>
+<section>
+  <div class="sec-label">Exercise 1 — Isto, isso or aquilo?</div>
+  <p style="font-size:14.5px;">Choose the correct demonstrative. The location word is the clue.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><select class="inl" id="is1-1"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> aqui é um livro.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><select class="inl" id="is1-2"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> aí é uma cadeira.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><select class="inl" id="is1-3"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> ali é uma porta.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><select class="inl" id="is1-4"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> aqui são lápis.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><select class="inl" id="is1-5"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> aí são canetas.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><select class="inl" id="is1-6"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> lá é a escola.</div></div>
+  <button class="check-btn" onclick="checkE1()">✓ Check answers</button>
+  <div id="e1-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 2 — Question and answer</div>
+  <p style="font-size:14.5px;">Complete the answers. Remember: the person who answers sees the object from a different point of view.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>— O que é isto? — <select class="inl" id="is2-1"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> é uma borracha.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>— O que é isso? — <select class="inl" id="is2-2"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> é um caderno.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>— O que é aquilo ali? — <select class="inl" id="is2-3"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> é a escola do meu filho.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>— O que é isto? — <select class="inl" id="is2-4"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> são lápis de cor.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>— O que é aquilo? — <select class="inl" id="is2-5"><option value="">—</option><option value="Isto">Isto</option><option value="Isso">Isso</option><option value="Aquilo">Aquilo</option></select> são dicionários.</div></div>
+  <button class="check-btn" onclick="checkE2()">✓ Check answers</button>
+  <div id="e2-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 3 — Aqui, aí, ali or lá?</div>
+  <p style="font-size:14.5px;">Choose the location word. Imagine you are the speaker.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O livro está na minha mão. O livro está <select class="inl" id="is3-1"><option value="">—</option><option value="aqui">aqui</option><option value="aí">aí</option><option value="ali">ali</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>A caneta está na sua mesa, perto de você. A caneta está <select class="inl" id="is3-2"><option value="">—</option><option value="aqui">aqui</option><option value="aí">aí</option><option value="ali">ali</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>A porta está do outro lado da sala, longe de nós. A porta está <select class="inl" id="is3-3"><option value="">—</option><option value="aqui">aqui</option><option value="aí">aí</option><option value="ali">ali</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Eu moro numa cidade longe daqui. Eu moro <select class="inl" id="is3-4"><option value="">—</option><option value="aqui">aqui</option><option value="aí">aí</option><option value="lá">lá</option></select>.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Você está perto do meu caderno. O caderno está <select class="inl" id="is3-5"><option value="">—</option><option value="aqui">aqui</option><option value="aí">aí</option><option value="ali">ali</option></select> com você.</div></div>
+  <button class="check-btn" onclick="checkE3()">✓ Check answers</button>
+  <div id="e3-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 4 — É or são?</div>
+  <p style="font-size:14.5px;">The demonstrative does not change, but the verb does. Write <b>é</b> or <b>são</b>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Isto <input type="text" id="is4-1" style="width:80px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> um caderno.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Isso <input type="text" id="is4-2" style="width:80px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> canetas.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Aquilo <input type="text" id="is4-3" style="width:80px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> a porta da sala.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Isto <input type="text" id="is4-4" style="width:80px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> livros de português.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Aquilo <input type="text" id="is4-5" style="width:80px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> uma escola.</div></div>
+  <button class="check-btn" onclick="checkE4()">✓ Check answers</button>
+  <div id="e4-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 5 — Your turn to answer</div>
+  <p style="font-size:14.5px;">Answer the questions with a complete sentence. Use <b>isto, isso</b> or <b>aquilo</b> in your answer.</p>
+<div class="q"><div class="q-text"><span class="q-num">✎.</span>1. — O que é isto? <i>(livro)</i><br>2. — O que é aquilo? <i>(escola de português)</i><br>3. — O que é isso? <i>(janela)</i><br>4. — O que é isto? <i>(canetas)</i><br>5. — O que é aquilo? <i>(pasta da professora)</i></div><textarea id="is5-1" rows="6" style="width:100%;" placeholder="1. Isso é um livro..."></textarea></div>
+<button class="check-btn" onclick="toggleBox('is5m',this,'💡 See model answers','🙈 Hide model answers')">💡 See model answers</button>
+<div id="is5m" class="result-msg good" style="display:none;margin-top:10px;"><b>1.</b> Isso é um livro. <b>2.</b> Aquilo é uma escola de português. <b>3.</b> Isto é uma janela. <b>4.</b> Isso são canetas. <b>5.</b> Aquilo é a pasta da professora.<br><span class="gl">The first and fourth can also be “Isto…” if the speaker answers about something near them.</span></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 6 — Look around you!</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Look around your room. Write 4 questions and answers about objects near you and far from you. Use <b>O que é isto? / O que é isso? / O que é aquilo?</b> and <b>aqui, aí, ali, lá</b>.</div><textarea id="is6-1" rows="6" style="width:100%;" placeholder="— O que é aquilo ali? — Aquilo é..."></textarea></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Explicação gramatical a partir da sequência “Pronomes demonstrativos invariáveis e advérbios de lugar” (BPHUB). Exercícios e exemplos elaborados para fins didáticos. Foto: Pexels.</p>
+
+</div>
+
+<script>
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function show(rid,ok,total,html){var res=document.getElementById(rid),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+total+' correct!':ok+' of '+total+' correct — model:')+'</div>'+html;res.style.display='block';}
+function mk(i,g,t){return '<div style="margin-bottom:8px;"><strong>'+i+'.</strong> '+(g?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+t+'</div>';}
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');}
+function chk(pre,K,lab,rid,cmp){var ok=0,h='';K.forEach(function(k,i){var el=document.getElementById(pre+(i+1)),g=cmp(el.value,k);el.classList.toggle('correct',g);el.classList.toggle('wrong',!!el.value&&!g);if(g)ok++;h+=mk(i+1,g,lab[i]+' → <b>'+k+'</b>');});show(rid,ok,K.length,h);}
+var eq=function(a,b){return a===b;},nq=function(a,b){return norm(a)===norm(b);};
+function checkE1(){chk('is1-',['Isto','Isso','Aquilo','Isto','Isso','Aquilo'],['… aqui é um livro','… aí é uma cadeira','… ali é uma porta','… aqui são lápis','… aí são canetas','… lá é a escola'],'e1-result',eq);}
+function checkE2(){chk('is2-',['Isso','Isto','Aquilo','Isso','Aquilo'],['O que é isto?','O que é isso?','O que é aquilo ali?','O que é isto? (lápis de cor)','O que é aquilo? (dicionários)'],'e2-result',eq);}
+function checkE3(){chk('is3-',['aqui','aí','ali','lá','aí'],['O livro está …','A caneta está …','A porta está …','Eu moro …','O caderno está … com você'],'e3-result',eq);}
+function checkE4(){chk('is4-',['é','são','é','são','é'],['Isto … um caderno','Isso … canetas','Aquilo … a porta','Isto … livros','Aquilo … uma escola'],'e4-result',nq);}
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['is1-1', 'is1-2', 'is1-3', 'is1-4', 'is1-5', 'is1-6', 'is2-1', 'is2-2', 'is2-3', 'is2-4', 'is2-5', 'is3-1', 'is3-2', 'is3-3', 'is3-4', 'is3-5', 'is4-1', 'is4-2', 'is4-3', 'is4-4', 'is4-5', 'is5-1', 'is6-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
