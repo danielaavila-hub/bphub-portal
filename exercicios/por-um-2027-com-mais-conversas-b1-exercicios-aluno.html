@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Por um 2027 com mais conversas — B1 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #967E63; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b1/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B1</span>
+    <span class="badge badge-type">Vídeo + Vocabulário</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1>Por um 2027 <em>com mais conversas</em></h1>
+  <div class="hero-sub">Watch a short end-of-year film about the value of real conversations, learn the key vocabulary and write your own wishes for 2027.</div>
+  <div class="hero-tags"><span class="hero-tag">Vídeo</span><span class="hero-tag">Fim de ano</span><span class="hero-tag">Vocabulário</span><span class="hero-tag">Planos para 2027</span><span class="hero-tag">50 min</span></div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="sec-label">Warm-up</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>Você gosta de conversar?</b> <i>(Do you like to talk?)</i> Com quem você mais conversa? Sobre o quê?</div><textarea id="pq1-1" rows="3" style="width:100%;" placeholder="Eu converso com... Nós falamos sobre..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Look at the title: <b>“Por um 2027 com mais conversas”</b>. What do you think the video is about?</div><textarea id="pq1-2" rows="2" style="width:100%;" placeholder="Eu acho que o vídeo é sobre..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Vídeo — Por um 2027 com mais conversas</div>
+  <p style="font-size:13.5px;color:#888;">Watch the film two times. First, just enjoy it. Then watch again and do the exercises below.</p>
+  <div class="video-box"><iframe src="https://www.youtube.com/embed/ZLaM6jvVZek" title="Por um 2027 com mais conversas | Itaú" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <p style="font-size:12.5px;color:#999;">Vídeo: “Por um 2027 com mais conversas”, Itaú, YouTube. Se o vídeo não carregar, <a href="https://www.youtube.com/watch?v=ZLaM6jvVZek" target="_blank" rel="noopener" style="color:#265B8B;">assista no YouTube</a>.</p>
+</section>
+<section>
+  <div class="sec-label">Exercise 1 — True or false?</div>
+  <p style="font-size:14.5px;">According to the video, are the sentences true or false?</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>A gente aprende a conversar antes de aprender a falar. <select class="inl" id="pq2-1"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Toda conversa começa com um assunto definido. <select class="inl" id="pq2-2"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>O vídeo diz que a inteligência artificial não tem respostas. <select class="inl" id="pq2-3"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Segundo o vídeo, as conversas entre as pessoas dão respostas ao coração. <select class="inl" id="pq2-4"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Conversar é só preencher o silêncio. <select class="inl" id="pq2-5"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+  <button class="check-btn" onclick="checkE1()">✓ Check answers</button>
+  <div id="e1-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 2 — Words from the video</div>
+  <p style="font-size:14.5px;">Complete the sentences from the video with the words in the box.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px;"><span class="hero-tag" style="background:#F2F0E3;color:#3C3C21;">assunto</span><span class="hero-tag" style="background:#F2F0E3;color:#3C3C21;">espera</span><span class="hero-tag" style="background:#F2F0E3;color:#3C3C21;">respostas</span><span class="hero-tag" style="background:#F2F0E3;color:#3C3C21;">preencher</span><span class="hero-tag" style="background:#F2F0E3;color:#3C3C21;">companhia</span><span class="hero-tag" style="background:#F2F0E3;color:#3C3C21;">coração</span><span class="hero-tag" style="background:#F2F0E3;color:#3C3C21;">conversar</span><span class="hero-tag" style="background:#F2F0E3;color:#3C3C21;">silêncio</span></div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Tem conversa que começa sem <input type="text" id="pq3-1" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> nenhum.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>E quando a gente menos <input type="text" id="pq3-2" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">, chega exatamente aonde precisava chegar.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>As conversas entre a gente dão <input type="text" id="pq3-3" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> ao coração.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Conversar não é <input type="text" id="pq3-4" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> o silêncio.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>É saber quando o silêncio precisa de <input type="text" id="pq3-5" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>A gente aprende a <input type="text" id="pq3-6" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> muito antes de aprender a falar.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>As conversas entre a gente dão respostas ao <input type="text" id="pq3-7" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna">.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span>Às vezes, o <input type="text" id="pq3-8" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> também precisa de companhia.</div></div>
+  <button class="check-btn" onclick="checkE2()">✓ Check answers</button>
+  <div id="e2-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 3 — Vocabulary</div>
+  <p style="font-size:14.5px;">Match the Portuguese words with their meanings.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>o assunto</b> = <select class="inl" id="pq4-1"><option value="">—</option><option value="answer">answer</option><option value="company">company</option><option value="gift">gift</option><option value="heart">heart</option><option value="to fill">to fill</option><option value="topic">topic</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>o presente</b> = <select class="inl" id="pq4-2"><option value="">—</option><option value="answer">answer</option><option value="company">company</option><option value="gift">gift</option><option value="heart">heart</option><option value="to fill">to fill</option><option value="topic">topic</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>a resposta</b> = <select class="inl" id="pq4-3"><option value="">—</option><option value="answer">answer</option><option value="company">company</option><option value="gift">gift</option><option value="heart">heart</option><option value="to fill">to fill</option><option value="topic">topic</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>o coração</b> = <select class="inl" id="pq4-4"><option value="">—</option><option value="answer">answer</option><option value="company">company</option><option value="gift">gift</option><option value="heart">heart</option><option value="to fill">to fill</option><option value="topic">topic</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>a companhia</b> = <select class="inl" id="pq4-5"><option value="">—</option><option value="answer">answer</option><option value="company">company</option><option value="gift">gift</option><option value="heart">heart</option><option value="to fill">to fill</option><option value="topic">topic</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>preencher</b> = <select class="inl" id="pq4-6"><option value="">—</option><option value="answer">answer</option><option value="company">company</option><option value="gift">gift</option><option value="heart">heart</option><option value="to fill">to fill</option><option value="topic">topic</option></select></div></div>
+  <button class="check-btn" onclick="checkE3()">✓ Check answers</button>
+  <div id="e3-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Language focus — “a gente”</div>
+  <div class="grammar-box" style="line-height:1.9;"><b>A gente</b> means <i>we</i> (like <i>nós</i>), but it is used in everyday speech and the verb stays in the <b>3rd person singular</b> (like <i>ele/ela</i>).<br>
+  <i>A gente aprende a conversar.</i> = <i>Nós aprendemos a conversar.</i><br>
+  <i>A gente sabe quando o silêncio precisa de companhia.</i><br>
+  <b>Tem conversa que…</b> = <i>There are conversations that…</i> (<i>ter</i> is used in speech instead of <i>haver / existir</i>).</div>
+  <p style="font-size:14.5px;margin-top:14px;"><b>Exercise 4 —</b> Choose the correct verb form with <b>a gente</b>.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>A gente ___ muito no fim de semana. <select class="inl" id="pq5-1"><option value="">—</option><option value="conversa">conversa</option><option value="conversamos">conversamos</option><option value="conversam">conversam</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>A gente não ___ o silêncio. A gente respeita. <select class="inl" id="pq5-2"><option value="">—</option><option value="preenche">preenche</option><option value="preenchemos">preenchemos</option><option value="preenchem">preenchem</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Quando a gente menos ___, a conversa muda. <select class="inl" id="pq5-3"><option value="">—</option><option value="espera">espera</option><option value="esperamos">esperamos</option><option value="esperam">esperam</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>A gente ___ aprender a ouvir. <select class="inl" id="pq5-4"><option value="">—</option><option value="precisa">precisa</option><option value="precisamos">precisamos</option><option value="precisam">precisam</option></select></div></div>
+  <button class="check-btn" onclick="checkE4()">✓ Check answers</button>
+  <div id="e4-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 5 — The unfinished sentence</div>
+  <p style="font-size:14.5px;">The video says: <i>“Às vezes, o melhor presente que a gente pode dar…”</i> What do you think is the best gift we can give someone? Complete the sentence in your own words, then watch the end of the video and compare.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>Às vezes, o melhor presente que a gente pode dar é…</b></div><textarea id="pq6-1" rows="3" style="width:100%;" placeholder="...é o nosso tempo / ...é ouvir..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 6 — Let’s talk</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>O vídeo diz que a inteligência artificial tem respostas para tudo, mas só as conversas entre as pessoas “dão respostas ao coração”. <b>Você concorda?</b> <i>(Do you agree?)</i> Por quê?</div><textarea id="pq7-1" rows="4" style="width:100%;" placeholder="Eu concordo / não concordo porque..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Pense em uma conversa que foi importante para você. <b>Com quem foi? O que mudou depois?</b></div><textarea id="pq7-2" rows="4" style="width:100%;" placeholder="Foi uma conversa com..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Exercise 7 — 2027: o que eu quero?</div>
+  <div class="grammar-box" style="line-height:1.9;"><b>Talking about plans and wishes:</b><br>
+  <i>Em 2027, eu <b>quero</b> + infinitivo</i> → Em 2027, eu quero conversar mais com a minha família.<br>
+  <i>Eu <b>vou</b> + infinitivo</i> → Eu vou ligar para os meus amigos todo domingo.<br>
+  <i>Eu <b>espero</b> + infinitivo</i> → Eu espero viajar para o Brasil.</div>
+  <p style="font-size:14.5px;margin-top:14px;">Write three wishes or plans for 2027 related to conversations.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Uma conversa que eu quero ter em 2027:</div><textarea id="pq8-1" rows="2" style="width:100%;" placeholder="Eu quero conversar com..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Uma pessoa com quem eu quero conversar mais:</div><textarea id="pq8-2" rows="2" style="width:100%;" placeholder="Eu quero conversar mais com..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Algo que eu vou fazer para conversar mais (em português!):</div><textarea id="pq8-3" rows="2" style="width:100%;" placeholder="Eu vou..."></textarea></div>
+<button class="check-btn" onclick="toggleBox('pq8m',this,'💡 See model answers','🙈 Hide model answers')">💡 See model answers</button>
+<div id="pq8m" class="result-msg good" style="display:none;text-align:left;">Ex.: <b>1.</b> Eu quero ter uma conversa sincera com o meu irmão. <b>2.</b> Eu quero conversar mais com os meus pais. <b>3.</b> Eu vou praticar português com a professora toda semana e conversar com amigos brasileiros.</div>
+
+</section>
+<section>
+  <div class="sec-label">Para casa — Homework</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Write a short end-of-year message (5–6 lines) to someone you want to talk to more in 2027. Say what you appreciate about your conversations, what you want to do together and wish them a good year. Use <b>a gente</b>, <b>eu quero / eu vou</b> and the new vocabulary.</div><textarea id="pq9-1" rows="7" style="width:100%;" placeholder="Querido(a)..., Feliz 2027! ..."></textarea></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado no vídeo “Por um 2027 com mais conversas” (Itaú, YouTube). Texto e exercícios elaborados para fins didáticos.</p>
+
+</div>
+
+<script>
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function show(rid,ok,total,html){var res=document.getElementById(rid),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ All '+total+' correct!':ok+' of '+total+' correct')+'</div>'+html;}
+function mk(i,g,t){return '<div style="margin-bottom:8px;"><strong>'+i+'.</strong> '+(g?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+t+'</div>';}
+function norm(s){return (s||'').trim().toLowerCase();}
+function chk(pre,K,lab,rid){var ok=0,h='';K.forEach(function(k,i){var el=document.getElementById(pre+(i+1)),g=norm(el.value)===norm(k);el.classList.toggle('correct',g);el.classList.toggle('wrong',!!el.value&&!g);if(g)ok++;h+=mk(i+1,g,lab[i]+' → <b>'+k+'</b>');});show(rid,ok,K.length,h);}
+function checkE1(){chk('pq2-',['Verdadeiro','Falso','Falso','Verdadeiro','Falso'],['A gente aprende a conversar antes de falar','Toda conversa começa com assunto','A IA não tem respostas','Conversas dão respostas ao coração','Conversar é só preencher o silêncio'],'e1-result');}
+function checkE2(){chk('pq3-',['assunto','espera','respostas','preencher','companhia','conversar','coração','silêncio'],['sem ___ nenhum','quando a gente menos ___','dão ___ ao coração','não é ___ o silêncio','precisa de ___','aprende a ___','respostas ao ___','o ___ precisa de companhia'],'e2-result');}
+function checkE3(){chk('pq4-',['topic','gift','answer','heart','company','to fill'],['o assunto','o presente','a resposta','o coração','a companhia','preencher'],'e3-result');}
+function checkE4(){chk('pq5-',['conversa','preenche','espera','precisa'],['A gente conversa','A gente não preenche','a gente menos espera','A gente precisa'],'e4-result');}
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['pq1-1', 'pq1-2', 'pq2-1', 'pq2-2', 'pq2-3', 'pq2-4', 'pq2-5', 'pq3-1', 'pq3-2', 'pq3-3', 'pq3-4', 'pq3-5', 'pq3-6', 'pq3-7', 'pq3-8', 'pq4-1', 'pq4-2', 'pq4-3', 'pq4-4', 'pq4-5', 'pq4-6', 'pq5-1', 'pq5-2', 'pq5-3', 'pq5-4', 'pq6-1', 'pq7-1', 'pq7-2', 'pq8-1', 'pq8-2', 'pq8-3', 'pq9-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
