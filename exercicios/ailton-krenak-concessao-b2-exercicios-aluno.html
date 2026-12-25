@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pisar leve na Terra — B2 | BPHUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --baunilha: #FCF5EB; --baunilha2: #FDE7C4; --off-white: #F2F0E3;
+      --light-gray: #EDEDE2; --nanquim: #1E1D1C; --texto: #3C3C21;
+      --cobalto: #265B8B; --cobalto-light: #EBF1F8;
+      --pitomba: #D36D29; --ouro: #FFB94A;
+      --floresta: #4E551D; --erva-doce: #A6B28A;
+      --giz: #FCF5EB; --level: #D36D29; --musgo: #3C3C21;
+      --telha: #D36D29;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--baunilha); color: var(--texto); font-family: 'Manrope', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1, h2, h3 { font-family: 'Trirong', serif; font-weight: 300; }
+    a { color: var(--cobalto); }
+
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; background: var(--giz); border-bottom: 1px solid #E8E4DE; position: sticky; top: 0; z-index: 50; }
+    .badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .badge-level { background: var(--level); color: white; }
+    .badge-type  { background: rgba(30,29,28,0.1); color: var(--nanquim); }
+
+    .hero { background: var(--level); padding: 52px 48px 46px; position: relative; overflow: hidden; }
+    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--floresta), var(--erva-doce), var(--ouro), var(--pitomba)); }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 44px); color: white; margin-bottom: 12px; line-height: 1.2; }
+    .hero h1 em { font-style: italic; color: var(--ouro); }
+    .hero-sub { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.65; }
+    .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .hero-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 12px; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .hero-note { margin-top: 20px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255,179,74,0.15); border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--ouro); font-weight: 600; }
+
+    .main { max-width: 920px; padding: 52px 48px 100px; margin: 0 auto; }
+    .sec-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pitomba); margin-bottom: 10px; }
+    section { margin-bottom: 44px; }
+    section > h2 { font-size: 24px; margin-bottom: 14px; }
+    section > p { margin-bottom: 12px; }
+
+    .info-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 20px 24px; font-size: 14.5px; line-height: 1.75; }
+    .info-box + .info-box { margin-top: 16px; }
+
+    audio { width: 100%; margin-top: 6px; }
+    .audio-box { background: white; border: 1.5px solid var(--light-gray); border-radius: 14px; padding: 22px 24px; }
+
+    table.vocab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 14.5px; }
+    table.vocab th { text-align: left; font-family: 'Trirong', serif; font-weight: 400; font-size: 13px; color: var(--pitomba); padding: 8px 10px; border-bottom: 1.5px solid var(--light-gray); }
+    table.vocab td { padding: 8px 10px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+    table.vocab td:first-child { font-weight: 600; white-space: nowrap; }
+
+    textarea, input[type=text] { width: 100%; border: 1.5px solid rgba(30,29,28,0.2); border-radius: 8px; padding: 10px 12px; font-family: 'Manrope', sans-serif; font-size: 14.5px; outline: none; background: white; }
+    textarea:focus, input[type=text]:focus { border-color: var(--level); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    .q { background: white; border: 1.5px solid var(--light-gray); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .q .q-text { font-size: 15px; margin-bottom: 10px; }
+    .q .q-num { color: var(--level); font-weight: 700; margin-right: 4px; }
+
+    .check-btn { background: var(--level); color: white; border: none; border-radius: 10px; padding: 10px 22px; font-family: 'Manrope', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+    .result-msg { display: none; margin-top: 14px; border-radius: 10px; padding: 14px 16px; font-size: 13.5px; max-height: 300px; overflow-y: auto; }
+    .result-msg.good { background: #EAF5EE; color: #2E7D52; }
+    .result-msg.try-again { background: #FDF3E8; color: var(--nanquim); }
+    input.correct { border-color: #4E9A6A; background: #F3FBF5; }
+    input.wrong { border-color: var(--level); background: #FBF0EC; }
+
+    .grammar-box { background: var(--baunilha2); border-radius: 14px; padding: 22px 24px; font-size: 14.5px; line-height: 1.75; margin-bottom: 16px; }
+    .grammar-box b { color: var(--nanquim); }
+    table.grammar { width: 100%; border-collapse: collapse; font-size: 13.5px; background: white; border-radius: 10px; overflow: hidden; }
+    table.grammar th { text-align: left; background: var(--off-white); padding: 10px 12px; font-family: 'Trirong', serif; font-weight: 400; }
+    table.grammar td { padding: 10px 12px; border-top: 1px solid var(--light-gray); vertical-align: top; }
+
+    .match-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .match-row .match-text { flex: 1; min-width: 220px; font-size: 15px; }
+    .match-row input[type=text] { max-width: 70px; text-align: center; font-weight: 700; }
+    .match-desc-list { font-size: 14px; color: var(--nanquim); background: var(--off-white); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; line-height: 1.9; }
+
+    .send-box { background: var(--baunilha2); border-radius: 14px; padding: 24px 28px; margin-top: 8px; font-size: 15px; color: var(--nanquim); line-height: 1.75; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    .gl-line { display:block; margin-top:2px; }
+    .photo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0 8px; }
+    .photo-card { background:white; border:1px solid var(--light-gray); border-radius:12px; overflow:hidden; }
+    .photo-card img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .photo-card .pc-t { font-family:'Trirong',serif; font-size:16px; padding:10px 14px 2px; color:var(--nanquim); }
+    .photo-card .pc-c { font-size:11.5px; color:#999; padding:0 14px 12px; font-style:italic; }
+    .video-box { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#000; margin:12px 0 6px; }
+    .video-box.vertical { aspect-ratio:9/16; max-width:340px; margin:12px auto 6px; }
+    .video-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .source-note { font-size: 12.5px; color: #999; margin-top: 30px; }
+
+    @media (max-width: 700px) {
+      .topbar, .hero, .main { padding-left: 20px; padding-right: 20px; }
+      .match-row { flex-direction: column; align-items: flex-start; }
+    }
+  
+    select { width:100%; border:1.5px solid rgba(30,29,28,0.2); border-radius:8px; padding:9px 10px; font-family:'Manrope',sans-serif; font-size:14.5px; background:white; }
+    select.inl { width:auto; display:inline-block; padding:5px 8px; margin:0 3px; font-size:14px; }
+    select.correct, input.correct { border-color:#4E9A6A; background:#F3FBF5; }
+    select.wrong, input.wrong { border-color:var(--level); background:#FBF0EC; }
+    .expr-list { font-size:13px; color:#888; margin-top:8px; line-height:1.9; }
+    .expr-list span.on { color:#2E7D52; font-weight:700; }
+  
+    .cz { background:#E3EEF8; border-bottom:2px solid #265B8B; padding:1px 3px; border-radius:3px; }
+    .cs { background:#FBE7D6; border-bottom:2px solid #D36D29; padding:1px 3px; border-radius:3px; }
+    .flow { display:flex; align-items:stretch; gap:10px; flex-wrap:wrap; margin:14px 0; }
+    .flow .fb { flex:1; min-width:180px; border-radius:12px; padding:14px 16px; font-size:14.5px; }
+    .flow .fb small { display:block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; }
+    .flow .fa { align-self:center; font-size:24px; color:#999; }
+    .legend span { display:inline-block; margin-right:10px; font-size:13px; }
+    .gl { color:#8a6a4a; font-size:12.5px; font-style:italic; }
+    table.cc { width:100%; border-collapse:collapse; font-size:14px; background:white; border-radius:10px; overflow:hidden; margin:12px 0; }
+    table.cc th { text-align:left; background:var(--off-white); padding:10px 12px; font-size:12px; letter-spacing:0.06em; text-transform:uppercase; }
+    table.cc td { padding:10px 12px; border-top:1px solid var(--light-gray); vertical-align:top; line-height:1.7; }
+  
+    .pcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin:16px 0; }
+    .pcard { background:white; border:1px solid var(--light-gray); border-radius:14px; overflow:hidden; }
+    .pcard img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--light-gray); }
+    .pcard .pc-b { padding:12px 16px 14px; }
+    .pcard .pc-t { font-family:'Trirong',serif; font-size:16px; color:var(--nanquim); }
+    .pcard .pc-cr { font-size:11px; color:#aaa; font-style:italic; margin-top:6px; }
+    .txt p { margin:0 0 14px; font-size:15px; line-height:1.85; }
+    .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin:14px 0; }
+    .two .grammar-box { margin:0; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../b2/index.html"><img src="https://brazilianportuguesehub.com/wp-content/uploads/2024/12/nova-logo-bph-scaled.png" alt="BPHUB" style="height:40px;"></a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge badge-level">B2</span>
+    <span class="badge badge-type">Cultura + Gramática</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Materials Portal</div>
+  <h1>Pisar leve na Terra <em>Ailton Krenak e a concessão</em></h1>
+  <div class="hero-sub">A partir de uma entrevista com o escritor e líder indígena Ailton Krenak, estude as estruturas de concessão — embora, ainda que, por mais que, apesar de, mesmo assim — para argumentar com nuance.</div>
+  <div class="hero-tags"><span class="hero-tag">Concessão</span><span class="hero-tag">Embora · ainda que · apesar de</span><span class="hero-tag">Consumo e meio ambiente</span><span class="hero-tag">Ailton Krenak</span><span class="hero-tag">60 min</span></div>
+  <div class="hero-note">📖 Leia, analise e argumente</div>
+</div>
+
+<div class="main">
+<section style="padding-top:0;">
+  <div class="sec-label">Vamos conversar?</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Você acha que vivemos em uma sociedade de consumo? Em que momentos do seu dia a dia você percebe isso?</div><textarea id="ak0-1" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>O que significa, para você, <b>“pisar leve na Terra”</b>? Que pequenas mudanças de hábito podem ajudar?</div><textarea id="ak0-2" rows="3" style="width:100%;" placeholder="Escreva sua resposta aqui..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Leitura — Ailton Krenak: “Estamos pisando pesado na Terra”</div>
+  <p style="font-size:14.5px;">Leia o texto. Observe as palavras em <b>destaque</b>: elas expressam <b>concessão</b> — uma ideia que parece contrariar a outra, mas não a impede.</p>
+  <div style="background:#F2F0E3;border-radius:14px;padding:18px 22px;max-width:780px;font-size:15px;line-height:1.85;">
+  <p style="margin-bottom:12px;">Em 1987, enquanto o país escrevia uma nova Constituição depois de 21 anos de ditadura militar, Ailton Krenak, então com pouco mais de 30 anos, subiu à <b>tribuna</b> <span class="gl">(rostrum)</span> do Congresso Nacional. <b>Embora</b> estivesse de terno e gravata, ele fez um gesto que ninguém esperava: passou jenipapo no rosto até deixá-lo todo preto. <b>Ainda que</b> falasse com educação, a mensagem foi dura: sangue indígena havia sido derramado em cada hectare do território brasileiro. O gesto ajudou a garantir, na Constituição de 1988, os direitos dos povos indígenas às suas terras e à sua identidade.</p>
+  <p style="margin-bottom:12px;">Hoje, aos 72 anos, Krenak é escritor, filósofo, ambientalista e liderança indígena. Em 2024, tornou-se o primeiro indígena a ocupar uma cadeira na Academia Brasileira de Letras. Seus livros, como <i>Ideias para adiar o fim do mundo</i> (2020), foram publicados em mais de 13 idiomas. <b>Apesar das</b> críticas duras ao capitalismo, ele conquista o público com bom humor e um jeito sereno de falar. <b>Mesmo vivendo</b> na reserva krenak, em Minas Gerais, ele viaja para dar palestras em festivais literários, onde é recebido por uma <b>plateia</b> <span class="gl">(audience)</span> lotada.</p>
+  <p style="margin-bottom:12px;">Para Krenak, a modernidade se esforça para nos transformar em consumidores, mas deixa pouco tempo e espaço para a <b>convivência</b>. O mundo só floresce, diz ele, quando as pessoas se encontram frente a frente; do contrário, apenas consumimos a vida. Sua utopia é simples: que os seres humanos recuperem a experiência de uma vida simples e aprendam a pisar com leveza na Terra, e não como os passos de um dinossauro.</p>
+  <p>Krenak já viu o fim do mundo mais de uma vez. Ainda criança, perdeu a terra dos <b>antepassados</b> <span class="gl">(ancestors)</span>: no fim dos anos 1960, o regime militar dividiu o território krenak e distribuiu títulos de propriedade a fazendeiros. Já adulto, viu a lama tóxica da <b>barragem</b> <span class="gl">(dam)</span> de Mariana, de propriedade da Vale e da BHP, atingir cerca de 600 km do Rio Doce, que os Krenak consideram sagrado e chamam de Watu, o avô. Dez anos depois do desastre, ele diz que o rio continua em coma: declará-lo morto seria desistir. <b>Mesmo assim</b>, Krenak não perde a esperança — acredita que as pessoas podem escolher mudar depressa e repensar um modo de vida baseado no consumo.</p>
+  </div>
+  <p class="source-note" style="margin-top:10px;">Texto adaptado e traduzido livremente, para fins didáticos, a partir da entrevista de Júlia Dias Carneiro, “‘We are treading heavily on the Earth’: Ailton Krenak on consumerism, shock tactics and how to sleep in a hammock”, The Guardian, 11/05/2026.</p>
+  <div class="info-box" style="margin-top:14px;font-size:14px;"><b>📌 Para saber mais:</b> a Academia Brasileira de Letras foi fundada em 1897 e tem 40 cadeiras; seus membros são chamados de “imortais”. O jenipapo é um fruto usado por vários povos indígenas para pintar o corpo.</div>
+</section>
+<section>
+  <div class="sec-label">Exercício 1 — Compreensão</div>
+  <p style="font-size:14.5px;">Segundo o texto, as afirmações são verdadeiras ou falsas?</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Em 1987, Krenak discursou no Congresso enquanto a nova Constituição era elaborada. <select class="inl" id="ak1-1"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Ele pintou o rosto de preto com jenipapo durante o discurso. <select class="inl" id="ak1-2"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Krenak foi o primeiro indígena a ocupar uma cadeira na Academia Brasileira de Letras. <select class="inl" id="ak1-3"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Krenak evita criticar o capitalismo para não perder o público. <select class="inl" id="ak1-4"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>A lama da barragem de Mariana atingiu cerca de 600 km do Rio Doce. <select class="inl" id="ak1-5"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Segundo Krenak, o Rio Doce já está morto. <select class="inl" id="ak1-6"><option value="">—</option><option value="Verdadeiro">Verdadeiro</option><option value="Falso">Falso</option></select></div></div>
+  <button class="check-btn" onclick="checkE1()">✓ Verificar respostas</button>
+  <div id="e1-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercício 2 — Vocabulário</div>
+  <p style="font-size:14.5px;">Associe cada palavra do texto ao seu significado.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>a tribuna</b> = <select class="inl" id="ak2-1"><option value="">—</option><option value="assembleia que elabora uma Constituição">assembleia que elabora uma Constituição</option><option value="ato de viver junto, de compartilhar o dia a dia">ato de viver junto, de compartilhar o dia a dia</option><option value="construção que retém água ou rejeitos de mineração">construção que retém água ou rejeitos de mineração</option><option value="lugar de onde alguém faz um discurso">lugar de onde alguém faz um discurso</option><option value="pessoas da família que viveram há muito tempo">pessoas da família que viveram há muito tempo</option><option value="público que assiste a uma palestra ou a um espetáculo">público que assiste a uma palestra ou a um espetáculo</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>os antepassados</b> = <select class="inl" id="ak2-2"><option value="">—</option><option value="assembleia que elabora uma Constituição">assembleia que elabora uma Constituição</option><option value="ato de viver junto, de compartilhar o dia a dia">ato de viver junto, de compartilhar o dia a dia</option><option value="construção que retém água ou rejeitos de mineração">construção que retém água ou rejeitos de mineração</option><option value="lugar de onde alguém faz um discurso">lugar de onde alguém faz um discurso</option><option value="pessoas da família que viveram há muito tempo">pessoas da família que viveram há muito tempo</option><option value="público que assiste a uma palestra ou a um espetáculo">público que assiste a uma palestra ou a um espetáculo</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>a barragem</b> = <select class="inl" id="ak2-3"><option value="">—</option><option value="assembleia que elabora uma Constituição">assembleia que elabora uma Constituição</option><option value="ato de viver junto, de compartilhar o dia a dia">ato de viver junto, de compartilhar o dia a dia</option><option value="construção que retém água ou rejeitos de mineração">construção que retém água ou rejeitos de mineração</option><option value="lugar de onde alguém faz um discurso">lugar de onde alguém faz um discurso</option><option value="pessoas da família que viveram há muito tempo">pessoas da família que viveram há muito tempo</option><option value="público que assiste a uma palestra ou a um espetáculo">público que assiste a uma palestra ou a um espetáculo</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span><b>a plateia</b> = <select class="inl" id="ak2-4"><option value="">—</option><option value="assembleia que elabora uma Constituição">assembleia que elabora uma Constituição</option><option value="ato de viver junto, de compartilhar o dia a dia">ato de viver junto, de compartilhar o dia a dia</option><option value="construção que retém água ou rejeitos de mineração">construção que retém água ou rejeitos de mineração</option><option value="lugar de onde alguém faz um discurso">lugar de onde alguém faz um discurso</option><option value="pessoas da família que viveram há muito tempo">pessoas da família que viveram há muito tempo</option><option value="público que assiste a uma palestra ou a um espetáculo">público que assiste a uma palestra ou a um espetáculo</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span><b>a convivência</b> = <select class="inl" id="ak2-5"><option value="">—</option><option value="assembleia que elabora uma Constituição">assembleia que elabora uma Constituição</option><option value="ato de viver junto, de compartilhar o dia a dia">ato de viver junto, de compartilhar o dia a dia</option><option value="construção que retém água ou rejeitos de mineração">construção que retém água ou rejeitos de mineração</option><option value="lugar de onde alguém faz um discurso">lugar de onde alguém faz um discurso</option><option value="pessoas da família que viveram há muito tempo">pessoas da família que viveram há muito tempo</option><option value="público que assiste a uma palestra ou a um espetáculo">público que assiste a uma palestra ou a um espetáculo</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span><b>a Constituinte</b> = <select class="inl" id="ak2-6"><option value="">—</option><option value="assembleia que elabora uma Constituição">assembleia que elabora uma Constituição</option><option value="ato de viver junto, de compartilhar o dia a dia">ato de viver junto, de compartilhar o dia a dia</option><option value="construção que retém água ou rejeitos de mineração">construção que retém água ou rejeitos de mineração</option><option value="lugar de onde alguém faz um discurso">lugar de onde alguém faz um discurso</option><option value="pessoas da família que viveram há muito tempo">pessoas da família que viveram há muito tempo</option><option value="público que assiste a uma palestra ou a um espetáculo">público que assiste a uma palestra ou a um espetáculo</option></select></div></div>
+  <button class="check-btn" onclick="checkE2()">✓ Verificar respostas</button>
+  <div id="e2-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Foco gramatical — Expressar concessão</div>
+  <div class="grammar-box" style="line-height:1.9;"><b>Concessão</b> é a relação entre duas ideias que parecem contraditórias: uma <i>poderia</i> impedir a outra, mas não impede. <span class="gl">(Although / even though / despite…)</span>
+  <table style="width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0;">
+    <tr><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Estrutura</th><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Verbo</th><th style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Exemplo</th></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>embora</b> · <b>ainda que</b> · <b>mesmo que</b></td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">subjuntivo</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Embora estivesse de terno, ele pintou o rosto. · Ainda que o rio <i>esteja</i> em coma, Krenak não desiste.</td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>por mais que</b> · <b>por menos que</b></td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">subjuntivo</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Por mais que as empresas <i>paguem</i>, o rio não será o mesmo.</td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>apesar de</b> + substantivo / infinitivo</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">sem conjugação</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Apesar das críticas, ele conquista o público. · Apesar de <i>viver</i> na reserva, ele viaja muito.</td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>mesmo</b> + gerúndio</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">gerúndio</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">Mesmo <i>vivendo</i> na reserva, ele viaja para palestras.</td></tr>
+    <tr><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;"><b>mesmo assim</b> · <b>ainda assim</b></td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">indicativo (frase nova)</td><td style="border:1px solid #E8E4DE;padding:8px 12px;vertical-align:top;">O rio está em coma. Mesmo assim, ele não perde a esperança.</td></tr>
+  </table>
+  <b>Atenção ao tempo verbal:</b> com a oração principal no presente ou no futuro, use o <b>presente do subjuntivo</b> (<i>embora ele critique</i>); com a principal no passado, use o <b>imperfeito do subjuntivo</b> (<i>embora estivesse</i>); para uma ação já concluída, use o <b>composto</b> (<i>embora tenha perdido / tivesse perdido</i>).<br>
+  <b>Não confunda:</b> <i>embora</i> nunca é seguido de indicativo no português padrão; <i>apesar de</i> não é seguido de verbo conjugado (<i>apesar de ele ter…</i>, e não <i>apesar de ele tem…</i>).</div>
+</section>
+<section>
+  <div class="sec-label">Exercício 3 — Qual expressão?</div>
+  <p style="font-size:14.5px;">Escolha a expressão que completa corretamente cada frase.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>___ críticas duras ao capitalismo, Krenak conquista o público com humor. <select class="inl" id="ak3-1"><option value="">—</option><option value="Embora">Embora</option><option value="Apesar das">Apesar das</option><option value="Por mais que">Por mais que</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>___ de viver na reserva, ele viaja a festivais literários. <select class="inl" id="ak3-2"><option value="">—</option><option value="Embora">Embora</option><option value="Apesar">Apesar</option><option value="Mesmo que">Mesmo que</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>___ os Krenak tenham perdido a terra, eles continuam lutando por ela. <select class="inl" id="ak3-3"><option value="">—</option><option value="Apesar de">Apesar de</option><option value="Embora">Embora</option><option value="Mesmo assim">Mesmo assim</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Os Krenak perderam suas terras. ___, continuam lutando. <select class="inl" id="ak3-4"><option value="">—</option><option value="Embora">Embora</option><option value="Mesmo assim">Mesmo assim</option><option value="Por mais que">Por mais que</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>___ que as empresas paguem indenizações, o rio não voltará a ser o mesmo. <select class="inl" id="ak3-5"><option value="">—</option><option value="Embora">Embora</option><option value="Por mais">Por mais</option><option value="Mesmo assim">Mesmo assim</option></select></div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>___ sendo um escritor premiado, ele defende uma vida simples. <select class="inl" id="ak3-6"><option value="">—</option><option value="Mesmo">Mesmo</option><option value="Por mais">Por mais</option><option value="Ainda assim">Ainda assim</option></select></div></div>
+  <button class="check-btn" onclick="checkE3()">✓ Verificar respostas</button>
+  <div id="e3-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercício 4 — Conjugue o verbo</div>
+  <p style="font-size:14.5px;">Complete com o verbo entre parênteses no tempo do subjuntivo adequado.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Embora a plateia <input type="text" id="ak4-1" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (rir) muito, o assunto era sério.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Ainda que o governo <input type="text" id="ak4-2" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (prometer) proteger o rio, a lama continua lá.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span>Por mais que nós <input type="text" id="ak4-3" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (consumir) menos, o problema não vai desaparecer sozinho.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">4.</span>Mesmo que as empresas <input type="text" id="ak4-4" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (pagar) a indenização, o rio não será o mesmo.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">5.</span>Embora Krenak <input type="text" id="ak4-5" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (ser) um crítico duro do capitalismo, ele fala com humor.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">6.</span>Ainda que os Krenak <input type="text" id="ak4-6" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (perder) a terra três vezes, eles não desistiram.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">7.</span>Embora em 1987 poucos indígenas <input type="text" id="ak4-7" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (falar) no Congresso, sua voz mudou a Constituição.</div></div>
+<div class="q"><div class="q-text"><span class="q-num">8.</span>Por menos que você <input type="text" id="ak4-8" style="width:130px;display:inline-block;padding:4px 8px;margin:0 2px;" aria-label="lacuna"> (querer) mudar, vale a pena tentar.</div></div>
+  <button class="check-btn" onclick="checkE4()">✓ Verificar respostas</button>
+  <div id="e4-result" class="result-msg"></div>
+</section>
+<section>
+  <div class="sec-label">Exercício 5 — Reescreva</div>
+  <p style="font-size:14.5px;">Reescreva as frases usando a estrutura indicada, sem mudar o sentido.</p>
+<div class="q"><div class="q-text"><span class="q-num">1.</span><b>Embora</b> ele critique o capitalismo, fala com humor. → Reescreva com <b>apesar de</b> + infinitivo ou substantivo.</div><textarea id="ak5-1" rows="2" style="width:100%;" placeholder="Apesar de..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span><b>Apesar de</b> ter perdido a terra na infância, Krenak continua lutando. → Reescreva com <b>embora</b>.</div><textarea id="ak5-2" rows="2" style="width:100%;" placeholder="Embora..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">3.</span><b>Mesmo sendo</b> uma liderança conhecida, ele fala de modo simples. → Reescreva com <b>ainda que</b>.</div><textarea id="ak5-3" rows="2" style="width:100%;" placeholder="Ainda que..."></textarea></div>
+<button class="check-btn" onclick="toggleBox('ak5m',this,'💡 Ver respostas-modelo','🙈 Esconder respostas-modelo')">💡 Ver respostas-modelo</button>
+<div id="ak5m" class="result-msg good" style="display:none;text-align:left;"><b>1.</b> Apesar de criticar o capitalismo, ele fala com humor. / Apesar das críticas ao capitalismo, ele fala com humor.<br><b>2.</b> Embora tenha perdido a terra na infância, Krenak continua lutando.<br><b>3.</b> Ainda que seja uma liderança conhecida, ele fala de modo simples.</div>
+
+</section>
+<section>
+  <div class="sec-label">Exercício 6 — Debate</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Krenak acredita que as pessoas <b>podem escolher mudar depressa</b> um modo de vida baseado no consumo. <b>Você concorda?</b> Use pelo menos duas estruturas de concessão (<i>embora, ainda que, por mais que, apesar de…</i>).</div><textarea id="ak6-1" rows="5" style="width:100%;" placeholder="Embora seja difícil, eu acho que..."></textarea></div>
+<div class="q"><div class="q-text"><span class="q-num">2.</span>Krenak diz que o mundo só floresce quando as pessoas se encontram frente a frente. <b>Você concorda?</b> A tecnologia aproxima ou afasta as pessoas?</div><textarea id="ak6-2" rows="5" style="width:100%;" placeholder="Por mais que a tecnologia..."></textarea></div>
+</section>
+<section>
+  <div class="sec-label">Para casa — Produção escrita</div>
+<div class="q"><div class="q-text"><span class="q-num">1.</span>Escreva um texto de 8 a 10 linhas sobre <b>uma mudança de hábito</b> que você acredita que as pessoas (ou você) podem fazer para consumir menos ou cuidar melhor do planeta. Use <b>pelo menos quatro</b> estruturas de concessão diferentes (<i>embora, ainda que, por mais que, apesar de, mesmo + gerúndio, mesmo assim</i>).</div><textarea id="ak7-1" rows="9" style="width:100%;" placeholder="Escreva seu texto aqui..."></textarea></div>
+</section>
+
+<div class="send-box" id="bphub-form-area">
+    <div style="font-size:12px;font-weight:700;color:#265B8B;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.08em;">Enviar respostas para a professora</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;">
+      <input id="bphub-student-name" type="text" placeholder="Seu nome *" style="flex:1;min-width:150px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <input id="bphub-student-email" type="email" placeholder="Seu email (opcional — para receber uma cópia)" style="flex:2;min-width:200px;padding:10px 14px;border:1.5px solid rgba(30,29,28,0.2);border-radius:8px;font-family:'Manrope',sans-serif;font-size:14px;outline:none;" />
+      <button id="bphub-submit-btn" onclick="bphubSubmit()" style="background:#1E1D1C;color:white;border:none;border-radius:10px;padding:11px 22px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">Enviar respostas</button>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:#999;">O email é opcional — se preencher, receberá uma cópia das suas respostas.</div>
+  </div>
+  <div id="bphub-success" style="display:none;margin-top:16px;background:#EAF5EE;border-radius:12px;padding:22px 26px;">
+    <div style="font-size:15px;font-weight:700;color:#2E7D52;margin-bottom:14px;">✓ Respostas enviadas com sucesso!</div>
+    <div id="bphub-answer-summary" style="font-size:13px;color:#3C3C21;line-height:1.9;"></div>
+    <div style="margin-top:14px;font-size:13px;color:#666;border-top:1px solid #c3e6d0;padding-top:12px;">A professora vai rever e dar feedback antes da próxima aula.</div>
+  </div>
+  <div id="bphub-error" style="display:none;margin-top:14px;background:#FAEAEA;border-radius:8px;padding:12px 16px;font-size:13px;color:#C0392B;">Ocorreu um erro. Tente novamente ou envie as respostas por email.</div>
+
+  <p class="source-note">Material baseado na entrevista de Júlia Dias Carneiro ao The Guardian (11/05/2026) sobre Ailton Krenak. Texto adaptado e exercícios elaborados para fins didáticos.</p>
+
+</div>
+
+<script>
+function toggleBox(id,b,t1,t2){var el=document.getElementById(id);var s=el.style.display==='block';el.style.display=s?'none':'block';b.textContent=s?t1:t2;}
+function show(rid,ok,total,html){var res=document.getElementById(rid),all=ok===total;res.className='result-msg '+(all?'good':'try-again');res.innerHTML='<div style="font-weight:700;margin-bottom:10px;">'+(all?'✓ Todas as '+total+' corretas!':ok+' de '+total+' corretas')+'</div>'+html;}
+function mk(i,g,t){return '<div style="margin-bottom:8px;"><strong>'+i+'.</strong> '+(g?'<span style="color:var(--floresta);font-weight:700;">✓</span>':'<span style="color:var(--level);font-weight:700;">✗</span>')+' '+t+'</div>';}
+function norm(s){return (s||'').trim().toLowerCase().replace(/\s+/g,' ');}
+function chk(pre,K,lab,rid){var ok=0,h='';K.forEach(function(k,i){var el=document.getElementById(pre+(i+1)),g=norm(el.value)===norm(k);el.classList.toggle('correct',g);el.classList.toggle('wrong',!!el.value&&!g);if(g)ok++;h+=mk(i+1,g,lab[i]+' → <b>'+k+'</b>');});show(rid,ok,K.length,h);}
+function checkE1(){chk('ak1-',['Verdadeiro','Verdadeiro','Verdadeiro','Falso','Verdadeiro','Falso'],['Discurso em 1987','Jenipapo no rosto','Primeiro indígena na ABL','Krenak evita criticar o capitalismo','Lama em 600 km do Rio Doce','O rio já está morto'],'e1-result');}
+function checkE2(){chk('ak2-',["lugar de onde alguém faz um discurso", "pessoas da família que viveram há muito tempo", "construção que retém água ou rejeitos de mineração", "público que assiste a uma palestra ou a um espetáculo", "ato de viver junto, de compartilhar o dia a dia", "assembleia que elabora uma Constituição"],['a tribuna','os antepassados','a barragem','a plateia','a convivência','a Constituinte'],'e2-result');}
+function checkE3(){chk('ak3-',['Apesar das','Apesar','Embora','Mesmo assim','Por mais','Mesmo'],['… críticas duras','… de viver na reserva','… tenham perdido a terra','Perderam suas terras. …, continuam','… que as empresas paguem','… sendo um escritor premiado'],'e3-result');}
+function checkE4(){chk('ak4-',['risse','prometa','consumamos','paguem','seja','tenham perdido','falassem','queira'],['1. Embora a plateia…','2. Ainda que o governo…','3. Por mais que nós…','4. Mesmo que as empresas…','5. Embora Krenak…','6. Ainda que os Krenak…','7. Embora… poucos indígenas…','8. Por menos que você…'],'e4-result');}
+// ── BREVO SUBMIT ──
+function bphubSubmit() {
+  var btn = document.getElementById('bphub-submit-btn');
+  var nameEl = document.getElementById('bphub-student-name');
+  var emailEl = document.getElementById('bphub-student-email');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { nameEl.style.borderColor='#C0392B'; nameEl.focus(); return; }
+  if (nameEl) nameEl.style.borderColor='';
+
+  var email = emailEl ? emailEl.value.trim() : '';
+  var material = document.title.replace(/ \| BPHUB.*/, '').trim();
+  var today = new Date().toLocaleDateString('pt-BR', {day:'numeric',month:'long',year:'numeric'});
+
+  var summaryLines = [];
+  var answersHtml = '';
+
+  document.querySelectorAll('textarea').forEach(function(ta, idx) {
+    var label = '';
+    var parent = ta.closest('.q');
+    if (parent) {
+      var clone = parent.cloneNode(true);
+      clone.querySelectorAll('textarea, button, .check-btn, .reset-btn').forEach(function(el){ el.remove(); });
+      label = clone.textContent.replace(/\s+/g, ' ').trim().substring(0, 90);
+    }
+    if (!label) label = 'Resposta ' + (idx + 1);
+    var val = ta.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + label + ':</strong><br>' + safe);
+    answersHtml += '<p><strong>' + label + ':</strong><br>' + safe + '</p>';
+  });
+
+  ['ak0-1', 'ak0-2', 'ak1-1', 'ak1-2', 'ak1-3', 'ak1-4', 'ak1-5', 'ak1-6', 'ak2-1', 'ak2-2', 'ak2-3', 'ak2-4', 'ak2-5', 'ak2-6', 'ak3-1', 'ak3-2', 'ak3-3', 'ak3-4', 'ak3-5', 'ak3-6', 'ak4-1', 'ak4-2', 'ak4-3', 'ak4-4', 'ak4-5', 'ak4-6', 'ak4-7', 'ak4-8', 'ak5-1', 'ak5-2', 'ak5-3', 'ak6-1', 'ak6-2', 'ak7-1'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = el.value.trim() || '(sem resposta)';
+    var safe = val !== '(sem resposta)' ? val.replace(/</g,'&lt;') : '<em style="color:#999">sem resposta</em>';
+    summaryLines.push('<strong>' + id + ':</strong> ' + safe);
+    answersHtml += '<p><strong>' + id + ':</strong> ' + safe + '</p>';
+  });
+
+  btn.disabled = true; btn.textContent = 'A enviar…';
+  var BKEY=[120,107,101,121,115,105,98,45,51,53,55,49,49,98,101,55,54,97,101,56,97,100,102,55,49,49,102,52,102,52,51,98,52,50,50,51,54,52,51,54,48,99,102,52,48,48,98,49,98,57,48,98,48,48,99,55,100,49,100,51,98,56,98,56,50,55,101,100,55,100,102,101,45,54,88,117,115,84,80,86,117,114,55,56,114,122,81,70,103].map(function(c){return String.fromCharCode(c);}).join('');
+  var calls = [];
+  if (email) {
+    calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+      method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+      body: JSON.stringify({ to:[{email:email,name:name}], templateId:1, params:{nome:name,material:material,data:today} })
+    }));
+  }
+  calls.push(fetch('https://api.brevo.com/v3/smtp/email', {
+    method:'POST', headers:{'Content-Type':'application/json','api-key':BKEY},
+    body: JSON.stringify({
+      to:[{email:'daniela.avila@brazilianportuguesehub.com',name:'Daniela'}],
+      sender:{name:'Portal BPHUB',email:'daniela.avila@brazilianportuguesehub.com'},
+      subject:'📝 '+name+' — '+material,
+      htmlContent:'<h2 style="color:#265B8B;font-family:Arial,sans-serif">'+name+'</h2><p style="font-family:Arial,sans-serif"><strong>Material:</strong> '+material+'<br><strong>Data:</strong> '+today+'</p><hr>'+answersHtml
+    })
+  }));
+  Promise.all(calls)
+  .then(function() {
+    document.getElementById('bphub-answer-summary').innerHTML = summaryLines.join('<br>');
+    document.getElementById('bphub-success').style.display = 'block';
+    document.getElementById('bphub-form-area').style.display = 'none';
+    document.getElementById('bphub-error').style.display = 'none';
+    document.getElementById('bphub-success').scrollIntoView({ behavior:'smooth', block:'center' });
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+  })
+  .catch(function() {
+    btn.disabled = false; btn.textContent = 'Enviar respostas';
+    document.getElementById('bphub-error').style.display = 'block';
+  });
+}
+
+
+</script>
+</body>
+</html>
